@@ -24,6 +24,18 @@ import SignUpPage from "@/app/[locale]/(auth)/signup/page";
 import { VerificationCard } from "@/features/auth/VerificationCard";
 import { LanguageWizard } from "@/features/onboarding/LanguageWizard";
 
+// VerificationCard asks the API for the resend cooldown on entry; never reach
+// a real server from jsdom.
+beforeEach(() => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => new Response(JSON.stringify({ retryAfterSeconds: 0 }), { status: 200 })),
+  );
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
 const read = (relative: string) => readFileSync(resolve(process.cwd(), relative), "utf8");
 const en = flatten(loadCatalog("en"));
 

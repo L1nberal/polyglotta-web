@@ -99,11 +99,15 @@
       "passwordTooShort": "Password must be at least 8 characters."
     },
     "formError": "We couldn't complete that. Please check your details and try again.",
+    "googleError": "Google sign-in didn't finish. Please try again.",
     "emailAlreadyRegistered": "An account with this email already exists. Please log in instead.",
     "verification": {
       "title": "Verify your email",
       "body": "We sent a verification link. Open it to continue to language setup.",
+      "unlinkedBody": "This email already has an account that isn't verified yet. Verify it first, then you can continue with Google.",
       "resend": "Resend verification email",
+      "resendIn": "Resend in {seconds}s",
+      "cooldown": "Please wait a moment before requesting another email.",
       "resent": "Verification email sent again."
     }
   },

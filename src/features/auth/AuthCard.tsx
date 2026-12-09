@@ -24,6 +24,13 @@ const API_ERROR_UNVERIFIED = "EMAIL_NOT_VERIFIED";
 const API_ERROR_EMAIL_REGISTERED = "EMAIL_ALREADY_REGISTERED";
 
 /**
+ * better-auth's `?error=` code when Google sign-in finds a password account
+ * with the same email that is not verified yet. It refuses to link the two
+ * (account pre-hijacking protection), so the learner must verify first.
+ */
+const OAUTH_ERROR_UNLINKED = "account_not_linked";
+
+/**
  * The single tabbed auth surface (D-08): signup and login share one card.
  * Fields validate on blur (D-09); the Google button sits below the
  * email/password fields (D-10).
@@ -35,15 +42,22 @@ const API_ERROR_EMAIL_REGISTERED = "EMAIL_ALREADY_REGISTERED";
 export function AuthCard({
   locale,
   defaultMode = "signup",
+  oauthError,
 }: {
   locale: string;
   defaultMode?: Mode;
+  /** better-auth's `?error=` code after a failed Google sign-in redirect. */
+  oauthError?: string;
 }) {
   const t = useTranslations("auth");
   const [mode, setMode] = useState<Mode>(defaultMode);
   const [values, setValues] = useState({ name: "", email: "", password: "" });
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
-  const [formError, setFormError] = useState<string | null>(null);
+  // Any other OAuth failure (state_mismatch, access_denied, ...) keeps the form
+  // and asks the learner to retry. The raw code is never rendered.
+  const [formError, setFormError] = useState<string | null>(
+    oauthError && oauthError !== OAUTH_ERROR_UNLINKED ? t("googleError") : null,
+  );
   const [pending, setPending] = useState(false);
   const [verificationEmail, setVerificationEmail] = useState<string | null>(null);
 
@@ -146,6 +160,8 @@ export function AuthCard({
         provider: "google",
         callbackURL: `${window.location.origin}/${locale}/onboarding`,
         newUserCallbackURL: `${window.location.origin}/${locale}/onboarding`,
+        // Failures come back here with ?error=<code> instead of to the API host.
+        errorCallbackURL: `${window.location.origin}${window.location.pathname}`,
       });
 
       if (error) setFormError(t("formError"));
@@ -156,6 +172,10 @@ export function AuthCard({
 
   if (verificationEmail) {
     return <VerificationCard email={verificationEmail} locale={locale} />;
+  }
+
+  if (oauthError === OAUTH_ERROR_UNLINKED) {
+    return <VerificationCard locale={locale} reason="unlinked" />;
   }
 
   const fields: Field[] = mode === "signup" ? ["name", "email", "password"] : ["email", "password"];

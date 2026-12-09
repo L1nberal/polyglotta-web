@@ -99,11 +99,15 @@
       "passwordTooShort": "Mật khẩu phải có ít nhất 8 ký tự."
     },
     "formError": "Chúng tôi không thể hoàn tất yêu cầu. Vui lòng kiểm tra thông tin và thử lại.",
+    "googleError": "Đăng nhập Google chưa hoàn tất. Vui lòng thử lại.",
     "emailAlreadyRegistered": "Email này đã được đăng ký. Vui lòng đăng nhập.",
     "verification": {
       "title": "Xác minh email của bạn",
       "body": "Chúng tôi đã gửi một liên kết xác minh. Hãy mở liên kết để tiếp tục thiết lập ngôn ngữ.",
+      "unlinkedBody": "Email này đã có tài khoản nhưng chưa được xác minh. Hãy xác minh email trước, sau đó bạn có thể tiếp tục với Google.",
       "resend": "Gửi lại email xác minh",
+      "resendIn": "Gửi lại sau {seconds} giây",
+      "cooldown": "Vui lòng đợi một chút trước khi yêu cầu gửi lại email.",
       "resent": "Đã gửi lại email xác minh."
     }
   },

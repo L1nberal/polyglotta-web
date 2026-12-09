@@ -23,14 +23,19 @@ export async function generateMetadata({
 
 export default async function SignInPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams?: Promise<{ error?: string | string[] }>;
 }) {
   const { locale } = await params;
+  // better-auth redirects a failed Google sign-in back here with ?error=<code>.
+  const { error } = (await searchParams) ?? {};
+  const oauthError = typeof error === "string" ? error : undefined;
 
   return (
     <AuthShell>
-      <AuthCard locale={locale} defaultMode="login" />
+      <AuthCard locale={locale} defaultMode="login" oauthError={oauthError} />
     </AuthShell>
   );
 }

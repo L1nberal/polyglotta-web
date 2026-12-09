@@ -99,11 +99,15 @@
       "passwordTooShort": "密码至少需要 8 个字符。"
     },
     "formError": "无法完成操作，请检查你的信息后重试。",
+    "googleError": "Google 登录未完成，请重试。",
     "emailAlreadyRegistered": "该邮箱已注册，请直接登录。",
     "verification": {
       "title": "验证你的邮箱",
       "body": "我们已发送一封验证邮件，请打开其中的链接以继续设置语言。",
+      "unlinkedBody": "该邮箱已有账户但尚未验证。请先完成邮箱验证，之后即可使用 Google 继续。",
       "resend": "重新发送验证邮件",
+      "resendIn": "{seconds} 秒后可重新发送",
+      "cooldown": "请稍候再请求发送新的邮件。",
       "resent": "验证邮件已再次发送。"
     }
   },

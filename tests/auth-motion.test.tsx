@@ -7,6 +7,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { flatten, loadCatalog } from "./helpers";
 import { installMotionStubs, setReducedMotion } from "./helpers-motion";
 
+// VerificationCard asks the API for the resend cooldown on entry; never reach
+// a real server from jsdom.
+beforeEach(() => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => new Response(JSON.stringify({ retryAfterSeconds: 0 }), { status: 200 })),
+  );
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
 /**
  * AuthMotion end to end (D-25, UI-SPEC Scene 8, U1-U3 and O1-O2): real GSAP in jsdom, the real
  * AuthShell, AuthCard, VerificationCard and LanguageWizard with the same mocks the auth tests use.
