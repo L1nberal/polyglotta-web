@@ -1,0 +1,68 @@
+{
+  "measurement": "Bytes are gzip sizes from Node zlib.gzipSync at the default level. eager = build-manifest.json rootMainFiles plus every entryJSFiles list of the route's page_client-reference-manifest.js, deduplicated by file. lazy = union of the files in the route's react-loadable-manifest.json (next/dynamic chunks), deduplicated. check-motion-budget.mjs measures the same way.",
+  "preGap": {
+    "source": "apps/web/.next BUILD_ID 8StlcgiLePkp9-JBkVdGE, 2026-12-01 18:45, pre-gap code (main checkout build measured by the planner on 2026-12-02)",
+    "eager": {
+      "landing": 168207,
+      "sign-in": 185863,
+      "signup": 185863,
+      "onboarding": 213300,
+      "analyze": 239292,
+      "collections": 221649,
+      "collection": 227084,
+      "study": 225041
+    },
+    "lazy": {
+      "landing": 46682,
+      "analyze": 33267
+    }
+  },
+  "beforeLoaders": {
+    "analyze": 248277,
+    "collections": 221666,
+    "collection": 235389,
+    "study": 226827,
+    "sign-in": 186790,
+    "signup": 186790,
+    "onboarding": 213539
+  },
+  "adjustments": [
+    {
+      "date": "2026-12-05",
+      "routes": [
+        "sign-in",
+        "signup"
+      ],
+      "bytes": 256,
+      "reason": "Developer decision at the 06-42 look review: the Google button shows the Google 'G' logo (static /google-g.svg via <img>, non-motion). Allowance raised by 256 B; motion headroom otherwise unchanged."
+    }
+  ],
+  "selectAllowance": {
+    "source": "G-06-2 D-27: shadcn Select on Analyze and the card form, plan 06-37, base and after builds of the same checkout",
+    "date": "2026-12-05",
+    "base": {
+      "analyze": 240154,
+      "collections": 223384,
+      "collection": 228833,
+      "study": 228700,
+      "sign-in": 188600,
+      "signup": 188600,
+      "onboarding": 215401
+    },
+    "after": {
+      "analyze": 248459,
+      "collections": 223386,
+      "collection": 237108,
+      "study": 228701,
+      "sign-in": 188600,
+      "signup": 188600,
+      "onboarding": 215122
+    },
+    "added": {
+      "analyze": 8305,
+      "collections": 2,
+      "collection": 8275,
+      "study": 1
+    }
+  }
+}

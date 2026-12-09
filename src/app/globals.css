@@ -1,0 +1,318 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+/* Hero first-screen fit (G-06-3 M4): desktop windows of ordinary height only. */
+@custom-variant hero-fit (@media (min-width: 1024px) and (min-height: 640px) and (max-height: 960px));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-system);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-display), var(--font-system);
+  --text-display: clamp(2.25rem, 1.6rem + 2vw, 2.75rem);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --color-primary-hover: var(--primary-hover);
+  --color-coral: var(--coral);
+  --color-teal: var(--teal);
+  --color-sun: var(--sun);
+  --color-violet: var(--violet);
+  --color-coral-tint: var(--coral-tint);
+  --color-coral-ink: var(--coral-ink);
+  --color-teal-tint: var(--teal-tint);
+  --color-teal-ink: var(--teal-ink);
+  --color-sun-tint: var(--sun-tint);
+  --color-sun-ink: var(--sun-ink);
+  --color-violet-tint: var(--violet-tint);
+  --color-violet-ink: var(--violet-ink);
+  --color-band-sky: var(--band-sky);
+  --color-band-teal: var(--band-teal);
+  --color-band-violet: var(--band-violet);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2.5);
+  --radius-4xl: calc(var(--radius) * 3);
+  --animate-scan-sweep: scan-sweep 1.6s linear infinite;
+  --animate-marker-draw: marker-draw 600ms ease-out 500ms both;
+  --animate-demo-failsafe: demo-failsafe 0s linear 3s forwards;
+  --animate-dot-bounce: dot-bounce 1s ease-in-out infinite;
+  --animate-mascot-wiggle: mascot-wiggle 450ms ease-in-out 1;
+  --animate-wobble: wobble 450ms var(--ease-pop) 1;
+  --animate-marquee: marquee 48s linear infinite;
+  --color-cefr-a1: var(--cefr-a1);
+  --color-cefr-a2: var(--cefr-a2);
+  --color-cefr-b1: var(--cefr-b1);
+  --color-cefr-b2: var(--cefr-b2);
+  --color-cefr-c1: var(--cefr-c1);
+  --color-cefr-c2: var(--cefr-c2);
+  --color-cefr-a-fill: var(--cefr-a-fill);
+  --color-cefr-a-text: var(--cefr-a-text);
+  --color-cefr-b-fill: var(--cefr-b-fill);
+  --color-cefr-b-text: var(--cefr-b-text);
+  --color-cefr-c-fill: var(--cefr-c-fill);
+  --color-cefr-c-text: var(--cefr-c-text);
+}
+
+@keyframes scan-sweep {
+  from {
+    transform: translateY(-32px);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* Hero accent word highlighter stroke (D-22): drawn once from the left. */
+@keyframes marker-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* CSS fail-safe for the hero demo mock: if the lazy chunk never arrives, show the frame. */
+@keyframes demo-failsafe {
+  to {
+    visibility: visible;
+  }
+}
+
+/* Decorative loading dots after the processing status text. */
+@keyframes dot-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Mascot wiggle, played once. */
+@keyframes mascot-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-8deg);
+  }
+  65% {
+    transform: rotate(8deg);
+  }
+}
+
+/* Hover and focus-visible wobble (G-06-3 M6), played once. It animates only the individual
+   rotate property, never transform, so it composes with a button's active translate. */
+@keyframes wobble {
+  0% {
+    rotate: 0deg;
+  }
+  30% {
+    rotate: -2deg;
+  }
+  65% {
+    rotate: 1.5deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+/* Marquee strip CSS fallback (G-06-3 M1): the track holds two identical groups, so moving it
+   by half its width loops seamlessly. Unused unless the GSAP budget forces the fallback. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+:root {
+  --background: oklch(0.977 0.011 274.9); /* #F5F7FF */
+  --foreground: oklch(0.267 0.070 277.2); /* #1E2147 */
+  --card: oklch(1 0 0); /* #FFFFFF */
+  --card-foreground: oklch(0.267 0.070 277.2); /* #1E2147 */
+  --popover: oklch(1 0 0); /* #FFFFFF */
+  --popover-foreground: oklch(0.267 0.070 277.2); /* #1E2147 */
+  --primary: oklch(0.427 0.239 271.9); /* #2F27CE */
+  --primary-foreground: oklch(1 0 0); /* #FFFFFF */
+  --secondary: oklch(0.940 0.030 186.3); /* #D6F2EE */
+  --secondary-foreground: oklch(0.378 0.060 185.2); /* #0F4C46 */
+  --muted: oklch(0.956 0.016 274.8); /* #EDF0FC */
+  --muted-foreground: oklch(0.481 0.060 276.8); /* #555B80 */
+  --accent: oklch(0.936 0.031 281.8); /* #E6E8FF */
+  --accent-foreground: oklch(0.267 0.070 277.2); /* #1E2147 */
+  --destructive: oklch(0.450 0.174 8.8); /* #9D0B41 */
+  --border: oklch(0.906 0.026 274.1); /* #DADFF2 */
+  --input: oklch(0.619 0.064 276.0); /* #7B83AD */
+  --ring: oklch(0.427 0.239 271.9); /* #2F27CE */
+  --primary-hover: oklch(0.348 0.202 271.0); /* #1F18A0 */
+  --coral: oklch(0.707 0.187 34.1); /* #FF6B4A */
+  --teal: oklch(0.785 0.133 181.9); /* #2DD4BF */
+  --sun: oklch(0.861 0.142 82.7); /* #FFC857 */
+  --violet: oklch(0.709 0.159 293.5); /* #A78BFA */
+  --coral-tint: oklch(0.934 0.034 38.0); /* #FFE2D9 */
+  --coral-ink: oklch(0.488 0.162 32.7); /* #A82E17 */
+  --teal-tint: oklch(0.940 0.030 186.3); /* #D6F2EE */
+  --teal-ink: oklch(0.378 0.060 185.2); /* #0F4C46 */
+  --sun-tint: oklch(0.956 0.061 92.1); /* #FFF0C2 */
+  --sun-ink: oklch(0.426 0.090 74.7); /* #6B4600 */
+  --violet-tint: oklch(0.930 0.038 297.1); /* #EAE3FF */
+  --violet-ink: oklch(0.435 0.174 306.5); /* #6A2A9A */
+  --band-sky: oklch(0.928 0.035 275.0); /* #E0E6FF */
+  --band-teal: oklch(0.960 0.017 183.5); /* #E6F6F3 */
+  --band-violet: oklch(0.953 0.026 297.9); /* #F1ECFF */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.5rem;
+  --shadow-soft: 0 8px 24px -16px rgb(30 33 71 / 0.22);
+  --shadow-lift: 0 20px 40px -24px rgb(30 33 71 / 0.30);
+  /* System stack, declared once. --font-sans maps to it; --font-heading puts Baloo 2 first. */
+  --font-system: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  /* CEFR data colors (light theme only): A basic teal, B intermediate amber, C advanced violet. */
+  --cefr-a1: oklch(0.6 0.104 184.7);
+  --cefr-a2: oklch(0.437 0.071 188.2);
+  --cefr-b1: oklch(0.666 0.157 58.3);
+  --cefr-b2: oklch(0.473 0.125 46.2);
+  --cefr-c1: oklch(0.541 0.247 293);
+  --cefr-c2: oklch(0.432 0.211 292.8);
+  --cefr-a-fill: oklch(0.984 0.014 180.7);
+  --cefr-a-text: oklch(0.437 0.071 188.2);
+  --cefr-b-fill: oklch(0.987 0.021 95.3);
+  --cefr-b-text: oklch(0.473 0.125 46.2);
+  --cefr-c-fill: oklch(0.969 0.016 293.8);
+  --cefr-c-text: oklch(0.432 0.211 292.8);
+}
+
+.dark {
+  --background: oklch(0.200 0.047 279.4); /* #12132B */
+  --foreground: oklch(0.953 0.023 280.6); /* #ECEEFF */
+  --card: oklch(0.248 0.060 278.4); /* #1B1D3D */
+  --card-foreground: oklch(0.953 0.023 280.6); /* #ECEEFF */
+  --popover: oklch(0.248 0.060 278.4); /* #1B1D3D */
+  --popover-foreground: oklch(0.953 0.023 280.6); /* #ECEEFF */
+  --primary: oklch(0.717 0.153 284.4); /* #9A94FF */
+  --primary-foreground: oklch(0.198 0.084 277.5); /* #0F0D3A */
+  --secondary: oklch(0.386 0.059 188.4); /* #134E4A */
+  --secondary-foreground: oklch(0.953 0.050 180.8); /* #CCFBF1 */
+  --muted: oklch(0.288 0.071 277.7); /* #23264D */
+  --muted-foreground: oklch(0.779 0.059 278.4); /* #AEB4DD */
+  --accent: oklch(0.329 0.092 277.6); /* #2B2E63 */
+  --accent-foreground: oklch(0.953 0.023 280.6); /* #ECEEFF */
+  --destructive: oklch(0.765 0.155 357.5); /* #FF85B3 */
+  --border: oklch(0.354 0.079 278.7); /* #333664 */
+  --input: oklch(0.623 0.087 277.4); /* #7A82BB */
+  --ring: oklch(0.717 0.153 284.4); /* #9A94FF */
+  --primary-hover: oklch(0.799 0.107 286.7); /* #B8B3FF */
+  --coral: oklch(0.757 0.147 32.3); /* #FF8A73 */
+  --teal: oklch(0.855 0.125 181.1); /* #5EEAD4 */
+  --sun: oklch(0.885 0.118 82.9); /* #FFD27A */
+  --violet: oklch(0.811 0.101 293.6); /* #C4B5FD */
+  --coral-tint: oklch(0.310 0.060 34.4); /* #4A241B */
+  --coral-ink: oklch(0.836 0.091 33.2); /* #FFB4A3 */
+  --teal-tint: oklch(0.326 0.047 186.4); /* #123C38 */
+  --teal-ink: oklch(0.910 0.093 180.4); /* #99F6E4 */
+  --sun-tint: oklch(0.337 0.054 81.6); /* #453413 */
+  --sun-ink: oklch(0.918 0.085 83.9); /* #FFE0A3 */
+  --violet-tint: oklch(0.302 0.072 292.8); /* #30264F */
+  --violet-ink: oklch(0.894 0.055 293.3); /* #DDD6FE */
+  --band-sky: oklch(0.235 0.061 278.0); /* #181A3A */
+  --band-teal: oklch(0.241 0.022 175.8); /* #14231F */
+  --band-violet: oklch(0.237 0.036 295.6); /* #201B2E */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Mascot parts (D-36, G-06-3.3): every hooked part scales and blinks about its own centre and
+   the body breathes from its base; the brows and the smile are round-capped strokes. Kept here,
+   not as per-part classes, so the Mascot markup in the auth chunk stays inside its eager budget. */
+@layer base {
+  [data-mascot-part] {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  [data-mascot-part="body"] {
+    transform-origin: 50% 100%;
+  }
+  [data-mascot-part^="brow-"],
+  [data-mascot-part="mouth-smile"] {
+    stroke-linecap: round;
+    stroke-width: 2.5px;
+  }
+  [data-mascot-part="mouth-smile"] {
+    stroke-width: 2.8px;
+  }
+}

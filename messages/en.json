@@ -1,0 +1,759 @@
+{
+  "nav": {
+    "brand": "Polyglot",
+    "logout": "Log out",
+    "logoutError": "We couldn't log you out. Please try again.",
+    "mainLabel": "Main navigation",
+    "analyze": "Analyze",
+    "collections": "Collections",
+    "help": "Help",
+    "showTour": "Show tour"
+  },
+  "landing": {
+    "title": "Polyglot",
+    "hero": {
+      "title": "Learn words in context from what you read."
+    },
+    "tagline": "Paste a passage or a YouTube link. Learn words in context with Polyglot, then keep them with spaced repetition flashcards.",
+    "cta": "Create account",
+    "login": "Log in",
+    "demo": {
+      "alt": "Example: a passage is scanned, its key words are highlighted, and one word becomes a flashcard.",
+      "passageLabel": "Passage",
+      "saved": "Saved",
+      "pause": "Pause animation",
+      "play": "Play animation"
+    },
+    "how": {
+      "title": "How to learn words in context",
+      "step1": {
+        "title": "Paste text or a link",
+        "body": "Add a passage, or a YouTube link to use the video's captions."
+      },
+      "step2": {
+        "title": "Pick the words you care about",
+        "body": "See each word's meaning in context. Select the ones worth keeping."
+      },
+      "step3": {
+        "title": "Study them over time",
+        "body": "Saved words become flashcards, reviewed with spaced repetition."
+      }
+    },
+    "features": {
+      "title": "Learn Chinese or Vietnamese vocabulary",
+      "meanings": {
+        "title": "Contextual meanings",
+        "body": "See what a word means in the sentence you found it in, not just a dictionary entry."
+      },
+      "youtube": {
+        "title": "YouTube transcripts",
+        "body": "Paste a video link and learn from its captions, one part at a time."
+      },
+      "collections": {
+        "title": "Flashcard collections",
+        "body": "Save words into collections and turn them into flashcards."
+      },
+      "srs": {
+        "title": "Spaced repetition",
+        "body": "Review each card just before you would forget it, so sessions stay short."
+      },
+      "languages": {
+        "title": "Three languages",
+        "body": "Use Vietnamese, English or Chinese as your own language and learn one of the other two."
+      }
+    }
+  },
+  "publicNav": {
+    "skip": "Skip to content",
+    "language": "Language",
+    "footerLabel": "Footer",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "languagesLabel": "Languages",
+    "copyright": "© {year} Polyglot"
+  },
+  "auth": {
+    "title": "Welcome to Polyglot",
+    "backHome": "Back to home",
+    "description": "Turn what you read into vocabulary you keep.",
+    "tabs": {
+      "signup": "Sign up",
+      "login": "Log in"
+    },
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "password": "Password"
+    },
+    "submit": {
+      "signup": "Create account",
+      "login": "Log in"
+    },
+    "pending": "Please wait…",
+    "or": "or",
+    "google": "Continue with Google",
+    "errors": {
+      "nameRequired": "Please enter your name.",
+      "emailRequired": "Please enter your email.",
+      "emailInvalid": "Please enter a valid email address.",
+      "passwordTooShort": "Password must be at least 8 characters."
+    },
+    "formError": "We couldn't complete that. Please check your details and try again.",
+    "emailAlreadyRegistered": "An account with this email already exists. Please log in instead.",
+    "verification": {
+      "title": "Verify your email",
+      "body": "We sent a verification link. Open it to continue to language setup.",
+      "resend": "Resend verification email",
+      "resent": "Verification email sent again."
+    }
+  },
+  "onboarding": {
+    "step": "Step {current} of {total}",
+    "nativeTitle": "What is your native language?",
+    "targetTitle": "Which language do you want to learn?",
+    "back": "Back",
+    "languages": {
+      "vi": "Tiếng Việt",
+      "en": "English",
+      "zh": "中文"
+    },
+    "errors": {
+      "sameLanguage": "Your target language must be different from your native language.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "languageNames": {
+    "vi": "Vietnamese",
+    "en": "English",
+    "zh": "Chinese"
+  },
+  "analysis": {
+    "title": "Analyze a passage",
+    "resultTitle": "Your vocabulary",
+    "scan": "Scan text",
+    "scanNew": "Scan new text",
+    "inputLabel": "Passage in {target}",
+    "placeholder": "Paste a paragraph in {target}. At least 20 characters.",
+    "counter": "{count} / 2,000 characters",
+    "scanning": "Scanning text...",
+    "statusScanning": "Analyzing your text.",
+    "statusSlow": "Still working. Long passages can take up to a minute.",
+    "statusDone": "Analysis ready: {count, plural, one {# word} other {# words}} found.",
+    "passage": "Passage",
+    "words": "Words",
+    "wordsCount": "{count, plural, one {# word} other {# words}}",
+    "namesGroup": "Names",
+    "nameLabel": "{word}, name",
+    "nameTag": "Name",
+    "wordLabel": "{word}, {pos}, level {level}",
+    "wordLabelNoLevel": "{word}, {pos}",
+    "posName": {
+      "noun": "noun",
+      "verb": "verb",
+      "adjective": "adjective",
+      "adverb": "adverb",
+      "pronoun": "pronoun",
+      "preposition": "preposition",
+      "conjunction": "conjunction",
+      "determiner": "determiner",
+      "particle": "particle",
+      "classifier": "classifier",
+      "interjection": "interjection",
+      "numeral": "numeral",
+      "other": "other"
+    },
+    "pos": {
+      "noun": "Nouns",
+      "verb": "Verbs",
+      "adjective": "Adjectives",
+      "adverb": "Adverbs",
+      "pronoun": "Pronouns",
+      "preposition": "Prepositions",
+      "conjunction": "Conjunctions",
+      "determiner": "Determiners",
+      "particle": "Particles",
+      "classifier": "Classifiers",
+      "interjection": "Interjections",
+      "numeral": "Numerals",
+      "other": "Other",
+      "selectedCommon": "Selected common words"
+    },
+    "cefrLabel": "Level {level}",
+    "emptyWordsTitle": "No words to list",
+    "emptyWordsBody": "Every word we found in this passage is a common word. Click any word in the passage to select it anyway.",
+    "youtube": {
+      "title": "Learn from a YouTube video",
+      "body": "Paste a video link and get a word list from its transcript.",
+      "modeLabel": "How to add text",
+      "modeText": "Paste text",
+      "modeVideo": "YouTube video",
+      "urlLabel": "YouTube link",
+      "urlPlaceholder": "https://www.youtube.com/watch?v=…",
+      "load": "Get transcript",
+      "loading": "Loading captions...",
+      "pickerTitle": "Choose a part to analyze",
+      "pickerHint": "Each part is analyzed like one passage. Pick one to see its words.",
+      "segmentLabel": "Part {number}: {range}",
+      "analyzing": "Analyzing this part...",
+      "chooseAnother": "Choose another part",
+      "openOnYouTube": "Open on YouTube",
+      "newTabHint": "(opens in a new tab)",
+      "untitled": "YouTube video",
+      "autoNote": "Auto-generated captions — may contain errors",
+      "retry": "Try again",
+      "errors": {
+        "notVideo": "This isn't a link to a YouTube video. Paste a link to one video, not a playlist or channel.",
+        "noCaptions": "This video has no {target} captions. Try another video.",
+        "unavailable": "This video can't be opened. It may be private, removed, age-restricted or blocked in your region.",
+        "fetchFailed": "We couldn't load the captions right now. Try again in a moment.",
+        "tooLong": "This video is too long to load. Try a shorter video.",
+        "rateLimited": "You're loading videos too quickly. Wait a minute, then try again.",
+        "expired": "The captions were reloaded. Choose the part again.",
+        "mismatch": "This part looks like {detected}, but your target language is {target}. Try another part or another video.",
+        "mismatchOther": "This part doesn't look like {target}. Try another part or another video.",
+        "generic": "Couldn't load this video — try another."
+      },
+      "showText": "Show text",
+      "hideText": "Hide text",
+      "showTextLabel": "Show text of part {number}: {range}",
+      "hideTextLabel": "Hide text of part {number}: {range}"
+    },
+    "errors": {
+      "tooShort": "Add a little more text. Passages need at least 20 characters.",
+      "tooLong": "This passage is over 2,000 characters. Shorten it and scan again.",
+      "mismatch": "This looks like {detected}, but your target language is {target}. Paste a passage in {target} to continue.",
+      "mismatchOther": "This doesn't look like {target}. Paste a passage in {target} to continue.",
+      "unavailable": "We couldn't analyze this text right now. Your text is kept. Try again in a moment.",
+      "invalidOutput": "The analysis didn't come back clean. Scan the text again.",
+      "rateLimited": "You're scanning too quickly. Wait a minute, then try again.",
+      "generic": "Something went wrong. Please try again.",
+      "saveFailed": "We couldn't save your words. Your selection is kept. Try again.",
+      "expired": "This analysis has expired. Scan the text again to save words.",
+      "collectionGone": "That collection no longer exists. Choose another collection and save again."
+    },
+    "selectedCount": "{count, plural, =0 {No words selected} one {# word selected} other {# words selected}}",
+    "clearSelection": "Clear selection",
+    "legend": "Underline colour shows the level in this passage",
+    "legendCommon": "Common word",
+    "stripHint": "Hover or focus a word to see its level and meaning.",
+    "stripHintNoLevel": "Hover or focus a word to see its meaning.",
+    "tabText": "Text",
+    "tabWords": "Words ({count})",
+    "save": "Save {count, plural, one {# word} other {# words}}",
+    "saveSuccess": "Saved {saved, plural, one {# word} other {# words}} to {collection}.",
+    "viewSaved": "View collection",
+    "badgeSaved": "Saved",
+    "badgeAlready": "Already saved",
+    "alreadyHint": "Already in {collection}. Selecting it saves another card.",
+    "savedHint": "Saved to {collection}. Selecting it saves another card.",
+    "saveAddedExtra": "{count, plural, one {# of them was already in this collection, so it now has an extra card.} other {# of them were already in this collection, so they now have extra cards.}}",
+    "saveTo": "Save to",
+    "collectionsError": "We couldn't load your collections. Reload the page to save words.",
+    "newCollectionOption": "+ New collection",
+    "createAndSave": "Create and save",
+    "createAndSaveHint": "{count, plural, one {# selected word will be saved to it.} other {# selected words will be saved to it.}}"
+  },
+  "collections": {
+    "defaultName": "My words",
+    "title": "Collections",
+    "defaultBadge": "Default",
+    "cardCount": "{count, plural, =0 {No cards yet} one {# card} other {# cards}}",
+    "updated": "Updated {date}",
+    "emptyBody": "Your collections are empty. Scan a passage and save the words you want to practice.",
+    "emptyCta": "Analyze a passage",
+    "loadError": "We couldn't load your collections. Reload the page to try again.",
+    "back": "All collections",
+    "notFound": {
+      "title": "Collection not found",
+      "body": "This collection doesn't exist or was deleted."
+    },
+    "cards": {
+      "listLabel": "Cards in {collection}",
+      "emptyTitle": "No cards yet",
+      "emptyBody": "Add a word by hand, or scan a passage and save the words you want to practice.",
+      "add": "Add word",
+      "added": "Added “{word}”.",
+      "form": {
+        "addTitle": "Add a word",
+        "word": "Word",
+        "phonetic": "Phonetic",
+        "meaning": "Meaning",
+        "example": "Example sentence",
+        "pos": "Part of speech",
+        "cefr": "Level",
+        "optional": "(optional)",
+        "unspecified": "Not specified",
+        "submitAdd": "Add word",
+        "submitAddAnyway": "Add anyway",
+        "duplicateTitle": "Already in this collection",
+        "duplicateBody": "“{word}” already has a card here. You can still keep both, for example when the meaning is different.",
+        "duplicateExisting": "Existing meaning: {meaning}",
+        "duplicateView": "View existing card",
+        "errors": {
+          "wordRequired": "Enter the word.",
+          "meaningRequired": "Enter the meaning.",
+          "tooLong": "Use {max} characters or fewer.",
+          "invalid": "Check the fields and try again."
+        },
+        "editTitle": "Edit card",
+        "submitEdit": "Save changes",
+        "submitEditAnyway": "Save anyway"
+      },
+      "edit": "Edit",
+      "editLabel": "Edit {word}",
+      "updated": "Saved changes to “{word}”.",
+      "deleteLabel": "Delete {word}",
+      "deleted": "Deleted “{word}”.",
+      "deleteTitle": "Delete “{word}”?",
+      "deleteBody": "This card will be removed from {collection} permanently. You can't undo this.",
+      "deleteConfirm": "Delete card",
+      "deleteKeep": "Keep card"
+    },
+    "new": "New collection",
+    "cancel": "Cancel",
+    "name": {
+      "createTitle": "New collection",
+      "renameTitle": "Rename collection",
+      "label": "Name",
+      "placeholder": "For example, Travel words",
+      "counter": "{count} / 50",
+      "create": "Create collection",
+      "save": "Save name",
+      "errors": {
+        "required": "Enter a name for the collection.",
+        "tooLong": "Use 50 characters or fewer."
+      }
+    },
+    "errors": {
+      "nameInvalid": "Check the name. It needs 1 to 50 characters.",
+      "nameTaken": "You already have a collection with this name. Choose a different name.",
+      "limitReached": "You've reached the limit of 100 collections. Delete one to create another.",
+      "notFound": "This collection no longer exists. Go back to your collections.",
+      "defaultProtected": "The default collection can't be deleted. You can rename it.",
+      "rateLimited": "You're making changes too quickly. Wait a minute, then try again.",
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "cardLimitReached": "This collection is full (2,000 cards). Create another collection to keep adding words.",
+      "cardNotFound": "This card was already removed. The list is up to date."
+    },
+    "rename": "Rename",
+    "renameLabel": "Rename {name}",
+    "delete": "Delete",
+    "deleteLabel": "Delete {name}",
+    "deleteCollection": {
+      "title": "Delete {name}?",
+      "body": "{count, plural, =0 {This empty collection will be deleted permanently.} one {This permanently deletes the collection and its # card. You can't undo this.} other {This permanently deletes the collection and its # cards. You can't undo this.}}",
+      "confirm": "Delete collection",
+      "keep": "Keep collection",
+      "done": "Deleted collection “{name}”."
+    },
+    "defaultOption": "{name} (default)",
+    "transfer": {
+      "export": {
+        "button": "Export",
+        "buttonLabel": "Export {name}",
+        "menuLabel": "Choose a file format",
+        "formats": {
+          "csv": "CSV (spreadsheet text)",
+          "xlsx": "Excel workbook (.xlsx)",
+          "pdf": "PDF word list",
+          "apkg": "Anki deck (.apkg)"
+        },
+        "pending": "Preparing your file…",
+        "done": "Your {format} file is downloading.",
+        "emptyHint": "Add cards to this collection to export it."
+      },
+      "errors": {
+        "exportRateLimited": "You're exporting too often. Wait a minute, then try again.",
+        "exportBusy": "The server is busy making another file. Try again in a few seconds.",
+        "exportFailed": "We couldn't make the file. Please try again.",
+        "fileRequired": "Choose a CSV or XLSX file.",
+        "fileTooLarge": "The file is larger than 2 MB.",
+        "fileInvalid": "This file isn't a CSV or XLSX file we can read.",
+        "encoding": "Save the file as UTF-8 and try again.",
+        "missingWordColumn": "The file needs a column named word.",
+        "tooManyRows": "A file can hold at most 1,000 rows.",
+        "noRows": "The file has no rows to import.",
+        "targetInvalid": "Choose a collection to import into, or name a new one.",
+        "forbidden": "We couldn't confirm this request came from Polyglot. Reload the page and try again.",
+        "importRateLimited": "You're importing too often. Wait a minute, then try again.",
+        "importFailed": "We couldn't import the file. Please try again."
+      },
+      "import": {
+        "issues": {
+          "required": "This value is required.",
+          "tooLong": "This value is too long.",
+          "invalidValue": "This value isn't valid.",
+          "invalidCell": "This cell can't be read as text."
+        },
+        "fields": {
+          "word": "Word",
+          "lemma": "Base form",
+          "phonetic": "Phonetic",
+          "pos": "Part of speech",
+          "level": "Level",
+          "meaning": "Meaning",
+          "example": "Example sentence"
+        },
+        "button": "Import",
+        "title": "Import cards",
+        "description": "Add cards from a CSV or Excel file to one of your collections. Nothing is added until you confirm.",
+        "previewDescription": "Here is what this file will do. Nothing is added until you confirm.",
+        "doneDescription": "The import is finished.",
+        "back": "Back",
+        "close": "Close",
+        "fileButton": "Choose file",
+        "fileButtonChange": "Choose a different file",
+        "fileNone": "No file chosen",
+        "fileHelp": "CSV or Excel (.xlsx), up to 1,000 rows and 2 MB.",
+        "columnsIntro": "The first row must hold these column names (capitals don't matter). Other columns are ignored.",
+        "columnsRequired": "Required:",
+        "columnsOptional": "Optional:",
+        "templateLabel": "Not sure how to format your file? Download a template.",
+        "templateCsv": "Download CSV template",
+        "templateXlsx": "Download Excel template",
+        "templateDone": "Your {format} template is downloading.",
+        "targetLabel": "Add the cards to",
+        "targetExisting": "An existing collection",
+        "targetNew": "A new collection",
+        "collectionLabel": "Collection",
+        "newNameLabel": "New collection name",
+        "preview": "Preview",
+        "previewing": "Checking the file…",
+        "fileSummary": "<b>{file}</b>: {count, plural, one {# row read} other {# rows read}}",
+        "target": {
+          "existing": "Adding to {name}",
+          "new": "New collection: {name}"
+        },
+        "summary": {
+          "toAdd": "{count, plural, =0 {No cards to add} one {# card will be added} other {# cards will be added}}",
+          "duplicates": "{count, plural, one {# duplicate will be skipped} other {# duplicates will be skipped}}",
+          "invalid": "{count, plural, one {# row has a problem and will be skipped} other {# rows have a problem and will be skipped}}",
+          "overCapacity": "{count, plural, one {# row is over the 2,000-card limit and will be skipped} other {# rows are over the 2,000-card limit and will be skipped}}"
+        },
+        "lists": {
+          "invalid": "Rows with problems ({count})",
+          "overCapacity": "Rows over the limit ({count})",
+          "duplicates": "Duplicates ({count})",
+          "toAdd": "Cards to add ({count})",
+          "more": "and {count} more"
+        },
+        "row": "Row {row}",
+        "issueLine": "{field}: {reason}",
+        "kinds": {
+          "file": "repeated in the file",
+          "existing": "already in the collection"
+        },
+        "confirm": "Add {count, plural, one {# card} other {# cards}}",
+        "confirming": "Adding cards…",
+        "nothingToAdd": "There are no new cards to add from this file.",
+        "done": "{count, plural, =0 {No new cards were added to {name}.} other {Added {count, plural, one {# card} other {# cards}} to {name}.}}",
+        "result": {
+          "duplicates": "{count, plural, one {# duplicate skipped} other {# duplicates skipped}}",
+          "invalid": "{count, plural, one {# row with a problem skipped} other {# rows with a problem skipped}}",
+          "overCapacity": "{count, plural, one {# row over the 2,000-card limit skipped} other {# rows over the 2,000-card limit skipped}}"
+        }
+      }
+    }
+  },
+  "study": {
+    "button": "Study",
+    "buttonLabel": "Study {name}",
+    "dueCount": "{count, plural, =0 {Nothing due} one {# card due} other {# cards due}}",
+    "settingsButton": "Study settings",
+    "settings": {
+      "saved": "Saved study settings.",
+      "title": "Study settings",
+      "description": "These settings apply to {collection} only.",
+      "newPerDay": {
+        "label": "New cards per day",
+        "help": "0 to 200. Default 20."
+      },
+      "maxReviews": {
+        "label": "Maximum reviews per day",
+        "help": "0 to 1000. Default 200."
+      },
+      "steps": {
+        "label": "Learning steps",
+        "help": "Use minutes, hours or days (m, h, d) separated by spaces, for example 1m 10m. Up to 4 steps, each longer than the one before, from 1m to 1d.",
+        "warning": "Shortening the steps moves cards that are still learning on to their first review."
+      },
+      "save": "Save settings",
+      "loading": "Loading your settings…",
+      "loadError": "We couldn't load your study settings. Close this dialog and try again.",
+      "errors": {
+        "newInvalid": "Enter a whole number from 0 to 200.",
+        "reviewsInvalid": "Enter a whole number from 0 to 1000.",
+        "stepsInvalid": "Enter 1 to 4 steps like 1m 10m, each longer than the last, from 1m to 1d."
+      }
+    },
+    "heading": "Study: {name}",
+    "back": "Back to collection",
+    "counts": "New {new} · Learning {learning} · To review {review}",
+    "loading": "Loading your cards…",
+    "answer": {
+      "label": "Your answer",
+      "help": "Press Enter to check. Leave it empty if you don't know."
+    },
+    "check": "Check answer",
+    "hint": {
+      "button": "Show hint",
+      "shown": "Starts with “{letter}”."
+    },
+    "meaningOnly": "This card has no usable example sentence. Type the word that matches this meaning.",
+    "blank": {
+      "letters": "blank, {count, plural, one {# letter} other {# letters}}",
+      "lettersWords": "blank, {words} words, {count, plural, one {# letter} other {# letters}} in total",
+      "characters": "blank, {count, plural, one {# character} other {# characters}}",
+      "charactersWords": "blank, {words} words, {count, plural, one {# character} other {# characters}} in total"
+    },
+    "rating": {
+      "saving": "Saving your rating…",
+      "label": "How well did you remember it?",
+      "again": "Again",
+      "hard": "Hard",
+      "good": "Good",
+      "easy": "Easy",
+      "buttonLabel": "{rating} (key {key})",
+      "suggested": "Suggested: {rating}",
+      "hintNote": "You used the hint, so Hard is suggested.",
+      "keys": "Press 1 to 4 to choose, Enter to confirm."
+    },
+    "verdict": {
+      "correct": "Correct",
+      "near": "Almost correct",
+      "wrong": "Not quite",
+      "skipped": "No answer",
+      "nearTypo": "Check the marked characters.",
+      "nearAccents": "The letters are right, but the accents differ."
+    },
+    "reveal": {
+      "yours": "Your answer",
+      "correct": "Correct answer",
+      "alsoAccepted": "Also accepted: {forms}",
+      "diff": {
+        "substitute": "typed “{typed}” instead of “{expected}”",
+        "extra": "extra “{typed}”",
+        "missing": "missing “{expected}”",
+        "summary": "{count, plural, one {# difference} other {# differences}}: {details}"
+      }
+    },
+    "announce": {
+      "revealed": "{verdict}. Suggested rating: {rating}."
+    },
+    "summary": {
+      "title": "Session complete",
+      "studied": "Cards studied",
+      "correct": "Correct",
+      "next": "Next review",
+      "cards": "{count, plural, one {# card} other {# cards}}",
+      "nextToday": "Later today, {cards}",
+      "nextTomorrow": "Tomorrow, {cards}",
+      "nextDays": "{days, plural, one {In # day} other {In # days}} ({date}), {cards}",
+      "nextNone": "No reviews are scheduled yet.",
+      "limitNote": "You reached today's limit, so more cards will appear tomorrow."
+    },
+    "empty": {
+      "noCards": {
+        "title": "No cards to study yet",
+        "body": "Add a word by hand or save words from a passage, then come back to study.",
+        "cta": "Go to collection"
+      },
+      "nothingDue": {
+        "title": "Nothing due today",
+        "body": "You're all caught up. Come back when your next cards are due."
+      },
+      "limit": {
+        "title": "You've reached today's limit",
+        "body": "You've used today's new-card or review limit for this collection. More cards will appear tomorrow. You can change the limits in Study settings on the collection page."
+      }
+    },
+    "notice": {
+      "alreadyRated": "This card was already rated in another window. Showing your next card.",
+      "cardGone": "This card was removed. Showing your next card.",
+      "refreshed": "Your queue changed, so we reloaded it."
+    },
+    "errors": {
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "rateLimited": "You're answering too quickly. Wait a few seconds, then try again.",
+      "timeZone": "We couldn't read your time zone. Reload the page and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "ratingNotSaved": "Your rating wasn't saved. Choose a rating to try again."
+    },
+    "retry": "Try again"
+  },
+  "meta": {
+    "landing": {
+      "title": "Polyglot: learn words in context from what you read",
+      "description": "Paste a passage or a YouTube link and learn words in context, then review them as spaced repetition flashcards. Learn Chinese or Vietnamese vocabulary."
+    },
+    "og": {
+      "alt": "Polyglot: learn words in context from what you read"
+    }
+  },
+  "legal": {
+    "reviewNotice": "Draft for review. This page describes how Polyglot works today and has not been reviewed by a lawyer yet. It will be reviewed before launch.",
+    "updated": "Last updated {date}",
+    "contact": "[contact email — to be added before launch]",
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "What Polyglot collects, why we collect it, who else handles it and the choices you have. A plain-language draft that is still being reviewed.",
+      "sections": {
+        "collect": {
+          "title": "What we collect",
+          "body": "When you use Polyglot, we handle the following information.",
+          "items": {
+            "1": "Your account: your name, your email address and a hashed copy of your password. We do not store your password itself.",
+            "2": "If you sign in with Google: your name, your email address, your profile picture link and the sign-in tokens Google issues for your account.",
+            "3": "The native and target languages you choose.",
+            "4": "Technical sign-in details: the IP address and browser details of the devices you sign in from, kept with your sign-in session.",
+            "5": "The passages you paste, and the YouTube captions our server fetches when you analyze a video.",
+            "6": "Your saved words, your collections and your study history."
+          }
+        },
+        "use": {
+          "title": "How we use it",
+          "body": "We use your information to run Polyglot and for nothing else.",
+          "items": {
+            "1": "To analyze the text you give us, build your flashcards and schedule your reviews.",
+            "2": "To verify your email address. We send you a verification email, and its link expires after one hour.",
+            "3": "To keep you signed in and to keep the service safe, for example by limiting how often requests can be made."
+          }
+        },
+        "providers": {
+          "title": "Who else handles your information",
+          "body": "Polyglot relies on a few other services. They handle your information under their own terms and privacy policies, and we do not control how they do so.",
+          "items": {
+            "1": "The AI provider we use for analysis. We send it the text of your passage or video captions and your chosen languages. We do not send your name or your email address.",
+            "2": "The email provider that delivers your verification email. It receives your email address and the verification link.",
+            "3": "Google, if you choose to sign in with Google.",
+            "4": "The hosting provider that runs Polyglot's servers and database, and so stores the information described on this page."
+          }
+        },
+        "youtube": {
+          "title": "YouTube",
+          "body": "When you analyze a YouTube video, our server fetches its captions from YouTube. Your browser does not contact YouTube for this. The video header shows a thumbnail that our server loads for you, so your browser asks Polyglot for it, not YouTube. Your browser contacts YouTube only when you choose Open on YouTube."
+        },
+        "cookies": {
+          "title": "Cookies",
+          "body": "Polyglot uses only the cookies it needs to work. It uses no advertising cookies and no analytics in this version.",
+          "items": {
+            "1": "Sign-in cookies, which keep you signed in. A sign-in session lasts 7 days and is extended while you keep using Polyglot.",
+            "2": "A language cookie, which remembers your language choice for up to one year."
+          }
+        },
+        "noAds": {
+          "title": "No ads and no selling of data",
+          "body": "Polyglot shows no ads. We do not sell your information and we do not share it with advertisers."
+        },
+        "retention": {
+          "title": "Keeping and deleting your data",
+          "body": "We keep your account and your study data for as long as you have an account.",
+          "items": {
+            "1": "You can delete your own flashcards and collections at any time. Deleting a collection also deletes its cards and their study history.",
+            "2": "Analyzed passages and their word results are kept in a shared cache, so the same text is not analyzed twice. The cache is not linked to your account, and its entries do not expire on their own.",
+            "3": "Video captions are cached in the same way, without a link to your account, for up to 7 days (1 hour when a video has no captions)."
+          }
+        },
+        "choices": {
+          "title": "Your choices and contact",
+          "body": "There is no button to delete your account yet. To ask for a copy of your information, to have it corrected or to have your account and its data deleted, write to {contact}. Because the shared cache is not linked to your account, we cannot find or remove your passages from it."
+        },
+        "changes": {
+          "title": "Changes to this policy",
+          "body": "We may update this policy as Polyglot changes. The date at the top of the page shows when it last changed."
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms of use",
+      "description": "The rules for using Polyglot: your account, fair use, your content, AI results and the limits of our responsibility. A plain-language draft that is still being reviewed.",
+      "sections": {
+        "accept": {
+          "title": "Accepting these terms",
+          "body": "By creating an account or using Polyglot, you agree to these terms. If you do not agree, please do not use Polyglot."
+        },
+        "account": {
+          "title": "Your account",
+          "body": "You need an account to use the learning pages.",
+          "items": {
+            "1": "Verify your email address. You cannot use the learning pages until you do.",
+            "2": "Keep your password safe. You are responsible for what happens under your account."
+          }
+        },
+        "fairUse": {
+          "title": "Using Polyglot fairly",
+          "body": "Please use Polyglot the way it is meant to be used.",
+          "items": {
+            "1": "Do not abuse the service or flood it with automated requests.",
+            "2": "Respect the usage limits. Polyglot limits how often you can analyze text and make other requests.",
+            "3": "Paste only text that you have the right to use."
+          }
+        },
+        "content": {
+          "title": "Your content",
+          "body": "The text you paste and the words you save stay yours. You allow us to process them only to run Polyglot for you, for example by sending text to our AI provider for analysis. The Privacy policy has the details."
+        },
+        "ai": {
+          "title": "AI results can be wrong",
+          "body": "Meanings, examples, pronunciations and word levels are produced with the help of AI. They can be wrong or incomplete. Check anything that matters before you rely on it."
+        },
+        "youtube": {
+          "title": "YouTube",
+          "body": "YouTube videos and their captions belong to their owners. Polyglot does not host videos. It fetches captions so you can study the words, and it links to the video on YouTube. Please use videos in line with YouTube's own terms."
+        },
+        "availability": {
+          "title": "Availability and changes",
+          "body": "We work to keep Polyglot running, but we cannot promise that it will always be available or free of errors. We may change or remove features."
+        },
+        "ending": {
+          "title": "Ending your account",
+          "body": "You can stop using Polyglot at any time. We may suspend or close an account that breaks these terms. To ask us to close your account, use the contact details at the end of this page."
+        },
+        "liability": {
+          "title": "Limits of our responsibility",
+          "body": "Polyglot is provided as it is, with no promises about results. As far as the law allows, we are not responsible for losses that come from using it, including mistakes in AI results. Nothing here limits rights that the law gives you."
+        },
+        "changes": {
+          "title": "Changes to these terms",
+          "body": "We may update these terms. The date at the top of the page shows when they last changed. If you keep using Polyglot after a change, you accept the new terms."
+        },
+        "contact": {
+          "title": "Contact",
+          "body": "Questions about these terms? Write to {contact}."
+        }
+      }
+    }
+  },
+  "tour": {
+    "label": "Product tour",
+    "counter": "Step {current} of {total}",
+    "announce": "Step {current} of {total}: {title}",
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip tour",
+    "done": "Done",
+    "steps": {
+      "input": {
+        "title": "Start with some text",
+        "body": "Paste a passage here, or switch to the YouTube tab to use a video's captions."
+      },
+      "scan": {
+        "title": "Scan it",
+        "body": "Press this button and we find the words worth learning. For a video, it loads the captions first."
+      },
+      "words": {
+        "title": "Pick your words",
+        "body": "After a scan, every word comes with its meaning. Select the ones you want to keep."
+      },
+      "save": {
+        "title": "Save them to a collection",
+        "body": "Saved words become flashcards in the collection you choose."
+      },
+      "collections": {
+        "title": "Study when you're ready",
+        "body": "Open Collections to review your cards. Spaced repetition shows each card just before you'd forget it."
+      }
+    }
+  }
+}

@@ -1,0 +1,759 @@
+{
+  "nav": {
+    "brand": "Polyglot",
+    "logout": "退出登录",
+    "logoutError": "退出登录失败，请重试。",
+    "mainLabel": "主导航",
+    "analyze": "分析",
+    "collections": "单词本",
+    "help": "帮助",
+    "showTour": "查看导览"
+  },
+  "landing": {
+    "title": "Polyglot",
+    "hero": {
+      "title": "在语境中记单词，从你读到的内容开始。"
+    },
+    "tagline": "粘贴一段文字或 YouTube 链接。Polyglot 帮你结合语境记单词，并用单词卡和间隔重复来复习。",
+    "cta": "创建账号",
+    "login": "登录",
+    "demo": {
+      "alt": "示例：一段文字被扫描，关键词被高亮，其中一个词变成了闪卡。",
+      "passageLabel": "文本",
+      "saved": "已保存",
+      "pause": "暂停动画",
+      "play": "播放动画"
+    },
+    "how": {
+      "title": "怎样结合语境记单词",
+      "step1": {
+        "title": "粘贴文字或链接",
+        "body": "添加一段文字，或用 YouTube 链接获取视频字幕。"
+      },
+      "step2": {
+        "title": "选出你在意的词",
+        "body": "结合语境查看每个词的含义，选择值得保留的词。"
+      },
+      "step3": {
+        "title": "随时间持续学习",
+        "body": "保存的词会变成闪卡，并通过间隔重复来复习。"
+      }
+    },
+    "features": {
+      "title": "学习英语或越南语词汇",
+      "meanings": {
+        "title": "结合语境的释义",
+        "body": "查看每个词在你读到的句子里的含义，而不只是词典条目。"
+      },
+      "youtube": {
+        "title": "YouTube 字幕",
+        "body": "粘贴视频链接，从字幕中学习，一次一个片段。"
+      },
+      "collections": {
+        "title": "闪卡单词本",
+        "body": "把词保存到单词本，并变成闪卡。"
+      },
+      "srs": {
+        "title": "间隔重复",
+        "body": "在你快要忘记时复习每张卡片，让每次学习都很简短。"
+      },
+      "languages": {
+        "title": "三种语言",
+        "body": "用越南语、英语或中文作为你的母语，并学习另外两种之一。"
+      }
+    }
+  },
+  "publicNav": {
+    "skip": "跳到主要内容",
+    "language": "语言",
+    "footerLabel": "页脚",
+    "privacy": "隐私",
+    "terms": "条款",
+    "languagesLabel": "语言",
+    "copyright": "© {year} Polyglot"
+  },
+  "auth": {
+    "title": "欢迎使用 Polyglot",
+    "backHome": "返回首页",
+    "description": "把你读到的内容变成属于自己的词汇。",
+    "tabs": {
+      "signup": "注册",
+      "login": "登录"
+    },
+    "fields": {
+      "name": "姓名",
+      "email": "邮箱",
+      "password": "密码"
+    },
+    "submit": {
+      "signup": "创建账号",
+      "login": "登录"
+    },
+    "pending": "请稍候…",
+    "or": "或",
+    "google": "使用 Google 继续",
+    "errors": {
+      "nameRequired": "请输入你的姓名。",
+      "emailRequired": "请输入你的邮箱。",
+      "emailInvalid": "请输入有效的邮箱地址。",
+      "passwordTooShort": "密码至少需要 8 个字符。"
+    },
+    "formError": "无法完成操作，请检查你的信息后重试。",
+    "emailAlreadyRegistered": "该邮箱已注册，请直接登录。",
+    "verification": {
+      "title": "验证你的邮箱",
+      "body": "我们已发送一封验证邮件，请打开其中的链接以继续设置语言。",
+      "resend": "重新发送验证邮件",
+      "resent": "验证邮件已再次发送。"
+    }
+  },
+  "onboarding": {
+    "step": "第 {current} 步，共 {total} 步",
+    "nativeTitle": "你的母语是什么？",
+    "targetTitle": "你想学习哪种语言？",
+    "back": "返回",
+    "languages": {
+      "vi": "Tiếng Việt",
+      "en": "English",
+      "zh": "中文"
+    },
+    "errors": {
+      "sameLanguage": "目标语言不能与母语相同。",
+      "generic": "出了点问题，请重试。"
+    }
+  },
+  "languageNames": {
+    "vi": "越南语",
+    "en": "英语",
+    "zh": "中文"
+  },
+  "analysis": {
+    "title": "分析一段文本",
+    "resultTitle": "你的词汇",
+    "scan": "分析文本",
+    "scanNew": "分析新文本",
+    "inputLabel": "{target}文本",
+    "placeholder": "粘贴一段{target}文本，至少 20 个字符。",
+    "counter": "{count} / 2,000 个字符",
+    "scanning": "正在分析...",
+    "statusScanning": "正在分析你的文本。",
+    "statusSlow": "仍在处理中。较长的文本最多需要一分钟。",
+    "statusDone": "分析完成：找到 {count, plural, other {# 个单词}}。",
+    "passage": "文本",
+    "words": "词汇",
+    "wordsCount": "{count, plural, other {# 个单词}}",
+    "namesGroup": "专有名词",
+    "nameLabel": "{word}，专有名词",
+    "nameTag": "专有名词",
+    "wordLabel": "{word}，{pos}，等级 {level}",
+    "wordLabelNoLevel": "{word}，{pos}",
+    "posName": {
+      "noun": "名词",
+      "verb": "动词",
+      "adjective": "形容词",
+      "adverb": "副词",
+      "pronoun": "代词",
+      "preposition": "介词",
+      "conjunction": "连词",
+      "determiner": "限定词",
+      "particle": "助词",
+      "classifier": "量词",
+      "interjection": "感叹词",
+      "numeral": "数词",
+      "other": "其他"
+    },
+    "pos": {
+      "noun": "名词",
+      "verb": "动词",
+      "adjective": "形容词",
+      "adverb": "副词",
+      "pronoun": "代词",
+      "preposition": "介词",
+      "conjunction": "连词",
+      "determiner": "限定词",
+      "particle": "助词",
+      "classifier": "量词",
+      "interjection": "感叹词",
+      "numeral": "数词",
+      "other": "其他",
+      "selectedCommon": "已选常用词"
+    },
+    "cefrLabel": "等级 {level}",
+    "emptyWordsTitle": "没有可列出的单词",
+    "emptyWordsBody": "这段文字中的词都是常用词。你仍可点击文本中的任意单词来选择它。",
+    "youtube": {
+      "title": "通过 YouTube 视频学习",
+      "body": "粘贴视频链接，从字幕中获取词汇表。",
+      "modeLabel": "添加内容的方式",
+      "modeText": "粘贴文本",
+      "modeVideo": "YouTube 视频",
+      "urlLabel": "YouTube 链接",
+      "urlPlaceholder": "https://www.youtube.com/watch?v=…",
+      "load": "获取字幕",
+      "loading": "正在加载字幕...",
+      "pickerTitle": "选择要分析的片段",
+      "pickerHint": "每个片段按一段文字分析。选择一个片段查看其中的词汇。",
+      "segmentLabel": "第 {number} 段：{range}",
+      "analyzing": "正在分析此片段...",
+      "chooseAnother": "选择其他片段",
+      "openOnYouTube": "在 YouTube 上打开",
+      "newTabHint": "（在新标签页中打开）",
+      "untitled": "YouTube 视频",
+      "autoNote": "自动生成的字幕——可能有错误",
+      "retry": "重试",
+      "errors": {
+        "notVideo": "这不是 YouTube 视频链接。请粘贴单个视频的链接，而不是播放列表或频道。",
+        "noCaptions": "此视频没有{target}字幕。请换一个视频。",
+        "unavailable": "无法打开此视频。它可能是私享视频、已被删除、有年龄限制或在你所在的地区被屏蔽。",
+        "fetchFailed": "暂时无法加载字幕。请稍后重试。",
+        "tooLong": "此视频太长，无法加载。请换一个较短的视频。",
+        "rateLimited": "你加载视频的速度太快了。请等一分钟后再试。",
+        "expired": "字幕已重新加载。请重新选择片段。",
+        "mismatch": "这个片段看起来是{detected}，但你的目标语言是{target}。请换一个片段或视频。",
+        "mismatchOther": "这个片段看起来不是{target}。请换一个片段或视频。",
+        "generic": "无法加载此视频——请换一个试试。"
+      },
+      "showText": "显示文本",
+      "hideText": "隐藏文本",
+      "showTextLabel": "显示文本，第 {number} 段：{range}",
+      "hideTextLabel": "隐藏文本，第 {number} 段：{range}"
+    },
+    "errors": {
+      "tooShort": "再多写一点。文本至少需要 20 个字符。",
+      "tooLong": "这段文本超过 2,000 个字符。请缩短后重新分析。",
+      "mismatch": "这看起来是{detected}，但你的目标语言是{target}。请粘贴{target}文本后继续。",
+      "mismatchOther": "这看起来不是{target}。请粘贴{target}文本后继续。",
+      "unavailable": "暂时无法分析这段文本。你的文本已保留。请稍后重试。",
+      "invalidOutput": "分析结果不完整。请重新分析这段文本。",
+      "rateLimited": "你分析得太频繁了。请等待一分钟后重试。",
+      "generic": "出了点问题，请重试。",
+      "saveFailed": "无法保存你的单词。你的选择已保留。请重试。",
+      "expired": "此分析已过期。请重新分析文本后再保存单词。",
+      "collectionGone": "该单词本已不存在。请选择其他单词本后重新保存。"
+    },
+    "selectedCount": "{count, plural, =0 {未选择单词} other {已选择 # 个单词}}",
+    "clearSelection": "清除选择",
+    "legend": "下划线颜色表示该词在本文中的等级",
+    "legendCommon": "常用词",
+    "stripHint": "悬停或聚焦某个词可查看等级和释义。",
+    "stripHintNoLevel": "悬停或聚焦某个词可查看释义。",
+    "tabText": "文本",
+    "tabWords": "单词（{count}）",
+    "save": "保存 {count, plural, other {# 个单词}}",
+    "saveSuccess": "已将 {saved, plural, other {# 个单词}}保存到“{collection}”。",
+    "viewSaved": "查看单词本",
+    "badgeSaved": "已保存",
+    "badgeAlready": "已存在",
+    "alreadyHint": "已在“{collection}”中。选择它会再保存一张卡片。",
+    "savedHint": "已保存到“{collection}”。选择它会再保存一张卡片。",
+    "saveAddedExtra": "{count, plural, other {其中 # 个单词已在该单词本中，因此现在多了一张卡片。}}",
+    "saveTo": "保存到",
+    "collectionsError": "无法加载你的单词本。请刷新页面后再保存单词。",
+    "newCollectionOption": "+ 新建单词本",
+    "createAndSave": "创建并保存",
+    "createAndSaveHint": "{count, plural, other {已选择的 # 个单词将保存到其中。}}"
+  },
+  "collections": {
+    "defaultName": "我的单词",
+    "title": "单词本",
+    "defaultBadge": "默认",
+    "cardCount": "{count, plural, =0 {还没有卡片} other {# 张卡片}}",
+    "updated": "更新于 {date}",
+    "emptyBody": "你的单词本还是空的。分析一段文本并保存你想练习的单词。",
+    "emptyCta": "分析一段文本",
+    "loadError": "无法加载你的单词本。请刷新页面重试。",
+    "back": "全部单词本",
+    "notFound": {
+      "title": "找不到该单词本",
+      "body": "该单词本不存在或已被删除。"
+    },
+    "cards": {
+      "listLabel": "“{collection}”中的卡片",
+      "emptyTitle": "还没有卡片",
+      "emptyBody": "手动添加单词，或分析一段文本并保存你想练习的单词。",
+      "add": "添加单词",
+      "added": "已添加“{word}”。",
+      "form": {
+        "addTitle": "添加单词",
+        "word": "单词",
+        "phonetic": "发音",
+        "meaning": "释义",
+        "example": "例句",
+        "pos": "词性",
+        "cefr": "等级",
+        "optional": "（可选）",
+        "unspecified": "未指定",
+        "submitAdd": "添加单词",
+        "submitAddAnyway": "仍然添加",
+        "duplicateTitle": "此单词本中已存在",
+        "duplicateBody": "“{word}”在这里已有一张卡片。你仍可同时保留两张，例如释义不同的时候。",
+        "duplicateExisting": "现有释义：{meaning}",
+        "duplicateView": "查看已有卡片",
+        "errors": {
+          "wordRequired": "请输入单词。",
+          "meaningRequired": "请输入释义。",
+          "tooLong": "请使用不超过 {max} 个字符。",
+          "invalid": "请检查各字段后重试。"
+        },
+        "editTitle": "编辑卡片",
+        "submitEdit": "保存修改",
+        "submitEditAnyway": "仍然保存"
+      },
+      "edit": "编辑",
+      "editLabel": "编辑 {word}",
+      "updated": "已保存对“{word}”的修改。",
+      "deleteLabel": "删除 {word}",
+      "deleted": "已删除“{word}”。",
+      "deleteTitle": "删除“{word}”？",
+      "deleteBody": "该卡片将从“{collection}”中永久删除，无法撤销。",
+      "deleteConfirm": "删除卡片",
+      "deleteKeep": "保留卡片"
+    },
+    "new": "新建单词本",
+    "cancel": "取消",
+    "name": {
+      "createTitle": "新建单词本",
+      "renameTitle": "重命名单词本",
+      "label": "名称",
+      "placeholder": "例如：旅行词汇",
+      "counter": "{count} / 50",
+      "create": "创建单词本",
+      "save": "保存名称",
+      "errors": {
+        "required": "请输入单词本名称。",
+        "tooLong": "请使用不超过 50 个字符。"
+      }
+    },
+    "errors": {
+      "nameInvalid": "请检查名称，需为 1 到 50 个字符。",
+      "nameTaken": "你已有同名单词本。请换一个名称。",
+      "limitReached": "你已达到 100 个单词本的上限。请先删除一个再创建。",
+      "notFound": "该单词本已不存在。请返回单词本列表。",
+      "defaultProtected": "默认单词本无法删除，但可以重命名。",
+      "rateLimited": "你的操作太频繁了。请等待一分钟后重试。",
+      "network": "无法连接到服务器。请检查网络后重试。",
+      "generic": "出了点问题，请重试。",
+      "cardLimitReached": "该单词本已满（2,000 张卡片）。请创建另一个单词本继续添加。",
+      "cardNotFound": "该卡片已被删除，列表已更新。"
+    },
+    "rename": "重命名",
+    "renameLabel": "重命名 {name}",
+    "delete": "删除",
+    "deleteLabel": "删除 {name}",
+    "deleteCollection": {
+      "title": "删除“{name}”？",
+      "body": "{count, plural, =0 {这个空单词本将被永久删除。} other {这将永久删除该单词本及其中的 # 张卡片，无法撤销。}}",
+      "confirm": "删除单词本",
+      "keep": "保留单词本",
+      "done": "已删除单词本“{name}”。"
+    },
+    "defaultOption": "{name}（默认）",
+    "transfer": {
+      "export": {
+        "button": "导出",
+        "buttonLabel": "导出 {name}",
+        "menuLabel": "选择文件格式",
+        "formats": {
+          "csv": "CSV（电子表格文本）",
+          "xlsx": "Excel 工作簿 (.xlsx)",
+          "pdf": "PDF 单词表",
+          "apkg": "Anki 牌组 (.apkg)"
+        },
+        "pending": "正在准备文件…",
+        "done": "你的 {format} 文件正在下载。",
+        "emptyHint": "向此单词本添加卡片后即可导出。"
+      },
+      "errors": {
+        "exportRateLimited": "你导出得太频繁了。请等待一分钟后重试。",
+        "exportBusy": "服务器正忙于生成另一个文件。请几秒钟后重试。",
+        "exportFailed": "无法生成文件。请重试。",
+        "fileRequired": "请选择一个 CSV 或 XLSX 文件。",
+        "fileTooLarge": "文件超过 2 MB。",
+        "fileInvalid": "这不是我们能读取的 CSV 或 XLSX 文件。",
+        "encoding": "请将文件另存为 UTF-8 编码后重试。",
+        "missingWordColumn": "文件需要一列名为 word。",
+        "tooManyRows": "一个文件最多可包含 1,000 行。",
+        "noRows": "文件中没有可导入的行。",
+        "targetInvalid": "请选择要导入的单词本，或为新单词本命名。",
+        "forbidden": "我们无法确认此请求来自 Polyglot。请刷新页面后重试。",
+        "importRateLimited": "你导入得太频繁了。请等待一分钟后重试。",
+        "importFailed": "无法导入文件。请重试。"
+      },
+      "import": {
+        "issues": {
+          "required": "此项为必填。",
+          "tooLong": "此项内容过长。",
+          "invalidValue": "此项的值无效。",
+          "invalidCell": "无法将此单元格读取为文本。"
+        },
+        "fields": {
+          "word": "单词",
+          "lemma": "原形",
+          "phonetic": "发音",
+          "pos": "词性",
+          "level": "等级",
+          "meaning": "释义",
+          "example": "例句"
+        },
+        "button": "导入",
+        "title": "导入卡片",
+        "description": "从 CSV 或 Excel 文件向你的某个单词本添加卡片。确认之前不会添加任何内容。",
+        "previewDescription": "以下是此文件将执行的操作。确认之前不会添加任何内容。",
+        "doneDescription": "导入已完成。",
+        "back": "返回",
+        "close": "关闭",
+        "fileButton": "选择文件",
+        "fileButtonChange": "重新选择文件",
+        "fileNone": "尚未选择文件",
+        "fileHelp": "CSV 或 Excel (.xlsx)，最多 1,000 行，不超过 2 MB。",
+        "columnsIntro": "第一行必须是这些列名（不区分大小写）。其他列会被忽略。",
+        "columnsRequired": "必填：",
+        "columnsOptional": "选填：",
+        "templateLabel": "不确定文件格式？下载模板。",
+        "templateCsv": "下载 CSV 模板",
+        "templateXlsx": "下载 Excel 模板",
+        "templateDone": "你的 {format} 模板正在下载。",
+        "targetLabel": "将卡片添加到",
+        "targetExisting": "已有的单词本",
+        "targetNew": "新单词本",
+        "collectionLabel": "单词本",
+        "newNameLabel": "新单词本名称",
+        "preview": "预览",
+        "previewing": "正在检查文件…",
+        "fileSummary": "<b>{file}</b>：已读取 {count, plural, other {# 行}}",
+        "target": {
+          "existing": "添加到“{name}”",
+          "new": "新单词本：{name}"
+        },
+        "summary": {
+          "toAdd": "{count, plural, =0 {没有可添加的卡片} other {将添加 # 张卡片}}",
+          "duplicates": "{count, plural, other {# 张重复卡片将被跳过}}",
+          "invalid": "{count, plural, other {# 行有问题，将被跳过}}",
+          "overCapacity": "{count, plural, other {# 行超出 2,000 张卡片的上限，将被跳过}}"
+        },
+        "lists": {
+          "invalid": "有问题的行（{count}）",
+          "overCapacity": "超出上限的行（{count}）",
+          "duplicates": "重复卡片（{count}）",
+          "toAdd": "将添加的卡片（{count}）",
+          "more": "另有 {count} 项"
+        },
+        "row": "第 {row} 行",
+        "issueLine": "{field}：{reason}",
+        "kinds": {
+          "file": "在文件中重复",
+          "existing": "已在单词本中"
+        },
+        "confirm": "添加 {count, plural, other {# 张卡片}}",
+        "confirming": "正在添加卡片…",
+        "nothingToAdd": "此文件中没有可添加的新卡片。",
+        "done": "{count, plural, =0 {没有新卡片添加到“{name}”。} other {已向“{name}”添加 # 张卡片。}}",
+        "result": {
+          "duplicates": "{count, plural, other {已跳过 # 张重复卡片}}",
+          "invalid": "{count, plural, other {已跳过 # 行有问题的数据}}",
+          "overCapacity": "{count, plural, other {已跳过 # 行超出 2,000 张上限的数据}}"
+        }
+      }
+    }
+  },
+  "study": {
+    "button": "学习",
+    "buttonLabel": "学习“{name}”",
+    "dueCount": "{count, plural, =0 {没有待学卡片} other {# 张卡片待学}}",
+    "settingsButton": "学习设置",
+    "settings": {
+      "saved": "已保存学习设置。",
+      "title": "学习设置",
+      "description": "这些设置仅适用于“{collection}”。",
+      "newPerDay": {
+        "label": "每天新卡数量",
+        "help": "0 到 200，默认 20。"
+      },
+      "maxReviews": {
+        "label": "每天最多复习数",
+        "help": "0 到 1000，默认 200。"
+      },
+      "steps": {
+        "label": "学习步骤",
+        "help": "使用分钟、小时或天（m、h、d），用空格分隔，例如 1m 10m。最多 4 个步骤，每步比上一步更长，范围为 1m 到 1d。",
+        "warning": "缩短步骤会让仍在学习中的卡片直接进入首次复习。"
+      },
+      "save": "保存设置",
+      "loading": "正在加载你的设置…",
+      "loadError": "无法加载你的学习设置。请关闭此对话框后重试。",
+      "errors": {
+        "newInvalid": "请输入 0 到 200 之间的整数。",
+        "reviewsInvalid": "请输入 0 到 1000 之间的整数。",
+        "stepsInvalid": "请输入 1 到 4 个步骤，例如 1m 10m，每步比上一步更长，范围为 1m 到 1d。"
+      }
+    },
+    "heading": "学习：{name}",
+    "back": "返回单词本",
+    "counts": "新卡 {new} · 学习中 {learning} · 待复习 {review}",
+    "loading": "正在加载你的卡片…",
+    "answer": {
+      "label": "你的答案",
+      "help": "按 Enter 键检查。不知道就留空。"
+    },
+    "check": "检查答案",
+    "hint": {
+      "button": "显示提示",
+      "shown": "以“{letter}”开头。"
+    },
+    "meaningOnly": "这张卡片没有可用的例句。请输入与该释义对应的单词。",
+    "blank": {
+      "letters": "空白，{count, plural, other {# 个字母}}",
+      "lettersWords": "空白，{words} 个词，共 {count, plural, other {# 个字母}}",
+      "characters": "空白，{count, plural, other {# 个字}}",
+      "charactersWords": "空白，{words} 个词，共 {count, plural, other {# 个字}}"
+    },
+    "rating": {
+      "saving": "正在保存评分…",
+      "label": "你记得有多牢？",
+      "again": "重来",
+      "hard": "困难",
+      "good": "良好",
+      "easy": "简单",
+      "buttonLabel": "{rating}（按键 {key}）",
+      "suggested": "建议：{rating}",
+      "hintNote": "你使用了提示，因此建议选择“困难”。",
+      "keys": "按 1 到 4 选择，按 Enter 确认。"
+    },
+    "verdict": {
+      "correct": "正确",
+      "near": "差一点",
+      "wrong": "不正确",
+      "skipped": "未作答",
+      "nearTypo": "请查看标出的字符。",
+      "nearAccents": "字母正确，但声调符号不同。"
+    },
+    "reveal": {
+      "yours": "你的答案",
+      "correct": "正确答案",
+      "alsoAccepted": "也可接受：{forms}",
+      "diff": {
+        "substitute": "输入了“{typed}”，应为“{expected}”",
+        "extra": "多了“{typed}”",
+        "missing": "缺少“{expected}”",
+        "summary": "{count, plural, other {# 处不同}}：{details}"
+      }
+    },
+    "announce": {
+      "revealed": "{verdict}。建议评分：{rating}。"
+    },
+    "summary": {
+      "title": "本次学习完成",
+      "studied": "已学卡片",
+      "correct": "正确率",
+      "next": "下次复习",
+      "cards": "{count, plural, other {# 张卡片}}",
+      "nextToday": "今天稍后：{cards}",
+      "nextTomorrow": "明天：{cards}",
+      "nextDays": "{days, plural, other {# 天后}}（{date}）：{cards}",
+      "nextNone": "暂无已安排的复习。",
+      "limitNote": "你已达到今天的上限，更多卡片将在明天出现。"
+    },
+    "empty": {
+      "noCards": {
+        "title": "还没有可学习的卡片",
+        "body": "手动添加单词，或从文本中保存单词，然后再回来学习。",
+        "cta": "前往单词本"
+      },
+      "nothingDue": {
+        "title": "今天没有待学卡片",
+        "body": "你已完成当前的学习。等下一批卡片到期后再来吧。"
+      },
+      "limit": {
+        "title": "你已达到今天的上限",
+        "body": "你已用完这个单词本今天的新卡或复习上限。更多卡片将在明天出现。你可以在单词本页面的“学习设置”中修改上限。"
+      }
+    },
+    "notice": {
+      "alreadyRated": "这张卡片已在其他窗口评分。现在显示下一张。",
+      "cardGone": "该卡片已被删除。现在显示下一张。",
+      "refreshed": "你的学习队列已变化，已为你重新加载。"
+    },
+    "errors": {
+      "network": "无法连接到服务器。请检查网络后重试。",
+      "rateLimited": "你的操作太快了。请等待几秒后重试。",
+      "timeZone": "无法读取你的时区。请刷新页面后重试。",
+      "generic": "出了点问题，请重试。",
+      "ratingNotSaved": "你的评分未保存。请重新选择评分再试一次。"
+    },
+    "retry": "重试"
+  },
+  "meta": {
+    "landing": {
+      "title": "Polyglot：语境记单词，从读到的内容学起",
+      "description": "粘贴一段文字或 YouTube 链接，结合语境记单词，再用单词卡和间隔重复来复习，可学习英语或越南语。"
+    },
+    "og": {
+      "alt": "Polyglot：语境记单词，从读到的内容学起"
+    }
+  },
+  "legal": {
+    "reviewNotice": "待审核草稿。本页描述 Polyglot 目前的运作方式，尚未经律师审核，将在上线前审核。",
+    "updated": "最近更新：{date}",
+    "contact": "[联系邮箱——上线前补充]",
+    "privacy": {
+      "title": "隐私政策",
+      "description": "Polyglot 收集哪些信息、为什么收集、还有谁会处理这些信息，以及你有哪些选择。这是一份用通俗语言写成、仍在审核中的草稿。",
+      "sections": {
+        "collect": {
+          "title": "我们收集什么",
+          "body": "你使用 Polyglot 时，我们会处理以下信息。",
+          "items": {
+            "1": "你的账号信息：姓名、邮箱地址，以及密码的哈希值。我们不会保存密码本身。",
+            "2": "如果你使用 Google 登录：你的姓名、邮箱地址、头像链接，以及 Google 为你的账号签发的登录令牌。",
+            "3": "你选择的母语和目标语言。",
+            "4": "登录的技术信息：你登录所用设备的 IP 地址和浏览器信息，与你的登录会话一起保存。",
+            "5": "你粘贴的文字，以及你分析视频时我们的服务器获取的 YouTube 字幕。",
+            "6": "你保存的单词、单词本和学习记录。"
+          }
+        },
+        "use": {
+          "title": "我们如何使用这些信息",
+          "body": "我们使用你的信息来运行 Polyglot，不用于其他目的。",
+          "items": {
+            "1": "分析你提供的文字，生成你的闪卡，并安排你的复习。",
+            "2": "验证你的邮箱地址。我们会给你发送一封验证邮件，邮件中的链接一小时后失效。",
+            "3": "保持你的登录状态并保障服务安全，例如限制请求的频率。"
+          }
+        },
+        "providers": {
+          "title": "还有谁会处理你的信息",
+          "body": "Polyglot 依赖少数其他服务。它们按照各自的条款和隐私政策处理你的信息，我们无法控制它们的处理方式。",
+          "items": {
+            "1": "我们用于分析的 AI 服务商。我们会把你的文字或视频字幕以及你选择的语言发送给它，不会发送你的姓名或邮箱地址。",
+            "2": "负责发送验证邮件的邮件服务商。它会收到你的邮箱地址和验证链接。",
+            "3": "Google（仅当你选择使用 Google 登录时）。",
+            "4": "运行 Polyglot 服务器和数据库的托管服务商，因此它也存放本页所述的信息。"
+          }
+        },
+        "youtube": {
+          "title": "YouTube",
+          "body": "你分析 YouTube 视频时，我们的服务器会从 YouTube 获取该视频的字幕，你的浏览器不会为此访问 YouTube。视频标题区显示的缩略图由我们的服务器代你加载，因此你的浏览器是向 Polyglot 而不是向 YouTube 请求图片。只有当你选择“在 YouTube 上打开”时，你的浏览器才会访问 YouTube。"
+        },
+        "cookies": {
+          "title": "Cookie",
+          "body": "Polyglot 只使用运行所必需的 Cookie。当前版本没有广告 Cookie，也没有统计分析。",
+          "items": {
+            "1": "登录 Cookie，用来保持你的登录状态。一次登录会话有效期为 7 天，你持续使用 Polyglot 时会自动延长。",
+            "2": "语言 Cookie，用来记住你的语言选择，最长保存一年。"
+          }
+        },
+        "noAds": {
+          "title": "没有广告，也不出售数据",
+          "body": "Polyglot 不显示广告。我们不出售你的信息，也不会把它分享给广告商。"
+        },
+        "retention": {
+          "title": "数据的保存与删除",
+          "body": "只要你还有账号，我们就会保存你的账号和学习数据。",
+          "items": {
+            "1": "你可以随时自行删除你的闪卡和单词本。删除一个单词本时，其中的卡片及其学习记录也会一并删除。",
+            "2": "已分析的文字及其词汇结果保存在一个共享缓存中，这样同一段文字不会被重复分析。这个缓存与你的账号没有关联，其中的条目也不会自行过期。",
+            "3": "视频字幕也以同样的方式缓存，与你的账号没有关联，最长保存 7 天（没有字幕的视频为 1 小时）。"
+          }
+        },
+        "choices": {
+          "title": "你的选择与联系方式",
+          "body": "目前还没有删除账号的按钮。如需获取你的信息副本、更正信息，或删除你的账号及其数据，请写信至 {contact}。由于共享缓存与你的账号没有关联，我们无法从中找到或删除你的文字。"
+        },
+        "changes": {
+          "title": "本政策的变更",
+          "body": "随着 Polyglot 的变化，我们可能会更新本政策。页面顶部的日期表示最近一次更新的时间。"
+        }
+      }
+    },
+    "terms": {
+      "title": "使用条款",
+      "description": "使用 Polyglot 的规则：你的账号、合理使用、你的内容、AI 结果以及我们责任的限度。这是一份用通俗语言写成、仍在审核中的草稿。",
+      "sections": {
+        "accept": {
+          "title": "接受本条款",
+          "body": "创建账号或使用 Polyglot，即表示你同意本条款。如果你不同意，请不要使用 Polyglot。"
+        },
+        "account": {
+          "title": "你的账号",
+          "body": "使用学习页面需要有账号。",
+          "items": {
+            "1": "请验证你的邮箱地址。验证之前，你无法使用学习页面。",
+            "2": "请妥善保管你的密码。你需要为自己账号下发生的事情负责。"
+          }
+        },
+        "fairUse": {
+          "title": "合理使用 Polyglot",
+          "body": "请按照 Polyglot 本来的用途使用它。",
+          "items": {
+            "1": "不要滥用本服务，也不要用自动化请求使其过载。",
+            "2": "遵守使用限制。Polyglot 会限制你分析文字和发出其他请求的频率。",
+            "3": "只粘贴你有权使用的文字。"
+          }
+        },
+        "content": {
+          "title": "你的内容",
+          "body": "你粘贴的文字和保存的单词仍然属于你。你允许我们仅为了替你运行 Polyglot 而处理它们，例如把文字发送给我们的 AI 服务商进行分析。详情见隐私政策。"
+        },
+        "ai": {
+          "title": "AI 的结果可能有误",
+          "body": "释义、例句、发音和词汇等级是借助 AI 生成的，可能有误或不完整。在依赖重要内容之前，请自行核对。"
+        },
+        "youtube": {
+          "title": "YouTube",
+          "body": "YouTube 视频及其字幕归其所有者所有。Polyglot 不托管视频，只是获取字幕以便你学习其中的词汇，并提供指向 YouTube 上该视频的链接。请按照 YouTube 自己的条款使用视频。"
+        },
+        "availability": {
+          "title": "可用性与变更",
+          "body": "我们会努力让 Polyglot 保持运行，但无法保证它始终可用或没有错误。我们可能会更改或移除某些功能。"
+        },
+        "ending": {
+          "title": "终止账号",
+          "body": "你可以随时停止使用 Polyglot。对于违反本条款的账号，我们可能会暂停或关闭。如需请我们关闭你的账号，请使用本页末尾的联系方式。"
+        },
+        "liability": {
+          "title": "我们责任的限度",
+          "body": "Polyglot 按现状提供，不对结果作任何保证。在法律允许的范围内，对于因使用 Polyglot 造成的损失，包括 AI 结果中的错误，我们不承担责任。本条款中的任何内容都不限制法律赋予你的权利。"
+        },
+        "changes": {
+          "title": "本条款的变更",
+          "body": "我们可能会更新本条款。页面顶部的日期表示最近一次更新的时间。如果你在变更后继续使用 Polyglot，即表示你接受新的条款。"
+        },
+        "contact": {
+          "title": "联系我们",
+          "body": "对本条款有疑问？请写信至 {contact}。"
+        }
+      }
+    }
+  },
+  "tour": {
+    "label": "产品导览",
+    "counter": "第 {current} 步，共 {total} 步",
+    "announce": "第 {current} 步，共 {total} 步：{title}",
+    "next": "下一步",
+    "back": "上一步",
+    "skip": "跳过导览",
+    "done": "完成",
+    "steps": {
+      "input": {
+        "title": "从一段文字开始",
+        "body": "在这里粘贴一段文字，或切换到 YouTube 标签页使用视频字幕。"
+      },
+      "scan": {
+        "title": "开始分析",
+        "body": "点击这个按钮，我们会找出值得学的词。对于视频，会先加载字幕。"
+      },
+      "words": {
+        "title": "选出你想学的词",
+        "body": "分析后，每个词都附有释义。选择你想保留的词。"
+      },
+      "save": {
+        "title": "保存到单词本",
+        "body": "保存的词会成为你所选单词本中的闪卡。"
+      },
+      "collections": {
+        "title": "准备好就开始学习",
+        "body": "打开单词本复习你的卡片。间隔重复会在你快要忘记时再次显示每张卡片。"
+      }
+    }
+  }
+}

@@ -1,0 +1,759 @@
+{
+  "nav": {
+    "brand": "Polyglot",
+    "logout": "Đăng xuất",
+    "logoutError": "Không thể đăng xuất. Vui lòng thử lại.",
+    "mainLabel": "Điều hướng chính",
+    "analyze": "Phân tích",
+    "collections": "Bộ thẻ",
+    "help": "Trợ giúp",
+    "showTour": "Xem lại hướng dẫn"
+  },
+  "landing": {
+    "title": "Polyglot",
+    "hero": {
+      "title": "Học từ vựng theo ngữ cảnh từ bài bạn đọc."
+    },
+    "tagline": "Dán một đoạn văn hoặc liên kết YouTube. Học từ vựng theo ngữ cảnh cùng Polyglot, rồi ghi nhớ bằng flashcard và lặp lại ngắt quãng.",
+    "cta": "Tạo tài khoản",
+    "login": "Đăng nhập",
+    "demo": {
+      "alt": "Ví dụ: một đoạn văn được phân tích, các từ chính được đánh dấu và một từ trở thành thẻ ghi nhớ.",
+      "passageLabel": "Đoạn văn",
+      "saved": "Đã lưu",
+      "pause": "Tạm dừng hoạt ảnh",
+      "play": "Phát hoạt ảnh"
+    },
+    "how": {
+      "title": "Cách học từ vựng theo ngữ cảnh",
+      "step1": {
+        "title": "Dán văn bản hoặc liên kết",
+        "body": "Thêm một đoạn văn, hoặc liên kết YouTube để dùng phụ đề của video."
+      },
+      "step2": {
+        "title": "Chọn những từ bạn quan tâm",
+        "body": "Xem nghĩa của từng từ theo ngữ cảnh. Chọn những từ đáng giữ lại."
+      },
+      "step3": {
+        "title": "Học dần theo thời gian",
+        "body": "Từ đã lưu trở thành thẻ ghi nhớ, được ôn lại bằng lặp lại ngắt quãng."
+      }
+    },
+    "features": {
+      "title": "Học từ vựng tiếng Anh hoặc tiếng Trung",
+      "meanings": {
+        "title": "Nghĩa theo ngữ cảnh",
+        "body": "Xem từ có nghĩa gì trong chính câu bạn gặp, không chỉ là mục từ trong từ điển."
+      },
+      "youtube": {
+        "title": "Phụ đề YouTube",
+        "body": "Dán liên kết video và học từ phụ đề, từng đoạn một."
+      },
+      "collections": {
+        "title": "Bộ thẻ ghi nhớ",
+        "body": "Lưu từ vào các bộ thẻ và biến chúng thành thẻ ghi nhớ."
+      },
+      "srs": {
+        "title": "Lặp lại ngắt quãng",
+        "body": "Ôn mỗi thẻ đúng lúc bạn sắp quên, để mỗi buổi học ngắn gọn."
+      },
+      "languages": {
+        "title": "Ba ngôn ngữ",
+        "body": "Dùng tiếng Việt, tiếng Anh hoặc tiếng Trung làm ngôn ngữ của bạn và học một trong hai ngôn ngữ còn lại."
+      }
+    }
+  },
+  "publicNav": {
+    "skip": "Bỏ qua đến nội dung",
+    "language": "Ngôn ngữ",
+    "footerLabel": "Chân trang",
+    "privacy": "Quyền riêng tư",
+    "terms": "Điều khoản",
+    "languagesLabel": "Ngôn ngữ",
+    "copyright": "© {year} Polyglot"
+  },
+  "auth": {
+    "title": "Chào mừng đến với Polyglot",
+    "backHome": "Về trang chủ",
+    "description": "Biến những gì bạn đọc thành vốn từ vựng của riêng bạn.",
+    "tabs": {
+      "signup": "Đăng ký",
+      "login": "Đăng nhập"
+    },
+    "fields": {
+      "name": "Tên",
+      "email": "Email",
+      "password": "Mật khẩu"
+    },
+    "submit": {
+      "signup": "Tạo tài khoản",
+      "login": "Đăng nhập"
+    },
+    "pending": "Vui lòng chờ…",
+    "or": "hoặc",
+    "google": "Tiếp tục với Google",
+    "errors": {
+      "nameRequired": "Vui lòng nhập tên của bạn.",
+      "emailRequired": "Vui lòng nhập email của bạn.",
+      "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ.",
+      "passwordTooShort": "Mật khẩu phải có ít nhất 8 ký tự."
+    },
+    "formError": "Chúng tôi không thể hoàn tất yêu cầu. Vui lòng kiểm tra thông tin và thử lại.",
+    "emailAlreadyRegistered": "Email này đã được đăng ký. Vui lòng đăng nhập.",
+    "verification": {
+      "title": "Xác minh email của bạn",
+      "body": "Chúng tôi đã gửi một liên kết xác minh. Hãy mở liên kết để tiếp tục thiết lập ngôn ngữ.",
+      "resend": "Gửi lại email xác minh",
+      "resent": "Đã gửi lại email xác minh."
+    }
+  },
+  "onboarding": {
+    "step": "Bước {current} trên {total}",
+    "nativeTitle": "Ngôn ngữ mẹ đẻ của bạn là gì?",
+    "targetTitle": "Bạn muốn học ngôn ngữ nào?",
+    "back": "Quay lại",
+    "languages": {
+      "vi": "Tiếng Việt",
+      "en": "English",
+      "zh": "中文"
+    },
+    "errors": {
+      "sameLanguage": "Ngôn ngữ muốn học phải khác với ngôn ngữ mẹ đẻ.",
+      "generic": "Đã xảy ra lỗi. Vui lòng thử lại."
+    }
+  },
+  "languageNames": {
+    "vi": "Tiếng Việt",
+    "en": "Tiếng Anh",
+    "zh": "Tiếng Trung"
+  },
+  "analysis": {
+    "title": "Phân tích một đoạn văn",
+    "resultTitle": "Từ vựng của bạn",
+    "scan": "Phân tích văn bản",
+    "scanNew": "Phân tích văn bản mới",
+    "inputLabel": "Đoạn văn bằng {target}",
+    "placeholder": "Dán một đoạn văn bằng {target}. Tối thiểu 20 ký tự.",
+    "counter": "{count} / 2.000 ký tự",
+    "scanning": "Đang phân tích...",
+    "statusScanning": "Đang phân tích văn bản của bạn.",
+    "statusSlow": "Vẫn đang xử lý. Đoạn văn dài có thể mất đến một phút.",
+    "statusDone": "Đã xong: tìm thấy {count, plural, other {# từ}}.",
+    "passage": "Đoạn văn",
+    "words": "Từ vựng",
+    "wordsCount": "{count, plural, other {# từ}}",
+    "namesGroup": "Tên riêng",
+    "nameLabel": "{word}, tên riêng",
+    "nameTag": "Tên riêng",
+    "wordLabel": "{word}, {pos}, cấp độ {level}",
+    "wordLabelNoLevel": "{word}, {pos}",
+    "posName": {
+      "noun": "danh từ",
+      "verb": "động từ",
+      "adjective": "tính từ",
+      "adverb": "trạng từ",
+      "pronoun": "đại từ",
+      "preposition": "giới từ",
+      "conjunction": "liên từ",
+      "determiner": "hạn định từ",
+      "particle": "trợ từ",
+      "classifier": "loại từ",
+      "interjection": "thán từ",
+      "numeral": "số từ",
+      "other": "khác"
+    },
+    "pos": {
+      "noun": "Danh từ",
+      "verb": "Động từ",
+      "adjective": "Tính từ",
+      "adverb": "Trạng từ",
+      "pronoun": "Đại từ",
+      "preposition": "Giới từ",
+      "conjunction": "Liên từ",
+      "determiner": "Hạn định từ",
+      "particle": "Trợ từ",
+      "classifier": "Loại từ",
+      "interjection": "Thán từ",
+      "numeral": "Số từ",
+      "other": "Khác",
+      "selectedCommon": "Từ thông dụng đã chọn"
+    },
+    "cefrLabel": "Cấp độ {level}",
+    "emptyWordsTitle": "Không có từ nào để liệt kê",
+    "emptyWordsBody": "Mọi từ trong đoạn văn này đều là từ thông dụng. Bấm vào một từ trong đoạn văn để vẫn chọn nó.",
+    "youtube": {
+      "title": "Học từ video YouTube",
+      "body": "Dán liên kết video để nhận danh sách từ từ phụ đề.",
+      "modeLabel": "Cách thêm nội dung",
+      "modeText": "Dán văn bản",
+      "modeVideo": "Video YouTube",
+      "urlLabel": "Liên kết YouTube",
+      "urlPlaceholder": "https://www.youtube.com/watch?v=…",
+      "load": "Lấy phụ đề",
+      "loading": "Đang tải phụ đề...",
+      "pickerTitle": "Chọn một đoạn để phân tích",
+      "pickerHint": "Mỗi đoạn được phân tích như một đoạn văn. Chọn một đoạn để xem từ vựng.",
+      "segmentLabel": "Đoạn {number}: {range}",
+      "analyzing": "Đang phân tích đoạn này...",
+      "chooseAnother": "Chọn đoạn khác",
+      "openOnYouTube": "Mở trên YouTube",
+      "newTabHint": "(mở trong thẻ mới)",
+      "untitled": "Video YouTube",
+      "autoNote": "Phụ đề tự động — có thể có lỗi",
+      "retry": "Thử lại",
+      "errors": {
+        "notVideo": "Đây không phải liên kết đến một video YouTube. Hãy dán liên kết của một video, không phải danh sách phát hay kênh.",
+        "noCaptions": "Video này không có phụ đề {target}. Hãy thử video khác.",
+        "unavailable": "Không thể mở video này. Video có thể ở chế độ riêng tư, đã bị xóa, giới hạn độ tuổi hoặc bị chặn ở khu vực của bạn.",
+        "fetchFailed": "Hiện không tải được phụ đề. Hãy thử lại sau giây lát.",
+        "tooLong": "Video này quá dài để tải. Hãy thử video ngắn hơn.",
+        "rateLimited": "Bạn đang tải video quá nhanh. Hãy đợi một phút rồi thử lại.",
+        "expired": "Phụ đề đã được tải lại. Hãy chọn lại đoạn.",
+        "mismatch": "Đoạn này có vẻ là {detected}, nhưng ngôn ngữ mục tiêu của bạn là {target}. Hãy thử đoạn khác hoặc video khác.",
+        "mismatchOther": "Đoạn này có vẻ không phải {target}. Hãy thử đoạn khác hoặc video khác.",
+        "generic": "Không tải được video này — hãy thử video khác."
+      },
+      "showText": "Hiện văn bản",
+      "hideText": "Ẩn văn bản",
+      "showTextLabel": "Hiện văn bản của đoạn {number}: {range}",
+      "hideTextLabel": "Ẩn văn bản của đoạn {number}: {range}"
+    },
+    "errors": {
+      "tooShort": "Hãy thêm một chút văn bản. Đoạn văn cần ít nhất 20 ký tự.",
+      "tooLong": "Đoạn văn này dài hơn 2.000 ký tự. Hãy rút ngắn rồi phân tích lại.",
+      "mismatch": "Có vẻ đây là {detected}, nhưng ngôn ngữ đích của bạn là {target}. Hãy dán một đoạn văn bằng {target} để tiếp tục.",
+      "mismatchOther": "Đoạn văn này có vẻ không phải {target}. Hãy dán một đoạn văn bằng {target} để tiếp tục.",
+      "unavailable": "Hiện chưa thể phân tích văn bản này. Văn bản của bạn vẫn được giữ lại. Hãy thử lại sau giây lát.",
+      "invalidOutput": "Kết quả phân tích chưa hợp lệ. Hãy phân tích lại văn bản.",
+      "rateLimited": "Bạn đang phân tích quá nhanh. Hãy đợi một phút rồi thử lại.",
+      "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
+      "saveFailed": "Không thể lưu các từ của bạn. Lựa chọn của bạn vẫn được giữ lại. Hãy thử lại.",
+      "expired": "Kết quả phân tích này đã hết hạn. Hãy phân tích lại văn bản để lưu từ.",
+      "collectionGone": "Bộ thẻ đó không còn tồn tại. Hãy chọn bộ thẻ khác rồi lưu lại."
+    },
+    "selectedCount": "{count, plural, =0 {Chưa chọn từ nào} other {Đã chọn # từ}}",
+    "clearSelection": "Bỏ chọn tất cả",
+    "legend": "Màu gạch chân cho biết cấp độ trong đoạn văn này",
+    "legendCommon": "Từ thông dụng",
+    "stripHint": "Di chuột hoặc chọn một từ để xem cấp độ và nghĩa.",
+    "stripHintNoLevel": "Di chuột hoặc chọn một từ để xem nghĩa.",
+    "tabText": "Văn bản",
+    "tabWords": "Từ ({count})",
+    "save": "Lưu {count, plural, other {# từ}}",
+    "saveSuccess": "Đã lưu {saved, plural, other {# từ}} vào {collection}.",
+    "viewSaved": "Xem bộ thẻ",
+    "badgeSaved": "Đã lưu",
+    "badgeAlready": "Đã có",
+    "alreadyHint": "Đã có trong {collection}. Chọn từ này sẽ lưu thêm một thẻ.",
+    "savedHint": "Đã lưu vào {collection}. Chọn từ này sẽ lưu thêm một thẻ.",
+    "saveAddedExtra": "{count, plural, other {# từ trong số đó đã có trong bộ thẻ này nên giờ có thêm một thẻ nữa.}}",
+    "saveTo": "Lưu vào",
+    "collectionsError": "Không thể tải các bộ thẻ của bạn. Hãy tải lại trang để lưu từ.",
+    "newCollectionOption": "+ Bộ thẻ mới",
+    "createAndSave": "Tạo và lưu",
+    "createAndSaveHint": "{count, plural, other {# từ đã chọn sẽ được lưu vào đó.}}"
+  },
+  "collections": {
+    "defaultName": "Từ của tôi",
+    "title": "Bộ thẻ",
+    "defaultBadge": "Mặc định",
+    "cardCount": "{count, plural, =0 {Chưa có thẻ} other {# thẻ}}",
+    "updated": "Cập nhật {date}",
+    "emptyBody": "Các bộ thẻ của bạn còn trống. Hãy phân tích một đoạn văn và lưu những từ bạn muốn luyện tập.",
+    "emptyCta": "Phân tích một đoạn văn",
+    "loadError": "Không thể tải các bộ thẻ của bạn. Hãy tải lại trang để thử lại.",
+    "back": "Tất cả bộ thẻ",
+    "notFound": {
+      "title": "Không tìm thấy bộ thẻ",
+      "body": "Bộ thẻ này không tồn tại hoặc đã bị xóa."
+    },
+    "cards": {
+      "listLabel": "Các thẻ trong {collection}",
+      "emptyTitle": "Chưa có thẻ nào",
+      "emptyBody": "Hãy thêm từ thủ công, hoặc phân tích một đoạn văn và lưu những từ bạn muốn luyện tập.",
+      "add": "Thêm từ",
+      "added": "Đã thêm “{word}”.",
+      "form": {
+        "addTitle": "Thêm một từ",
+        "word": "Từ",
+        "phonetic": "Phiên âm",
+        "meaning": "Nghĩa",
+        "example": "Câu ví dụ",
+        "pos": "Từ loại",
+        "cefr": "Cấp độ",
+        "optional": "(không bắt buộc)",
+        "unspecified": "Chưa xác định",
+        "submitAdd": "Thêm từ",
+        "submitAddAnyway": "Vẫn thêm",
+        "duplicateTitle": "Đã có trong bộ thẻ này",
+        "duplicateBody": "“{word}” đã có một thẻ ở đây. Bạn vẫn có thể giữ cả hai, ví dụ khi nghĩa khác nhau.",
+        "duplicateExisting": "Nghĩa hiện có: {meaning}",
+        "duplicateView": "Xem thẻ hiện có",
+        "errors": {
+          "wordRequired": "Hãy nhập từ.",
+          "meaningRequired": "Hãy nhập nghĩa.",
+          "tooLong": "Dùng tối đa {max} ký tự.",
+          "invalid": "Hãy kiểm tra lại các trường rồi thử lại."
+        },
+        "editTitle": "Sửa thẻ",
+        "submitEdit": "Lưu thay đổi",
+        "submitEditAnyway": "Vẫn lưu"
+      },
+      "edit": "Sửa",
+      "editLabel": "Sửa {word}",
+      "updated": "Đã lưu thay đổi cho “{word}”.",
+      "deleteLabel": "Xóa {word}",
+      "deleted": "Đã xóa “{word}”.",
+      "deleteTitle": "Xóa “{word}”?",
+      "deleteBody": "Thẻ này sẽ bị xóa vĩnh viễn khỏi {collection}. Bạn không thể hoàn tác.",
+      "deleteConfirm": "Xóa thẻ",
+      "deleteKeep": "Giữ thẻ"
+    },
+    "new": "Tạo bộ thẻ mới",
+    "cancel": "Hủy",
+    "name": {
+      "createTitle": "Bộ thẻ mới",
+      "renameTitle": "Đổi tên bộ thẻ",
+      "label": "Tên",
+      "placeholder": "Ví dụ: Từ vựng du lịch",
+      "counter": "{count} / 50",
+      "create": "Tạo bộ thẻ",
+      "save": "Lưu tên",
+      "errors": {
+        "required": "Hãy nhập tên cho bộ thẻ.",
+        "tooLong": "Dùng tối đa 50 ký tự."
+      }
+    },
+    "errors": {
+      "nameInvalid": "Hãy kiểm tra tên. Tên cần từ 1 đến 50 ký tự.",
+      "nameTaken": "Bạn đã có một bộ thẻ với tên này. Hãy chọn tên khác.",
+      "limitReached": "Bạn đã đạt giới hạn 100 bộ thẻ. Hãy xóa một bộ để tạo bộ mới.",
+      "notFound": "Bộ thẻ này không còn tồn tại. Hãy quay lại danh sách bộ thẻ.",
+      "defaultProtected": "Không thể xóa bộ thẻ mặc định. Bạn có thể đổi tên nó.",
+      "rateLimited": "Bạn đang thay đổi quá nhanh. Hãy đợi một phút rồi thử lại.",
+      "network": "Không thể kết nối tới máy chủ. Hãy kiểm tra kết nối rồi thử lại.",
+      "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
+      "cardLimitReached": "Bộ thẻ này đã đầy (2.000 thẻ). Hãy tạo bộ thẻ khác để tiếp tục thêm từ.",
+      "cardNotFound": "Thẻ này đã bị xóa. Danh sách đã được cập nhật."
+    },
+    "rename": "Đổi tên",
+    "renameLabel": "Đổi tên {name}",
+    "delete": "Xóa",
+    "deleteLabel": "Xóa {name}",
+    "deleteCollection": {
+      "title": "Xóa {name}?",
+      "body": "{count, plural, =0 {Bộ thẻ trống này sẽ bị xóa vĩnh viễn.} other {Thao tác này xóa vĩnh viễn bộ thẻ và # thẻ trong đó. Bạn không thể hoàn tác.}}",
+      "confirm": "Xóa bộ thẻ",
+      "keep": "Giữ bộ thẻ",
+      "done": "Đã xóa bộ thẻ “{name}”."
+    },
+    "defaultOption": "{name} (mặc định)",
+    "transfer": {
+      "export": {
+        "button": "Xuất",
+        "buttonLabel": "Xuất {name}",
+        "menuLabel": "Chọn định dạng tệp",
+        "formats": {
+          "csv": "CSV (văn bản bảng tính)",
+          "xlsx": "Sổ làm việc Excel (.xlsx)",
+          "pdf": "Danh sách từ PDF",
+          "apkg": "Bộ thẻ Anki (.apkg)"
+        },
+        "pending": "Đang chuẩn bị tệp…",
+        "done": "Tệp {format} của bạn đang được tải xuống.",
+        "emptyHint": "Hãy thêm thẻ vào bộ thẻ này để xuất."
+      },
+      "errors": {
+        "exportRateLimited": "Bạn xuất tệp quá thường xuyên. Hãy đợi một phút rồi thử lại.",
+        "exportBusy": "Máy chủ đang bận tạo một tệp khác. Hãy thử lại sau vài giây.",
+        "exportFailed": "Chúng tôi không tạo được tệp. Vui lòng thử lại.",
+        "fileRequired": "Hãy chọn một tệp CSV hoặc XLSX.",
+        "fileTooLarge": "Tệp lớn hơn 2 MB.",
+        "fileInvalid": "Đây không phải tệp CSV hoặc XLSX mà chúng tôi đọc được.",
+        "encoding": "Hãy lưu tệp dưới dạng UTF-8 rồi thử lại.",
+        "missingWordColumn": "Tệp cần có một cột tên là word.",
+        "tooManyRows": "Một tệp chứa tối đa 1.000 dòng.",
+        "noRows": "Tệp không có dòng nào để nhập.",
+        "targetInvalid": "Hãy chọn bộ thẻ để nhập vào, hoặc đặt tên cho một bộ thẻ mới.",
+        "forbidden": "Chúng tôi không xác nhận được yêu cầu này đến từ Polyglot. Hãy tải lại trang rồi thử lại.",
+        "importRateLimited": "Bạn nhập tệp quá thường xuyên. Hãy đợi một phút rồi thử lại.",
+        "importFailed": "Chúng tôi không nhập được tệp. Vui lòng thử lại."
+      },
+      "import": {
+        "issues": {
+          "required": "Giá trị này là bắt buộc.",
+          "tooLong": "Giá trị này quá dài.",
+          "invalidValue": "Giá trị này không hợp lệ.",
+          "invalidCell": "Không đọc được ô này dưới dạng văn bản."
+        },
+        "fields": {
+          "word": "Từ",
+          "lemma": "Dạng gốc",
+          "phonetic": "Phiên âm",
+          "pos": "Từ loại",
+          "level": "Cấp độ",
+          "meaning": "Nghĩa",
+          "example": "Câu ví dụ"
+        },
+        "button": "Nhập",
+        "title": "Nhập thẻ",
+        "description": "Thêm thẻ từ tệp CSV hoặc Excel vào một bộ thẻ của bạn. Sẽ không có gì được thêm cho đến khi bạn xác nhận.",
+        "previewDescription": "Đây là những gì tệp này sẽ thực hiện. Sẽ không có gì được thêm cho đến khi bạn xác nhận.",
+        "doneDescription": "Đã nhập xong.",
+        "back": "Quay lại",
+        "close": "Đóng",
+        "fileButton": "Chọn tệp",
+        "fileButtonChange": "Chọn tệp khác",
+        "fileNone": "Chưa chọn tệp",
+        "fileHelp": "CSV hoặc Excel (.xlsx), tối đa 1.000 dòng và 2 MB.",
+        "columnsIntro": "Dòng đầu tiên phải chứa các tên cột này (không phân biệt chữ hoa, chữ thường). Các cột khác sẽ bị bỏ qua.",
+        "columnsRequired": "Bắt buộc:",
+        "columnsOptional": "Không bắt buộc:",
+        "templateLabel": "Chưa biết định dạng tệp? Hãy tải một tệp mẫu.",
+        "templateCsv": "Tải mẫu CSV",
+        "templateXlsx": "Tải mẫu Excel",
+        "templateDone": "Mẫu {format} của bạn đang được tải xuống.",
+        "targetLabel": "Thêm thẻ vào",
+        "targetExisting": "Bộ thẻ có sẵn",
+        "targetNew": "Bộ thẻ mới",
+        "collectionLabel": "Bộ thẻ",
+        "newNameLabel": "Tên bộ thẻ mới",
+        "preview": "Xem trước",
+        "previewing": "Đang kiểm tra tệp…",
+        "fileSummary": "<b>{file}</b>: đã đọc {count, plural, other {# dòng}}",
+        "target": {
+          "existing": "Thêm vào {name}",
+          "new": "Bộ thẻ mới: {name}"
+        },
+        "summary": {
+          "toAdd": "{count, plural, =0 {Không có thẻ nào để thêm} other {Sẽ thêm # thẻ}}",
+          "duplicates": "{count, plural, other {# thẻ trùng sẽ bị bỏ qua}}",
+          "invalid": "{count, plural, other {# dòng có lỗi và sẽ bị bỏ qua}}",
+          "overCapacity": "{count, plural, other {# dòng vượt giới hạn 2.000 thẻ và sẽ bị bỏ qua}}"
+        },
+        "lists": {
+          "invalid": "Dòng có lỗi ({count})",
+          "overCapacity": "Dòng vượt giới hạn ({count})",
+          "duplicates": "Thẻ trùng ({count})",
+          "toAdd": "Thẻ sẽ thêm ({count})",
+          "more": "và {count} mục nữa"
+        },
+        "row": "Dòng {row}",
+        "issueLine": "{field}: {reason}",
+        "kinds": {
+          "file": "lặp lại trong tệp",
+          "existing": "đã có trong bộ thẻ"
+        },
+        "confirm": "Thêm {count, plural, other {# thẻ}}",
+        "confirming": "Đang thêm thẻ…",
+        "nothingToAdd": "Tệp này không có thẻ mới nào để thêm.",
+        "done": "{count, plural, =0 {Không có thẻ mới nào được thêm vào {name}.} other {Đã thêm # thẻ vào {name}.}}",
+        "result": {
+          "duplicates": "{count, plural, other {# thẻ trùng đã bỏ qua}}",
+          "invalid": "{count, plural, other {# dòng có lỗi đã bỏ qua}}",
+          "overCapacity": "{count, plural, other {# dòng vượt giới hạn 2.000 thẻ đã bỏ qua}}"
+        }
+      }
+    }
+  },
+  "study": {
+    "button": "Học",
+    "buttonLabel": "Học bộ thẻ {name}",
+    "dueCount": "{count, plural, =0 {Không có thẻ đến hạn} other {# thẻ đến hạn}}",
+    "settingsButton": "Cài đặt học",
+    "settings": {
+      "saved": "Đã lưu cài đặt học.",
+      "title": "Cài đặt học",
+      "description": "Các cài đặt này chỉ áp dụng cho {collection}.",
+      "newPerDay": {
+        "label": "Số thẻ mới mỗi ngày",
+        "help": "Từ 0 đến 200. Mặc định 20."
+      },
+      "maxReviews": {
+        "label": "Số lượt ôn tối đa mỗi ngày",
+        "help": "Từ 0 đến 1000. Mặc định 200."
+      },
+      "steps": {
+        "label": "Các bước học",
+        "help": "Dùng phút, giờ hoặc ngày (m, h, d) cách nhau bằng dấu cách, ví dụ 1m 10m. Tối đa 4 bước, mỗi bước dài hơn bước trước, từ 1m đến 1d.",
+        "warning": "Rút ngắn các bước sẽ chuyển những thẻ đang học sang lần ôn đầu tiên."
+      },
+      "save": "Lưu cài đặt",
+      "loading": "Đang tải cài đặt của bạn…",
+      "loadError": "Không thể tải cài đặt học của bạn. Hãy đóng hộp thoại này rồi thử lại.",
+      "errors": {
+        "newInvalid": "Hãy nhập số nguyên từ 0 đến 200.",
+        "reviewsInvalid": "Hãy nhập số nguyên từ 0 đến 1000.",
+        "stepsInvalid": "Hãy nhập 1 đến 4 bước như 1m 10m, mỗi bước dài hơn bước trước, từ 1m đến 1d."
+      }
+    },
+    "heading": "Học: {name}",
+    "back": "Về bộ thẻ",
+    "counts": "Mới {new} · Đang học {learning} · Cần ôn {review}",
+    "loading": "Đang tải các thẻ của bạn…",
+    "answer": {
+      "label": "Câu trả lời của bạn",
+      "help": "Nhấn Enter để kiểm tra. Để trống nếu bạn không biết."
+    },
+    "check": "Kiểm tra",
+    "hint": {
+      "button": "Gợi ý",
+      "shown": "Bắt đầu bằng “{letter}”."
+    },
+    "meaningOnly": "Thẻ này chưa có câu ví dụ phù hợp. Hãy nhập từ có nghĩa này.",
+    "blank": {
+      "letters": "chỗ trống, {count, plural, other {# chữ cái}}",
+      "lettersWords": "chỗ trống, {words} từ, tổng cộng {count, plural, other {# chữ cái}}",
+      "characters": "chỗ trống, {count, plural, other {# chữ Hán}}",
+      "charactersWords": "chỗ trống, {words} từ, tổng cộng {count, plural, other {# chữ Hán}}"
+    },
+    "rating": {
+      "saving": "Đang lưu đánh giá…",
+      "label": "Bạn nhớ từ này tốt đến mức nào?",
+      "again": "Học lại",
+      "hard": "Khó",
+      "good": "Tốt",
+      "easy": "Dễ",
+      "buttonLabel": "{rating} (phím {key})",
+      "suggested": "Đề xuất: {rating}",
+      "hintNote": "Bạn đã dùng gợi ý nên mức Khó được đề xuất.",
+      "keys": "Nhấn 1 đến 4 để chọn, Enter để xác nhận."
+    },
+    "verdict": {
+      "correct": "Chính xác",
+      "near": "Gần đúng",
+      "wrong": "Chưa đúng",
+      "skipped": "Chưa trả lời",
+      "nearTypo": "Hãy xem các ký tự được đánh dấu.",
+      "nearAccents": "Các chữ cái đúng nhưng dấu chưa đúng."
+    },
+    "reveal": {
+      "yours": "Câu trả lời của bạn",
+      "correct": "Đáp án đúng",
+      "alsoAccepted": "Cũng được chấp nhận: {forms}",
+      "diff": {
+        "substitute": "đã nhập “{typed}” thay vì “{expected}”",
+        "extra": "thừa “{typed}”",
+        "missing": "thiếu “{expected}”",
+        "summary": "{count, plural, other {# điểm khác}}: {details}"
+      }
+    },
+    "announce": {
+      "revealed": "{verdict}. Mức đề xuất: {rating}."
+    },
+    "summary": {
+      "title": "Hoàn thành phiên học",
+      "studied": "Thẻ đã học",
+      "correct": "Tỷ lệ đúng",
+      "next": "Lần ôn tiếp theo",
+      "cards": "{count, plural, other {# thẻ}}",
+      "nextToday": "Hôm nay, {cards}",
+      "nextTomorrow": "Ngày mai, {cards}",
+      "nextDays": "{days, plural, other {Sau # ngày}} ({date}), {cards}",
+      "nextNone": "Chưa có lần ôn nào được lên lịch.",
+      "limitNote": "Bạn đã đạt giới hạn hôm nay nên sẽ có thêm thẻ vào ngày mai."
+    },
+    "empty": {
+      "noCards": {
+        "title": "Chưa có thẻ để học",
+        "body": "Hãy thêm từ thủ công hoặc lưu từ từ một đoạn văn, rồi quay lại để học.",
+        "cta": "Đến bộ thẻ"
+      },
+      "nothingDue": {
+        "title": "Hôm nay chưa có thẻ nào đến hạn",
+        "body": "Bạn đã học xong phần hiện có. Hãy quay lại khi có thẻ đến hạn."
+      },
+      "limit": {
+        "title": "Bạn đã đạt giới hạn hôm nay",
+        "body": "Bạn đã dùng hết giới hạn thẻ mới hoặc lượt ôn hôm nay của bộ thẻ này. Sẽ có thêm thẻ vào ngày mai. Bạn có thể đổi giới hạn trong Cài đặt học ở trang bộ thẻ."
+      }
+    },
+    "notice": {
+      "alreadyRated": "Thẻ này đã được đánh giá ở cửa sổ khác. Đang hiển thị thẻ tiếp theo.",
+      "cardGone": "Thẻ này đã bị xóa. Đang hiển thị thẻ tiếp theo.",
+      "refreshed": "Hàng đợi của bạn đã thay đổi nên chúng tôi đã tải lại."
+    },
+    "errors": {
+      "network": "Không thể kết nối tới máy chủ. Hãy kiểm tra kết nối rồi thử lại.",
+      "rateLimited": "Bạn đang trả lời quá nhanh. Hãy đợi vài giây rồi thử lại.",
+      "timeZone": "Không thể xác định múi giờ của bạn. Hãy tải lại trang rồi thử lại.",
+      "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
+      "ratingNotSaved": "Đánh giá của bạn chưa được lưu. Hãy chọn lại một mức để thử lại."
+    },
+    "retry": "Thử lại"
+  },
+  "meta": {
+    "landing": {
+      "title": "Polyglot: học từ vựng theo ngữ cảnh từ bài đọc và YouTube",
+      "description": "Dán đoạn văn hoặc liên kết YouTube, học từ vựng theo ngữ cảnh rồi ôn bằng flashcard với lặp lại ngắt quãng. Dành cho người học tiếng Anh hoặc tiếng Trung."
+    },
+    "og": {
+      "alt": "Polyglot: học từ vựng theo ngữ cảnh từ những gì bạn đọc"
+    }
+  },
+  "legal": {
+    "reviewNotice": "Bản nháp chờ xem xét. Trang này mô tả cách Polyglot hoạt động hiện nay và chưa được luật sư xem xét. Trang sẽ được xem xét trước khi ra mắt.",
+    "updated": "Cập nhật lần cuối {date}",
+    "contact": "[email liên hệ — sẽ bổ sung trước khi ra mắt]",
+    "privacy": {
+      "title": "Chính sách quyền riêng tư",
+      "description": "Polyglot thu thập gì, vì sao thu thập, ai khác xử lý dữ liệu và bạn có những lựa chọn nào. Bản nháp viết bằng ngôn ngữ dễ hiểu, vẫn đang chờ xem xét.",
+      "sections": {
+        "collect": {
+          "title": "Chúng tôi thu thập gì",
+          "body": "Khi bạn dùng Polyglot, chúng tôi xử lý những thông tin sau.",
+          "items": {
+            "1": "Tài khoản của bạn: tên, địa chỉ email và bản băm của mật khẩu. Chúng tôi không lưu chính mật khẩu của bạn.",
+            "2": "Nếu bạn đăng nhập bằng Google: tên, địa chỉ email, liên kết ảnh hồ sơ và các mã đăng nhập mà Google cấp cho tài khoản của bạn.",
+            "3": "Ngôn ngữ mẹ đẻ và ngôn ngữ đang học mà bạn chọn.",
+            "4": "Thông tin kỹ thuật khi đăng nhập: địa chỉ IP và thông tin trình duyệt của các thiết bị bạn đăng nhập, được lưu cùng phiên đăng nhập.",
+            "5": "Các đoạn văn bạn dán vào và phụ đề YouTube mà máy chủ của chúng tôi lấy về khi bạn phân tích một video.",
+            "6": "Các từ bạn đã lưu, các bộ thẻ và lịch sử học của bạn."
+          }
+        },
+        "use": {
+          "title": "Chúng tôi dùng thông tin như thế nào",
+          "body": "Chúng tôi dùng thông tin của bạn để vận hành Polyglot và không dùng cho mục đích nào khác.",
+          "items": {
+            "1": "Để phân tích văn bản bạn cung cấp, tạo thẻ ghi nhớ và lên lịch ôn tập cho bạn.",
+            "2": "Để xác minh địa chỉ email. Chúng tôi gửi cho bạn một email xác minh, và liên kết trong email hết hạn sau một giờ.",
+            "3": "Để giữ bạn ở trạng thái đăng nhập và giữ dịch vụ an toàn, ví dụ bằng cách giới hạn số lần gửi yêu cầu."
+          }
+        },
+        "providers": {
+          "title": "Ai khác xử lý thông tin của bạn",
+          "body": "Polyglot dựa vào một vài dịch vụ khác. Họ xử lý thông tin của bạn theo điều khoản và chính sách quyền riêng tư của riêng họ, và chúng tôi không kiểm soát cách họ làm việc đó.",
+          "items": {
+            "1": "Nhà cung cấp AI mà chúng tôi dùng để phân tích. Chúng tôi gửi cho họ nội dung đoạn văn hoặc phụ đề video và các ngôn ngữ bạn đã chọn. Chúng tôi không gửi tên hay địa chỉ email của bạn.",
+            "2": "Nhà cung cấp email gửi email xác minh cho bạn. Họ nhận địa chỉ email của bạn và liên kết xác minh.",
+            "3": "Google, nếu bạn chọn đăng nhập bằng Google.",
+            "4": "Nhà cung cấp dịch vụ lưu trữ vận hành máy chủ và cơ sở dữ liệu của Polyglot, nên cũng lưu những thông tin được nêu trong trang này."
+          }
+        },
+        "youtube": {
+          "title": "YouTube",
+          "body": "Khi bạn phân tích một video YouTube, máy chủ của chúng tôi lấy phụ đề của video từ YouTube. Trình duyệt của bạn không liên hệ với YouTube cho việc này. Phần đầu video hiển thị một ảnh thu nhỏ do máy chủ của chúng tôi tải giúp bạn, nên trình duyệt của bạn yêu cầu ảnh từ Polyglot chứ không phải từ YouTube. Trình duyệt của bạn chỉ liên hệ với YouTube khi bạn chọn Mở trên YouTube."
+        },
+        "cookies": {
+          "title": "Cookie",
+          "body": "Polyglot chỉ dùng những cookie cần thiết để hoạt động. Phiên bản này không có cookie quảng cáo và không có công cụ phân tích.",
+          "items": {
+            "1": "Cookie đăng nhập, giúp bạn giữ trạng thái đăng nhập. Một phiên đăng nhập kéo dài 7 ngày và được gia hạn khi bạn tiếp tục dùng Polyglot.",
+            "2": "Một cookie ngôn ngữ, ghi nhớ lựa chọn ngôn ngữ của bạn tối đa một năm."
+          }
+        },
+        "noAds": {
+          "title": "Không quảng cáo, không bán dữ liệu",
+          "body": "Polyglot không hiển thị quảng cáo. Chúng tôi không bán thông tin của bạn và không chia sẻ cho nhà quảng cáo."
+        },
+        "retention": {
+          "title": "Lưu giữ và xóa dữ liệu",
+          "body": "Chúng tôi lưu tài khoản và dữ liệu học của bạn chừng nào bạn còn tài khoản.",
+          "items": {
+            "1": "Bạn có thể tự xóa thẻ ghi nhớ và bộ thẻ của mình bất cứ lúc nào. Xóa một bộ thẻ cũng xóa các thẻ trong đó và lịch sử học của chúng.",
+            "2": "Các đoạn văn đã phân tích và kết quả từ vựng của chúng được lưu trong một bộ nhớ đệm dùng chung, để cùng một văn bản không bị phân tích hai lần. Bộ nhớ đệm này không gắn với tài khoản của bạn, và các mục trong đó không tự hết hạn.",
+            "3": "Phụ đề video cũng được lưu đệm theo cách tương tự, không gắn với tài khoản của bạn, tối đa 7 ngày (1 giờ nếu video không có phụ đề)."
+          }
+        },
+        "choices": {
+          "title": "Lựa chọn của bạn và liên hệ",
+          "body": "Hiện chưa có nút xóa tài khoản. Để yêu cầu một bản sao thông tin của bạn, yêu cầu chỉnh sửa, hoặc yêu cầu xóa tài khoản và dữ liệu của bạn, hãy viết thư tới {contact}. Vì bộ nhớ đệm dùng chung không gắn với tài khoản của bạn, chúng tôi không thể tìm hay xóa các đoạn văn của bạn khỏi đó."
+        },
+        "changes": {
+          "title": "Thay đổi chính sách này",
+          "body": "Chúng tôi có thể cập nhật chính sách này khi Polyglot thay đổi. Ngày ở đầu trang cho biết lần thay đổi gần nhất."
+        }
+      }
+    },
+    "terms": {
+      "title": "Điều khoản sử dụng",
+      "description": "Các quy tắc khi dùng Polyglot: tài khoản của bạn, sử dụng hợp lý, nội dung của bạn, kết quả AI và giới hạn trách nhiệm của chúng tôi. Bản nháp viết bằng ngôn ngữ dễ hiểu, vẫn đang chờ xem xét.",
+      "sections": {
+        "accept": {
+          "title": "Chấp nhận các điều khoản này",
+          "body": "Khi tạo tài khoản hoặc dùng Polyglot, bạn đồng ý với các điều khoản này. Nếu bạn không đồng ý, vui lòng không dùng Polyglot."
+        },
+        "account": {
+          "title": "Tài khoản của bạn",
+          "body": "Bạn cần có tài khoản để dùng các trang học.",
+          "items": {
+            "1": "Hãy xác minh địa chỉ email. Bạn chưa thể dùng các trang học cho đến khi xác minh.",
+            "2": "Hãy giữ an toàn mật khẩu của bạn. Bạn chịu trách nhiệm cho những gì diễn ra dưới tài khoản của mình."
+          }
+        },
+        "fairUse": {
+          "title": "Sử dụng Polyglot một cách hợp lý",
+          "body": "Vui lòng dùng Polyglot đúng với mục đích của nó.",
+          "items": {
+            "1": "Không lạm dụng dịch vụ hoặc làm quá tải dịch vụ bằng các yêu cầu tự động.",
+            "2": "Tôn trọng các giới hạn sử dụng. Polyglot giới hạn số lần bạn có thể phân tích văn bản và gửi các yêu cầu khác.",
+            "3": "Chỉ dán những văn bản mà bạn có quyền sử dụng."
+          }
+        },
+        "content": {
+          "title": "Nội dung của bạn",
+          "body": "Văn bản bạn dán và các từ bạn lưu vẫn là của bạn. Bạn cho phép chúng tôi xử lý chúng chỉ để vận hành Polyglot cho bạn, ví dụ gửi văn bản tới nhà cung cấp AI của chúng tôi để phân tích. Chính sách quyền riêng tư có chi tiết."
+        },
+        "ai": {
+          "title": "Kết quả của AI có thể sai",
+          "body": "Nghĩa, ví dụ, cách phát âm và cấp độ từ được tạo ra với sự hỗ trợ của AI. Chúng có thể sai hoặc chưa đầy đủ. Hãy kiểm tra lại những gì quan trọng trước khi dựa vào chúng."
+        },
+        "youtube": {
+          "title": "YouTube",
+          "body": "Video YouTube và phụ đề của chúng thuộc về chủ sở hữu. Polyglot không lưu trữ video. Polyglot lấy phụ đề để bạn học các từ và có liên kết tới video trên YouTube. Vui lòng dùng video theo điều khoản riêng của YouTube."
+        },
+        "availability": {
+          "title": "Tính khả dụng và thay đổi",
+          "body": "Chúng tôi cố gắng giữ cho Polyglot hoạt động, nhưng không thể cam kết dịch vụ luôn sẵn sàng hoặc không có lỗi. Chúng tôi có thể thay đổi hoặc gỡ bỏ tính năng."
+        },
+        "ending": {
+          "title": "Chấm dứt tài khoản",
+          "body": "Bạn có thể ngừng dùng Polyglot bất cứ lúc nào. Chúng tôi có thể tạm khóa hoặc đóng tài khoản vi phạm các điều khoản này. Để yêu cầu chúng tôi đóng tài khoản của bạn, hãy dùng thông tin liên hệ ở cuối trang."
+        },
+        "liability": {
+          "title": "Giới hạn trách nhiệm của chúng tôi",
+          "body": "Polyglot được cung cấp nguyên trạng, không cam kết về kết quả. Trong phạm vi pháp luật cho phép, chúng tôi không chịu trách nhiệm về những thiệt hại phát sinh từ việc dùng Polyglot, kể cả lỗi trong kết quả của AI. Không có điều nào ở đây hạn chế các quyền mà pháp luật dành cho bạn."
+        },
+        "changes": {
+          "title": "Thay đổi các điều khoản này",
+          "body": "Chúng tôi có thể cập nhật các điều khoản này. Ngày ở đầu trang cho biết lần thay đổi gần nhất. Nếu bạn tiếp tục dùng Polyglot sau một thay đổi, bạn chấp nhận các điều khoản mới."
+        },
+        "contact": {
+          "title": "Liên hệ",
+          "body": "Có câu hỏi về các điều khoản này? Hãy viết thư tới {contact}."
+        }
+      }
+    }
+  },
+  "tour": {
+    "label": "Hướng dẫn nhanh",
+    "counter": "Bước {current}/{total}",
+    "announce": "Bước {current}/{total}: {title}",
+    "next": "Tiếp theo",
+    "back": "Quay lại",
+    "skip": "Bỏ qua hướng dẫn",
+    "done": "Xong",
+    "steps": {
+      "input": {
+        "title": "Bắt đầu bằng một đoạn văn",
+        "body": "Dán một đoạn văn vào đây, hoặc chuyển sang thẻ YouTube để dùng phụ đề của video."
+      },
+      "scan": {
+        "title": "Phân tích",
+        "body": "Bấm nút này để chúng tôi tìm những từ đáng học. Với video, phụ đề được tải trước."
+      },
+      "words": {
+        "title": "Chọn những từ bạn muốn",
+        "body": "Sau khi phân tích, mỗi từ đều có nghĩa đi kèm. Hãy chọn những từ bạn muốn giữ lại."
+      },
+      "save": {
+        "title": "Lưu vào bộ thẻ",
+        "body": "Từ đã lưu trở thành thẻ ghi nhớ trong bộ thẻ bạn chọn."
+      },
+      "collections": {
+        "title": "Ôn tập khi bạn sẵn sàng",
+        "body": "Mở Bộ thẻ để ôn lại các thẻ. Lặp lại ngắt quãng hiển thị mỗi thẻ đúng lúc bạn sắp quên."
+      }
+    }
+  }
+}
