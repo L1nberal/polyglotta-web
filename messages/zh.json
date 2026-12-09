@@ -138,7 +138,7 @@
     "scanNew": "分析新文本",
     "inputLabel": "{target}文本",
     "placeholder": "粘贴一段{target}文本，至少 20 个字符。",
-    "counter": "{count} / 2,000 个字符",
+    "counter": "{count} / 1,000 个字符",
     "scanning": "正在分析...",
     "statusScanning": "正在分析你的文本。",
     "statusSlow": "仍在处理中。较长的文本最多需要一分钟。",
@@ -224,7 +224,7 @@
     },
     "errors": {
       "tooShort": "再多写一点。文本至少需要 20 个字符。",
-      "tooLong": "这段文本超过 2,000 个字符。请缩短后重新分析。",
+      "tooLong": "这段文本超过 1,000 个字符。请缩短后重新分析。",
       "mismatch": "这看起来是{detected}，但你的目标语言是{target}。请粘贴{target}文本后继续。",
       "mismatchOther": "这看起来不是{target}。请粘贴{target}文本后继续。",
       "unavailable": "暂时无法分析这段文本。你的文本已保留。请稍后重试。",

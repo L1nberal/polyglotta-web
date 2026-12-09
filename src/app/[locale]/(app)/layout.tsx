@@ -56,7 +56,8 @@ export default async function AppLayout({
   return (
     <NextIntlClientProvider locale={locale} messages={clientMessagesFor(messages, "app")}>
       <TourProvider>
-        <div className="min-h-screen">
+        {/* The last row fills the screen height, so a page can pin content to the bottom edge. */}
+        <div className="grid min-h-dvh grid-rows-[auto_auto_1fr]">
           <AppHeader
             locale={locale}
             brand={t("brand")}
@@ -68,7 +69,7 @@ export default async function AppLayout({
             locale={locale}
             labels={{ main: t("mainLabel"), analyze: t("analyze"), collections: t("collections") }}
           />
-          {children}
+          <div className="min-w-0">{children}</div>
         </div>
         {/* Lazy motion (D-25): loaded after hydration, renders nothing, never blocks a page. */}
         <AppMotionLoader />

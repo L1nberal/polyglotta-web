@@ -138,7 +138,7 @@
     "scanNew": "Phân tích văn bản mới",
     "inputLabel": "Đoạn văn bằng {target}",
     "placeholder": "Dán một đoạn văn bằng {target}. Tối thiểu 20 ký tự.",
-    "counter": "{count} / 2.000 ký tự",
+    "counter": "{count} / 1.000 ký tự",
     "scanning": "Đang phân tích...",
     "statusScanning": "Đang phân tích văn bản của bạn.",
     "statusSlow": "Vẫn đang xử lý. Đoạn văn dài có thể mất đến một phút.",
@@ -224,7 +224,7 @@
     },
     "errors": {
       "tooShort": "Hãy thêm một chút văn bản. Đoạn văn cần ít nhất 20 ký tự.",
-      "tooLong": "Đoạn văn này dài hơn 2.000 ký tự. Hãy rút ngắn rồi phân tích lại.",
+      "tooLong": "Đoạn văn này dài hơn 1.000 ký tự. Hãy rút ngắn rồi phân tích lại.",
       "mismatch": "Có vẻ đây là {detected}, nhưng ngôn ngữ đích của bạn là {target}. Hãy dán một đoạn văn bằng {target} để tiếp tục.",
       "mismatchOther": "Đoạn văn này có vẻ không phải {target}. Hãy dán một đoạn văn bằng {target} để tiếp tục.",
       "unavailable": "Hiện chưa thể phân tích văn bản này. Văn bản của bạn vẫn được giữ lại. Hãy thử lại sau giây lát.",

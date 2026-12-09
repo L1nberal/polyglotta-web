@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
@@ -26,8 +27,11 @@ export type ServerSession =
  * Forwards the incoming cookie to the API origin's `/api/me`, which is guarded
  * by requireSession + requireVerified. The decision is made on the server from
  * the API's answer — never from client state.
+ *
+ * Memoized per server request (React `cache`): the (app) layout and the page
+ * both gate on it, and without this each made its own /api/me round trip.
  */
-export async function getServerSession(): Promise<ServerSession> {
+export const getServerSession = cache(async function getServerSession(): Promise<ServerSession> {
   const cookieHeader = (await cookies()).toString();
 
   if (!cookieHeader) {
@@ -55,4 +59,4 @@ export async function getServerSession(): Promise<ServerSession> {
   }
 
   return { status: "ok", profile: (await response.json()) as Profile };
-}
+});

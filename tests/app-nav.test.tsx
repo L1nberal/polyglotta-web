@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { flatten, loadCatalog } from "./helpers";
 
 let pathname = "/en/analyze";
@@ -88,5 +88,37 @@ describe("AppNav (SCAN-01, D-04)", () => {
     expect(collections.getAttribute("aria-current")).toBe("page");
     expect(collections.className).toContain("border-primary");
     expect(screen.getByRole("link", { name: "Analyze" }).getAttribute("aria-current")).toBeNull();
+  });
+
+  it("marks the clicked link at once and shows a bar until the new page lands", () => {
+    pathname = "/en/analyze";
+    const catalog = { main: "Main", analyze: "Analyze", collections: "Collections" };
+    const { container, rerender } = render(<AppNav locale="en" labels={catalog} />);
+    const collections = screen.getByRole("link", { name: "Collections" });
+
+    fireEvent.click(collections);
+
+    expect(collections.className).toContain("border-primary");
+    expect(screen.getByRole("link", { name: "Analyze" }).className).not.toContain("border-primary");
+    // aria-current stays on the page that is really shown.
+    expect(screen.getByRole("link", { name: "Analyze" }).getAttribute("aria-current")).toBe("page");
+    expect(container.querySelector("[data-nav-pending]")).not.toBeNull();
+
+    pathname = "/en/collections";
+    rerender(<AppNav locale="en" labels={catalog} />);
+
+    expect(container.querySelector("[data-nav-pending]")).toBeNull();
+    expect(collections.getAttribute("aria-current")).toBe("page");
+  });
+
+  it("does not mark a link opened in a new tab", () => {
+    pathname = "/en/analyze";
+    const { container } = render(
+      <AppNav locale="en" labels={{ main: "Main", analyze: "Analyze", collections: "Collections" }} />,
+    );
+
+    fireEvent.click(screen.getByRole("link", { name: "Collections" }), { metaKey: true });
+
+    expect(container.querySelector("[data-nav-pending]")).toBeNull();
   });
 });

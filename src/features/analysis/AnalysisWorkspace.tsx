@@ -201,8 +201,8 @@ export function AnalysisWorkspace({ targetLanguage, targetName }: AnalysisWorksp
     const wordCount = countWords(result.entries);
 
     return (
-      <>
-        <main className="mx-auto max-w-6xl px-6 py-8 pb-16">
+      <div className="flex min-h-full flex-col">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8 pb-16">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h1
               ref={headingRef}
@@ -278,7 +278,7 @@ export function AnalysisWorkspace({ targetLanguage, targetName }: AnalysisWorksp
             }}
           />
         ) : null}
-      </>
+      </div>
     );
   }
 

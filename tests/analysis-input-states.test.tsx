@@ -99,15 +99,15 @@ describe("input validation (UI E1 partial, long-text, SCAN-03 encoding)", () => 
     expect(postAnalysisMock).toHaveBeenCalledTimes(1);
   });
 
-  it("turns the counter destructive above 2,000 and refuses to send, with no maxLength", () => {
+  it("turns the counter destructive above 1,000 and refuses to send, with no maxLength", () => {
     renderWorkspace();
-    const long = "a".repeat(2001);
+    const long = "a".repeat(1001);
     type(long);
 
-    const counter = screen.getByText("2001 / 2,000 characters");
+    const counter = screen.getByText("1001 / 1,000 characters");
     expect(counter.className).toContain("text-destructive");
     expect(textareaOf().hasAttribute("maxlength")).toBe(false);
-    expect(textareaOf().value).toHaveLength(2001);
+    expect(textareaOf().value).toHaveLength(1001);
 
     fireEvent.click(scanButton());
 
@@ -116,12 +116,12 @@ describe("input validation (UI E1 partial, long-text, SCAN-03 encoding)", () => 
     expect(textareaOf().value).toBe(long);
   });
 
-  it("keeps the counter neutral at exactly 2,000 code points and counts astral characters once", () => {
+  it("keeps the counter neutral at exactly 1,000 code points and counts astral characters once", () => {
     postAnalysisMock.mockReturnValue(new Promise(() => {}));
     renderWorkspace();
-    type("😀".repeat(2000));
+    type("😀".repeat(1000));
 
-    const counter = screen.getByText("2000 / 2,000 characters");
+    const counter = screen.getByText("1000 / 1,000 characters");
     expect(counter.className).not.toContain("text-destructive");
 
     fireEvent.click(scanButton());

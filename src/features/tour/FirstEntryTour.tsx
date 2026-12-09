@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
@@ -34,8 +34,48 @@ function rectOf(x: number, y: number, width: number, height: number): DOMRect {
   } as DOMRect;
 }
 
-/** A 0x0 box at the viewport centre: where the bubble sits before the cut-out is mounted. */
-const centreRect = () => rectOf(window.innerWidth / 2, window.innerHeight / 2, 0, 0);
+/** Gap between the anchor and the bubble, and the bubble's margin to the viewport edges. */
+const SIDE_OFFSET = 16;
+const COLLISION_PADDING = 16;
+
+type Box = { top: number; bottom: number; left: number; width: number };
+
+/**
+ * Where the bubble's anchor point goes so the whole bubble stays on screen. The bubble
+ * always opens downward from this 0x0 point (side bottom), so its top is the point plus
+ * SIDE_OFFSET; Radix then only has to keep it clear of the left and right edges.
+ *
+ * - a target: below it when the bubble fits there, else above it, else (a target taller
+ *   than the room on either side) as close below its top edge as the screen allows,
+ *   overlapping the target rather than leaving the screen;
+ * - no target (a centered step): from the screen centre, pushed up only as far as needed.
+ *
+ * In every case the bubble's top is kept between the top margin and the lowest top that
+ * still fits above the bottom margin.
+ */
+export function bubbleAnchor(
+  viewport: { width: number; height: number },
+  target: Box | null,
+  bubbleHeight: number,
+): { x: number; y: number } {
+  const highestTop = COLLISION_PADDING;
+  const lowestTop = Math.max(highestTop, viewport.height - COLLISION_PADDING - bubbleHeight);
+  const clamp = (top: number) => Math.min(Math.max(top, highestTop), lowestTop);
+
+  if (!target) {
+    return { x: viewport.width / 2, y: clamp(viewport.height / 2) - SIDE_OFFSET };
+  }
+
+  const below = target.bottom + SIDE_OFFSET;
+  const above = target.top - SIDE_OFFSET - bubbleHeight;
+  let top: number;
+
+  if (below <= lowestTop) top = below;
+  else if (above >= highestTop) top = above;
+  else top = clamp(target.top + SIDE_OFFSET);
+
+  return { x: target.left + target.width / 2, y: clamp(top) - SIDE_OFFSET };
+}
 
 /**
  * The five-step first-entry tour on a Radix modal Popover (ONBD-03, D-16, D-18).
@@ -54,6 +94,8 @@ export default function FirstEntryTour({ mode, returnFocusTo, onClose }: FirstEn
   const nextRef = useRef<HTMLButtonElement>(null);
   const returnFocusRef = useRef(returnFocusTo);
   const cutoutRef = useRef<HTMLElement | null>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const centeredRef = useRef(false);
 
   const step = TOUR_STEPS[state.index]!;
   const isLast = state.index === TOUR_STEPS.length - 1;
@@ -64,6 +106,11 @@ export default function FirstEntryTour({ mode, returnFocusTo, onClose }: FirstEn
   // no hole). The tour never switches tab or mode to reveal one.
   const resolved = useMemo(() => resolveTarget(step.id, document), [step.id]);
   const target = resolved.kind === "element" ? resolved.el : null;
+
+  // Before paint, so the anchor read for this step already knows whether it is centered.
+  useLayoutEffect(() => {
+    centeredRef.current = target === null;
+  }, [target]);
   // Steps 3 and 4 teach with a small static figure when their control is not on screen.
   const preview =
     resolved.kind === "centered" && (step.id === "words" || step.id === "save") ? step.id : null;
@@ -73,9 +120,19 @@ export default function FirstEntryTour({ mode, returnFocusTo, onClose }: FirstEn
   }, []);
 
   // A stable measurable that reads the cut-out's live rect, so the bubble follows the
-  // glide (updatePositionStrategy="always" re-reads it every frame).
+  // glide (updatePositionStrategy="always" re-reads it every frame). bubbleAnchor turns
+  // that rect into a point the bubble can open from without leaving the screen.
   const anchorRef = useRef<Measurable>({
-    getBoundingClientRect: () => cutoutRef.current?.getBoundingClientRect() ?? centreRect(),
+    getBoundingClientRect: () => {
+      const cutout = centeredRef.current ? null : cutoutRef.current?.getBoundingClientRect();
+      const { x, y } = bubbleAnchor(
+        { width: window.innerWidth, height: window.innerHeight },
+        cutout && cutout.height > 0 ? cutout : null,
+        contentRef.current?.offsetHeight ?? 0,
+      );
+
+      return rectOf(x, y, 0, 0);
+    },
   });
 
   /** Optimistic: the UI closes first, then the first-run write fires once and its result is ignored. */
@@ -108,13 +165,15 @@ export default function FirstEntryTour({ mode, returnFocusTo, onClose }: FirstEn
       <PopoverContent
         side="bottom"
         align="center"
-        sideOffset={16}
-        collisionPadding={16}
+        ref={contentRef}
+        sideOffset={SIDE_OFFSET}
+        collisionPadding={COLLISION_PADDING}
         updatePositionStrategy="always"
         aria-label={t("label")}
         aria-labelledby={titleId}
         aria-describedby={bodyId}
-        className="w-72 max-w-[calc(100vw-2rem)] gap-2 rounded-xl p-4 sm:w-80"
+        // Only a screen shorter than the bubble itself scrolls it.
+        className="max-h-[calc(100dvh-2rem)] w-72 max-w-[calc(100vw-2rem)] gap-2 overflow-y-auto rounded-xl p-4 sm:w-80"
         onOpenAutoFocus={(event) => {
           event.preventDefault();
           nextRef.current?.focus();

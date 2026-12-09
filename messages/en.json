@@ -138,7 +138,7 @@
     "scanNew": "Scan new text",
     "inputLabel": "Passage in {target}",
     "placeholder": "Paste a paragraph in {target}. At least 20 characters.",
-    "counter": "{count} / 2,000 characters",
+    "counter": "{count} / 1,000 characters",
     "scanning": "Scanning text...",
     "statusScanning": "Analyzing your text.",
     "statusSlow": "Still working. Long passages can take up to a minute.",
@@ -224,7 +224,7 @@
     },
     "errors": {
       "tooShort": "Add a little more text. Passages need at least 20 characters.",
-      "tooLong": "This passage is over 2,000 characters. Shorten it and scan again.",
+      "tooLong": "This passage is over 1,000 characters. Shorten it and scan again.",
       "mismatch": "This looks like {detected}, but your target language is {target}. Paste a passage in {target} to continue.",
       "mismatchOther": "This doesn't look like {target}. Paste a passage in {target} to continue.",
       "unavailable": "We couldn't analyze this text right now. Your text is kept. Try again in a moment.",

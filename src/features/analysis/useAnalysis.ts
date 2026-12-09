@@ -9,7 +9,7 @@ export type AnalysisStatus = "idle" | "scanning" | "result" | "error";
 
 /** Passage bounds in code points, mirroring the server (SCAN-02, SCAN-03). */
 export const MIN_PASSAGE_CODE_POINTS = 20;
-export const MAX_PASSAGE_CODE_POINTS = 2000;
+export const MAX_PASSAGE_CODE_POINTS = 1000;
 
 /** After this long the status line switches to the slow-request copy (D-10). */
 const SLOW_AFTER_MS = 8_000;
