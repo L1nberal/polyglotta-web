@@ -485,9 +485,15 @@
         "help": "Từ 0 đến 1000. Mặc định 200."
       },
       "steps": {
-        "label": "Các bước học",
-        "help": "Dùng phút, giờ hoặc ngày (m, h, d) cách nhau bằng dấu cách, ví dụ 1m 10m. Tối đa 4 bước, mỗi bước dài hơn bước trước, từ 1m đến 1d.",
-        "warning": "Rút ngắn các bước sẽ chuyển những thẻ đang học sang lần ôn đầu tiên."
+        "label": "Các bước học thẻ mới",
+        "help": "Khi học một thẻ mới, app sẽ hỏi lại thẻ đó vài lần ngay trong ngày rồi mới chuyển sang ôn theo ngày. Mỗi số là thời gian chờ trước một lần hỏi lại. Nhập 1 đến 4 khoảng thời gian tăng dần, cách nhau bằng dấu cách: m = phút, h = giờ, d = ngày, mỗi khoảng từ 1m đến 1d. Mặc định là 1m 10m.",
+        "howTitle": "Ví dụ với 1m 10m",
+        "howAgain": "Học lại: gặp lại sau 1 phút, quay về bước đầu.",
+        "howHard": "Khó: gặp lại sau khoảng giữa hai bước đầu, ở đây là 6 phút.",
+        "howGood": "Tốt: gặp lại sau 10 phút. Bấm Tốt thêm lần nữa thì thẻ hoàn thành các bước.",
+        "howEasy": "Dễ: bỏ qua các bước, hoàn thành ngay.",
+        "howAfter": "Khi thẻ đã hoàn thành các bước, app tự xếp lịch ôn sau vài ngày, vài tuần và giãn dần. Cài đặt này không còn áp dụng cho thẻ đó, kể cả khi bạn quên.",
+        "warning": "Nếu bạn bớt số bước, thẻ đang học dở ở bước bị bỏ sẽ hoàn thành các bước ở lần ôn tiếp theo."
       },
       "save": "Lưu cài đặt",
       "loading": "Đang tải cài đặt của bạn…",

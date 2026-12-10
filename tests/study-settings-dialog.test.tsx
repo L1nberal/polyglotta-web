@@ -112,6 +112,16 @@ describe("study settings dialog (STUDY-04, D-13, D-15)", () => {
     expect(screen.queryByRole("button", { name: /default|retention|reset|restore/i })).toBeNull();
   });
 
+  it("explains the learning steps with a worked example of every rating button", async () => {
+    await openDialog();
+
+    const summary = screen.getByText(en["study.settings.steps.howTitle"]!);
+    expect(summary.tagName).toBe("SUMMARY");
+    for (const key of ["howAgain", "howHard", "howGood", "howEasy", "howAfter"]) {
+      expect(screen.getByText(en[`study.settings.steps.${key}`]!), key).toBeTruthy();
+    }
+  });
+
   it("saves the changed values with one PUT, closes, refreshes, announces, refetches the due line and returns focus", async () => {
     await openDialog();
     const dueCallsBefore = dueMock.mock.calls.length;

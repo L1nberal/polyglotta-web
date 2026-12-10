@@ -485,9 +485,15 @@
         "help": "0 to 1000. Default 200."
       },
       "steps": {
-        "label": "Learning steps",
-        "help": "Use minutes, hours or days (m, h, d) separated by spaces, for example 1m 10m. Up to 4 steps, each longer than the one before, from 1m to 1d.",
-        "warning": "Shortening the steps moves cards that are still learning on to their first review."
+        "label": "Learning steps for new cards",
+        "help": "When you learn a new card, the app shows it again a few times the same day before it moves on to daily reviews. Each value is the wait before one of those repeats. Enter 1 to 4 increasing times separated by spaces: m = minutes, h = hours, d = days, each from 1m to 1d. The default is 1m 10m.",
+        "howTitle": "Example with 1m 10m",
+        "howAgain": "Again: shows the card again in 1 minute and goes back to the first step.",
+        "howHard": "Hard: shows it again halfway between the first two steps, here 6 minutes.",
+        "howGood": "Good: shows it again in 10 minutes. Press Good once more and the card finishes its steps.",
+        "howEasy": "Easy: skips the steps and finishes them at once.",
+        "howAfter": "Once a card finishes its steps, the app schedules reviews days and then weeks apart, spacing them out over time. This setting no longer applies to that card, even if you forget it.",
+        "warning": "If you remove steps, a card that is partway through a removed step finishes its steps at its next review."
       },
       "save": "Save settings",
       "loading": "Loading your settings…",

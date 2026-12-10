@@ -205,9 +205,23 @@ export function StudySettingsDialog({
                     {field.help}
                   </p>
                   {field.isSteps ? (
-                    <p className="break-words text-sm text-foreground">
-                      {t("study.settings.steps.warning")}
-                    </p>
+                    <>
+                      <details className="text-sm text-muted-foreground">
+                        <summary className="cursor-pointer font-medium text-foreground">
+                          {t("study.settings.steps.howTitle")}
+                        </summary>
+                        <ul className="mt-2 flex list-disc flex-col gap-1 ps-5 break-words">
+                          <li>{t("study.settings.steps.howAgain")}</li>
+                          <li>{t("study.settings.steps.howHard")}</li>
+                          <li>{t("study.settings.steps.howGood")}</li>
+                          <li>{t("study.settings.steps.howEasy")}</li>
+                        </ul>
+                        <p className="mt-2 break-words">{t("study.settings.steps.howAfter")}</p>
+                      </details>
+                      <p className="break-words text-sm text-foreground">
+                        {t("study.settings.steps.warning")}
+                      </p>
+                    </>
                   ) : null}
                   {errorKey ? (
                     <p id={errorId} role="alert" className="break-words text-sm text-destructive">

@@ -1,7 +1,8 @@
 import { cache } from "react";
 import { cookies } from "next/headers";
+import { API_URL } from "./api-url";
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+export { API_URL };
 
 export type Profile = {
   id: string;
