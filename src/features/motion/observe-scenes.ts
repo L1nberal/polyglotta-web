@@ -102,6 +102,23 @@ export interface ObserveScenesOptions {
   startedAt?: number;
   /** The learner already interacted before the engine could listen: no greets. */
   interactedBefore?: boolean;
+  /**
+   * Whether a hooked node may be moved yet. A node that is not ready is remembered
+   * and never moved (it is already painted at rest). AppMotion passes isReactOwned:
+   * with route loading states, Next streams server HTML into the page before React
+   * hydrates it, and moving such a node puts inline styles on it that the server
+   * HTML lacks (a hydration mismatch). Defaults to every node being ready.
+   */
+  isReady?: (node: HTMLElement) => boolean;
+}
+
+/**
+ * True once React owns a DOM node (it created it or hydrated it): React sets an own
+ * `__reactFiber$<id>` property on every such node. Server HTML that is streamed in
+ * and still waiting for hydration has none.
+ */
+export function isReactOwned(node: Element): boolean {
+  return Object.keys(node).some((key) => key.startsWith("__reactFiber$"));
 }
 
 const HOOK = "[data-motion]";
@@ -231,6 +248,7 @@ export function observeScenes(options: ObserveScenesOptions): () => void {
   const doc = root.ownerDocument;
   const contextSafe: ContextSafe = options.contextSafe ?? ((fn) => fn);
   const startedAt = options.startedAt ?? performance.now();
+  const isReady = options.isReady ?? (() => true);
 
   const byHook = new Map<string, SceneRecipe[]>();
   for (const recipe of recipes) byHook.set(recipe.hook, [...(byHook.get(recipe.hook) ?? []), recipe]);
@@ -423,7 +441,7 @@ export function observeScenes(options: ObserveScenesOptions): () => void {
   const canGreet = !interacted && startedAt <= GREET_WINDOW_MS && !doc.hidden && !editing();
   for (const node of Array.from(root.querySelectorAll<HTMLElement>(HOOK))) {
     seen.add(node);
-    if (!canGreet) continue;
+    if (!canGreet || !isReady(node)) continue;
     for (const recipe of byHook.get(hookOf(node)) ?? []) {
       const present = recipe.present;
       if (present) guarded(() => present(node, api));
@@ -445,7 +463,8 @@ export function observeScenes(options: ObserveScenesOptions): () => void {
         for (const node of hooked) {
           if (seen.has(node)) continue;
           seen.add(node);
-          batch.add(node);
+          // Streamed server HTML awaiting hydration is already at rest: leave it alone.
+          if (isReady(node)) batch.add(node);
         }
       }
     }

@@ -6,6 +6,13 @@ import { gsap } from "gsap";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { installMotionStubs, setReducedMotion } from "./helpers-motion";
 
+// These cases insert plain DOM to stand for what React renders on a client navigation;
+// hydration safety (isReactOwned) has its own test in app-motion-hydration.test.tsx.
+vi.mock("@/features/motion/observe-scenes", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/features/motion/observe-scenes")>()),
+  isReactOwned: () => true,
+}));
+
 /**
  * AppMotion end to end (D-25, UI-SPEC Scene 8): real GSAP in jsdom, a result fixture that has the
  * shape of the Analyze result view (hooks from plan 06-19), and the engine's own bookkeeping.

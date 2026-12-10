@@ -3,7 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { MOTION_OK_QUERY } from "./motion-queries";
-import { observeScenes, type ContextSafe } from "./observe-scenes";
+import { isReactOwned, observeScenes, type ContextSafe } from "./observe-scenes";
 import { ANALYZE_RECIPES } from "./scenes/analyze";
 import { COLLECTIONS_RECIPES } from "./scenes/collections";
 import { STUDY_RECIPES } from "./scenes/study";
@@ -31,6 +31,8 @@ export default function AppMotion() {
         tweener: gsap,
         contextSafe: contextSafe as unknown as ContextSafe | undefined,
         recipes: APP_RECIPES,
+        // Pages stream behind the (app) loading state: never move a node before React hydrates it.
+        isReady: isReactOwned,
       }),
     );
 

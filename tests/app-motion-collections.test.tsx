@@ -9,6 +9,13 @@ import { COLLECTIONS_RECIPES } from "@/features/motion/scenes/collections";
 import { observeScenes } from "@/features/motion/observe-scenes";
 import { installMotionStubs, setReducedMotion } from "./helpers-motion";
 
+// These cases insert plain DOM to stand for what React renders on a client navigation;
+// hydration safety (isReactOwned) has its own test in app-motion-hydration.test.tsx.
+vi.mock("@/features/motion/observe-scenes", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/features/motion/observe-scenes")>()),
+  isReactOwned: () => true,
+}));
+
 /**
  * Collections recipes C1-C4 (D-25, UI-SPEC Scene 8) with real GSAP in jsdom: fixtures have the shape of
  * the real markup (hooks from plan 06-20). Present tiles only hop inside the greet window; only
