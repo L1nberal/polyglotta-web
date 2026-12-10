@@ -223,7 +223,7 @@ describe("+ New collection option (D-07)", () => {
     fireEvent.click(saveButton());
 
     await waitFor(() => expect(saveWordsMock).toHaveBeenCalledTimes(1));
-    expect(saveWordsMock).toHaveBeenCalledWith(DEFAULT_ID, ANALYSIS_ID, [1]);
+    expect(saveWordsMock).toHaveBeenCalledWith(DEFAULT_ID, ANALYSIS_ID, [1], RESULT.entries.length);
   });
 
   it("with 2 selected words shows the create-and-save hint and the Create and save submit", async () => {
@@ -273,7 +273,7 @@ describe("create and save in one step", () => {
 
     expect(createMock).toHaveBeenCalledWith("Verbs");
     expect(saveWordsMock).toHaveBeenCalledTimes(1);
-    expect(saveWordsMock).toHaveBeenCalledWith(VERBS_ID, ANALYSIS_ID, [1, 3]);
+    expect(saveWordsMock).toHaveBeenCalledWith(VERBS_ID, ANALYSIS_ID, [1, 3], RESULT.entries.length);
     expect(createMock.mock.invocationCallOrder[0]!).toBeLessThan(
       saveWordsMock.mock.invocationCallOrder[0]!,
     );
@@ -335,7 +335,7 @@ describe("create and save in one step", () => {
     fireEvent.click(saveButton());
 
     await waitFor(() => expect(saveWordsMock).toHaveBeenCalledTimes(2));
-    expect(saveWordsMock).toHaveBeenLastCalledWith(VERBS_ID, ANALYSIS_ID, [1, 2]);
+    expect(saveWordsMock).toHaveBeenLastCalledWith(VERBS_ID, ANALYSIS_ID, [1, 2], RESULT.entries.length);
     expect(createMock).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(barText()).toContain("Saved 2 words to Verbs."));
   });

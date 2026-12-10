@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { saveWords } from "./analysis-api";
+import { remapIds } from "./remapSelection";
 
 /** `extra` counts saved words that already had a card in the collection (D-10: they became extra cards). */
 export type SaveOutcome = { saved: number; extra: number; collectionId: string };
@@ -40,14 +41,16 @@ export function useSaveWords() {
   /**
    * Saves into exactly `collectionId`; the failure code is returned so callers never read stale
    * state. `knownIds` are the entry ids already present or saved in that collection, to count
-   * the extra cards this save creates.
+   * the extra cards this save creates. `entryCount` is the number of entries in the result the
+   * learner picked from, so the server can refuse a save against a result that changed since.
    */
   const save = useCallback(
     async (
       collectionId: string,
       analysisId: string,
       selected: ReadonlySet<number>,
-      knownIds: ReadonlySet<number> = new Set(),
+      knownIds: ReadonlySet<number>,
+      entryCount: number,
     ): Promise<SaveResult> => {
       if (pendingRef.current || selected.size === 0) return { ok: false, code: null };
 
@@ -57,7 +60,7 @@ export function useSaveWords() {
       pendingRef.current = true;
       setState((current) => ({ ...current, pending: true, errorCode: null, lastOutcome: null }));
 
-      const outcome = await saveWords(collectionId, analysisId, entryIds);
+      const outcome = await saveWords(collectionId, analysisId, entryIds, entryCount);
 
       if (generation !== generationRef.current) return { ok: false, code: null };
 
@@ -101,6 +104,21 @@ export function useSaveWords() {
     );
   }, []);
 
+  /** A continued scan renumbered the entries: follow each saved entry to its new id. */
+  const remap = useCallback((map: ReadonlyMap<number, number>) => {
+    setState((current) => {
+      if (current.savedByCollection.size === 0) return current;
+
+      const savedByCollection = new Map<string, ReadonlySet<number>>();
+
+      for (const [collectionId, ids] of current.savedByCollection) {
+        savedByCollection.set(collectionId, remapIds(ids, map));
+      }
+
+      return { ...current, savedByCollection };
+    });
+  }, []);
+
   /** Back to the initial state, for a new scan. */
   const reset = useCallback(() => {
     generationRef.current += 1;
@@ -108,5 +126,5 @@ export function useSaveWords() {
     setState(INITIAL);
   }, []);
 
-  return { ...state, save, dismiss, reset };
+  return { ...state, save, dismiss, remap, reset };
 }

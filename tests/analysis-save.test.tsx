@@ -233,7 +233,7 @@ describe("save words (COLL-02)", () => {
     fireEvent.click(saveButton());
 
     await waitFor(() => expect(saveWordsMock).toHaveBeenCalledTimes(1));
-    expect(saveWordsMock).toHaveBeenCalledWith(DEFAULT_ID, ANALYSIS_ID, [1, 3]);
+    expect(saveWordsMock).toHaveBeenCalledWith(DEFAULT_ID, ANALYSIS_ID, [1, 3], RESULT.entries.length);
 
     await waitFor(() => expect(statusText()).toContain("Saved 2 words to My words."));
     expect(statusText()).toContain("No words selected");
@@ -250,7 +250,7 @@ describe("save words (COLL-02)", () => {
     fireEvent.click(saveButton());
 
     await waitFor(() => expect(saveWordsMock).toHaveBeenCalledTimes(1));
-    expect(saveWordsMock).toHaveBeenCalledWith(TRAVEL_ID, ANALYSIS_ID, [1, 3]);
+    expect(saveWordsMock).toHaveBeenCalledWith(TRAVEL_ID, ANALYSIS_ID, [1, 3], RESULT.entries.length);
 
     await waitFor(() => expect(statusText()).toContain("Saved 2 words to Travel."));
 
@@ -560,6 +560,20 @@ describe("save failures keep the selection (UI E10 error)", () => {
     expect(passageWord(1).getAttribute("aria-disabled")).not.toBe("true");
   });
 
+  it("ANALYSIS_CHANGED says the words were just updated and keeps the selection", async () => {
+    saveWordsMock.mockResolvedValue({ ok: false, code: "ANALYSIS_CHANGED" });
+    await scan();
+
+    fireEvent.click(passageWord(1));
+    fireEvent.click(passageWord(3));
+    fireEvent.click(saveButton());
+
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toBe(en["analysis.errors.changed"]);
+    expect(en["analysis.errors.changed"]).toBe("The words were just updated. Check your selection and save again.");
+    expect(countText()).toBe("2 words selected");
+  });
+
   it("COLLECTION_NOT_FOUND shows collectionGone, drops the collection, reselects the default and keeps the selection", async () => {
     saveWordsMock.mockResolvedValue({ ok: false, code: "COLLECTION_NOT_FOUND" });
     await scan();
@@ -591,7 +605,7 @@ describe("save failures keep the selection (UI E10 error)", () => {
     await screen.findByRole("alert");
 
     expect(saveWordsMock).toHaveBeenCalledTimes(1);
-    expect(saveWordsMock).toHaveBeenCalledWith(TRAVEL_ID, ANALYSIS_ID, [1]);
+    expect(saveWordsMock).toHaveBeenCalledWith(TRAVEL_ID, ANALYSIS_ID, [1], RESULT.entries.length);
   });
 });
 

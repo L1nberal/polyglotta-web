@@ -335,7 +335,7 @@ describe("through the workspace (G-05-1b)", () => {
     fireEvent.click(save);
 
     await waitFor(() => expect(saveWordsMock).toHaveBeenCalledTimes(1));
-    expect(saveWordsMock).toHaveBeenCalledWith(DEFAULT_ID, RESULT.analysisId, [2]);
+    expect(saveWordsMock).toHaveBeenCalledWith(DEFAULT_ID, RESULT.analysisId, [2], RESULT.entries.length);
   });
 });
 

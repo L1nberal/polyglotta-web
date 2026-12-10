@@ -91,12 +91,13 @@ export async function postSegmentAnalysis(
 
     const body = (await response.json().catch(() => null)) as {
       result?: AnalysisResult;
+      complete?: boolean;
       error?: string;
       detected?: DetectedLanguage;
     } | null;
 
     if (response.ok && body?.result) {
-      return { ok: true, result: body.result };
+      return { ok: true, result: body.result, complete: body.complete !== false };
     }
 
     return {

@@ -112,8 +112,40 @@ describe("input validation (UI E1 partial, long-text, SCAN-03 encoding)", () => 
     fireEvent.click(scanButton());
 
     expect(postAnalysisMock).not.toHaveBeenCalled();
-    expect(screen.getByRole("alert").textContent).toBe(en["analysis.errors.tooLong"]);
+    expect(screen.getByRole("alert").textContent).toBe(
+      "This passage is over 1,000 characters. Shorten it and scan again.",
+    );
     expect(textareaOf().value).toBe(long);
+  });
+
+  it("caps a Chinese target at 500 code points", () => {
+    renderWorkspace("en", "Chinese", "zh");
+    const textarea = screen.getByLabelText("Passage in Chinese") as HTMLTextAreaElement;
+    fireEvent.change(textarea, { target: { value: "学".repeat(501) } });
+
+    const counter = screen.getByText("501 / 500 characters");
+    expect(counter.className).toContain("text-destructive");
+
+    fireEvent.click(scanButton());
+
+    expect(postAnalysisMock).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert").textContent).toBe(
+      "This passage is over 500 characters. Shorten it and scan again.",
+    );
+  });
+
+  it("keeps a Chinese counter neutral at exactly 500 code points", () => {
+    renderWorkspace("en", "Chinese", "zh");
+    const textarea = screen.getByLabelText("Passage in Chinese") as HTMLTextAreaElement;
+    fireEvent.change(textarea, { target: { value: "学".repeat(500) } });
+
+    expect(screen.getByText("500 / 500 characters").className).not.toContain("text-destructive");
+  });
+
+  it("formats the limit for the learner's locale", () => {
+    renderWorkspace("vi", "Tiếng Anh", "en");
+
+    expect(screen.getByText("0 / 1.000 ký tự")).toBeTruthy();
   });
 
   it("keeps the counter neutral at exactly 1,000 code points and counts astral characters once", () => {

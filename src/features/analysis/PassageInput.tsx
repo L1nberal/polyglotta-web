@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { analysisErrorKey } from "./analysis-errors";
 import { ScanOverlay } from "./ScanOverlay";
 import type { DetectedLanguage, SupportedLanguage } from "./types";
-import { MAX_PASSAGE_CODE_POINTS } from "./useAnalysis";
+import { maxPassageCodePoints } from "./useAnalysis";
 
 type PassageInputProps = {
   value: string;
@@ -51,7 +51,8 @@ export function PassageInput({
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const count = [...value].length;
   const canScan = value.trim().length > 0 && !scanning;
-  const overLimit = count > MAX_PASSAGE_CODE_POINTS;
+  const max = maxPassageCodePoints(targetLanguage);
+  const overLimit = count > max;
   const hasError = errorCode !== null && !scanning;
 
   // Keep focus on the textarea after every failed scan; the button that was
@@ -69,7 +70,7 @@ export function PassageInput({
 
     if (key === "errors.mismatchOther") return t(key, { target: targetName });
 
-    return t(key);
+    return t(key, { max });
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -125,7 +126,7 @@ export function PassageInput({
       ) : null}
       <div className="flex items-center justify-between gap-4">
         <p className={`text-sm ${overLimit ? "text-destructive" : "text-muted-foreground"}`}>
-          {t("counter", { count })}
+          {t("counter", { count, max })}
         </p>
         <Button
           type="button"

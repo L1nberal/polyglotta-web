@@ -25,6 +25,8 @@ const postSegmentMock = postSegmentAnalysis as unknown as ReturnType<typeof vi.f
 
 afterEach(() => {
   cleanup();
+  // Scanned-part marks persist per video; each test starts with none.
+  window.localStorage.clear();
   postAnalysisMock.mockReset();
   fetchTranscriptMock.mockReset();
   postSegmentMock.mockReset();
@@ -182,7 +184,10 @@ describe("choosing another part (D-03)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Choose another part" }));
 
     const heading = await screen.findByRole("heading", { level: 2, name: "Choose a part to analyze" });
-    expect(screen.getByRole("button", { name: "Part 1: 0:00–1:45" })).toBeTruthy();
+    // The part just analyzed is marked, by text as well as by its name.
+    const scannedPart = screen.getByRole("button", { name: "Part 1: 0:00–1:45, Scanned" });
+    expect(scannedPart.getAttribute("data-segment-state")).toBe("scanned");
+    expect(scannedPart.textContent).toContain("Scanned");
     expect(screen.getByRole("button", { name: "Part 2: 1:45–3:30" })).toBeTruthy();
     expect(fetchTranscriptMock).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(document.activeElement).toBe(heading));
@@ -232,8 +237,11 @@ describe("requests in flight", () => {
 
     await screen.findByText("Analyzing this part...");
     expect(screen.getByRole("status").textContent).toBe("Analyzing this part...");
+    const scanning = screen.getByRole("button", { name: "Part 1: 0:00–1:45, Scanning" });
+    expect(scanning.getAttribute("data-segment-state")).toBe("scanning");
+    expect(scanning.getAttribute("aria-busy")).toBe("true");
     const parts = [
-      screen.getByRole("button", { name: "Part 1: 0:00–1:45" }),
+      scanning,
       screen.getByRole("button", { name: "Part 2: 1:45–3:30" }),
     ] as HTMLButtonElement[];
     expect(parts.every((part) => part.disabled)).toBe(true);
@@ -333,6 +341,27 @@ describe("loading a video and picking a part (D-02, D-10, D-11)", () => {
     expect(postSegmentMock).toHaveBeenCalledWith("dQw4w9WgXcQ", 0, 1);
     expect(postAnalysisMock).not.toHaveBeenCalled();
     expect(document.querySelector("main")?.textContent).not.toContain("0:00");
+    // The result names the part it came from.
+    expect(document.querySelector("[data-scanned-part]")?.textContent).toBe("Analyzed: part 1");
+  });
+
+  it("remembers the scanned parts of a video across a fresh workspace", async () => {
+    fetchTranscriptMock.mockResolvedValue({ ok: true, transcript });
+    postSegmentMock.mockResolvedValue({ ok: true, result });
+    renderWorkspace();
+    await loadParts();
+
+    fireEvent.click(screen.getByRole("button", { name: "Part 1: 0:00–1:45" }));
+    await screen.findByRole("heading", { level: 1, name: "Your vocabulary" });
+    cleanup();
+
+    renderWorkspace();
+    openYouTube();
+    typeLink();
+    fireEvent.click(screen.getByRole("button", { name: "Get transcript" }));
+
+    expect(await screen.findByRole("button", { name: "Part 1: 0:00–1:45, Scanned" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Part 2: 1:45–3:30" })).toBeTruthy();
   });
 
   it("keeps the link and shows a role=alert message when loading fails", async () => {

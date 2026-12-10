@@ -2,10 +2,13 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { SupportedLanguage } from "../types";
 import { segmentRange } from "./timeLabel";
 import type { SegmentSummary } from "./youtube-api";
+
+const NO_PARTS: ReadonlySet<number> = new Set();
 
 type SegmentPickerProps = {
   segments: SegmentSummary[];
@@ -13,6 +16,8 @@ type SegmentPickerProps = {
   targetLanguage: SupportedLanguage;
   /** Index of the part being analyzed, or null when none is. */
   pickedIndex: number | null;
+  /** Parts this browser has already analyzed for the loaded video. */
+  scannedIndexes?: ReadonlySet<number>;
   /** True while any request runs: every part is then disabled. */
   busy: boolean;
   /** True once the running analysis has passed the slow threshold. */
@@ -36,6 +41,7 @@ export function SegmentPicker({
   segments,
   targetLanguage,
   pickedIndex,
+  scannedIndexes = NO_PARTS,
   busy,
   slow,
   focusSignal,
@@ -93,6 +99,9 @@ export function SegmentPicker({
           const isShown = shown.has(segment.index);
           const textId = `${textIdPrefix}-text-${segment.index}`;
           const labelValues = { number: segment.index + 1, range };
+          const scanning = pickedIndex === segment.index;
+          const scanned = !scanning && scannedIndexes.has(segment.index);
+          const stateLabel = scanning ? t("segmentScanning") : scanned ? t("segmentScanned") : null;
 
           return (
             <li key={segment.index} className="flex flex-col gap-1">
@@ -104,11 +113,36 @@ export function SegmentPicker({
                 type="button"
                 variant="outline"
                 disabled={busy}
-                aria-label={t("segmentLabel", { number: segment.index + 1, range })}
+                aria-label={
+                  stateLabel
+                    ? `${t("segmentLabel", labelValues)}, ${stateLabel}`
+                    : t("segmentLabel", labelValues)
+                }
+                aria-busy={scanning || undefined}
+                data-segment-state={scanning ? "scanning" : scanned ? "scanned" : undefined}
                 onClick={() => onPick(segment.index)}
-                className="h-auto w-full flex-col items-start gap-1 whitespace-normal rounded-2xl px-4 py-2 text-left focus-visible:ring-ring/80"
+                className={`h-auto w-full flex-col items-start gap-1 whitespace-normal rounded-2xl px-4 py-2 text-left focus-visible:ring-ring/80 ${
+                  scanning
+                    ? "border-primary bg-primary/5 ring-2 ring-primary/30 disabled:opacity-100"
+                    : scanned
+                      ? "border-primary/40 bg-primary/[0.03]"
+                      : ""
+                }`}
               >
-                <span className="text-sm font-semibold tabular-nums">{range}</span>
+                <span className="flex w-full items-center justify-between gap-2">
+                  <span className="text-sm font-semibold tabular-nums">{range}</span>
+                  {scanning ? (
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
+                      <Loader2 aria-hidden className="size-3.5 animate-spin" />
+                      {t("segmentScanning")}
+                    </span>
+                  ) : scanned ? (
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
+                      <CheckCircle2 aria-hidden className="size-3.5" />
+                      {t("segmentScanned")}
+                    </span>
+                  ) : null}
+                </span>
                 <span
                   lang={targetLanguage}
                   className="line-clamp-2 break-words text-sm font-normal text-muted-foreground"

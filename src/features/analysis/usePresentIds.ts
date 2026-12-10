@@ -16,6 +16,8 @@ type Lookup = { collectionId: string; analysisId: string; ids: ReadonlySet<numbe
 export function usePresentIds(
   collectionId: string | null,
   analysisId: string | null,
+  /** Changes when the same analysis gains entries (a continued scan); asks again then. */
+  entryCount = 0,
 ): ReadonlySet<number> {
   const [lookup, setLookup] = useState<Lookup | null>(null);
   // Bumped on every change of either argument so a late answer is dropped.
@@ -36,7 +38,7 @@ export function usePresentIds(
       // Invalidate on unmount too, not only on the next change.
       requestRef.current += 1;
     };
-  }, [collectionId, analysisId]);
+  }, [collectionId, analysisId, entryCount]);
 
   // Derived, not reset in an effect: a stale pair never renders as marks, even for one frame.
   return lookup && lookup.collectionId === collectionId && lookup.analysisId === analysisId

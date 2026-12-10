@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import type { PostAnalysisOutcome } from "../analysis-api";
 import { fetchTranscript, postSegmentAnalysis } from "./youtube-api";
 import type { Transcript } from "./youtube-api";
+import { readScanned, writeScanned } from "./scannedSegments";
 
 export type YouTubePhase = "idle" | "loading" | "ready" | "error";
 
@@ -35,11 +36,19 @@ export function useYouTubeVideo({ analyzeWith }: UseYouTubeVideoOptions) {
   // should take focus back (a part failure or a reload), so the panel can restore it.
   const [lastPickedIndex, setLastPickedIndex] = useState<number | null>(null);
   const [partFailureCount, setPartFailureCount] = useState(0);
+  // Parts of the loaded video analyzed in this browser, restored from storage per video.
+  const [scannedIndexes, setScannedIndexes] = useState<ReadonlySet<number>>(() => new Set());
   // Mirror state so a double submit or double tap in the same tick sends one request.
   const loadingRef = useRef(false);
   const pickingRef = useRef(false);
   // The link the current parts came from; an expired reload re-sends exactly this.
   const loadedUrlRef = useRef<string | null>(null);
+
+  /** Shows a loaded transcript with the marks this browser stored for that video. */
+  const showTranscript = useCallback((next: Transcript) => {
+    setTranscript(next);
+    setScannedIndexes(readScanned(next.videoId, next.chunkerVersion));
+  }, []);
 
   /** Moves to the load-error state for a failed fetch (initial load or expired reload). */
   const failLoad = useCallback((code: string) => {
@@ -66,13 +75,13 @@ export function useYouTubeVideo({ analyzeWith }: UseYouTubeVideoOptions) {
 
     if (outcome.ok) {
       loadedUrlRef.current = trimmed;
-      setTranscript(outcome.transcript);
+      showTranscript(outcome.transcript);
       setPhase("ready");
       return;
     }
 
     failLoad(outcome.code);
-  }, [url, failLoad]);
+  }, [url, failLoad, showTranscript]);
 
   const pick = useCallback(
     async (index: number): Promise<PostAnalysisOutcome | null> => {
@@ -86,6 +95,15 @@ export function useYouTubeVideo({ analyzeWith }: UseYouTubeVideoOptions) {
       const { videoId, chunkerVersion } = transcript;
       const outcome = await analyzeWith(() => postSegmentAnalysis(videoId, index, chunkerVersion));
 
+      if (outcome?.ok) {
+        setScannedIndexes((current) => {
+          const next = new Set(current).add(index);
+
+          writeScanned(videoId, chunkerVersion, next);
+          return next;
+        });
+      }
+
       if (outcome && !outcome.ok) {
         if (outcome.code === "YOUTUBE_TRANSCRIPT_EXPIRED") {
           // The server's cached captions are gone. Reload them exactly once for this
@@ -95,7 +113,7 @@ export function useYouTubeVideo({ analyzeWith }: UseYouTubeVideoOptions) {
           const reload = await fetchTranscript(loadedUrlRef.current ?? url.trim());
 
           if (reload.ok) {
-            setTranscript(reload.transcript);
+            showTranscript(reload.transcript);
             setPhase("ready");
             setNotice("expired");
             setPartFailureCount((count) => count + 1);
@@ -112,7 +130,7 @@ export function useYouTubeVideo({ analyzeWith }: UseYouTubeVideoOptions) {
 
       return outcome;
     },
-    [transcript, analyzeWith, url, failLoad],
+    [transcript, analyzeWith, url, failLoad, showTranscript],
   );
 
   return {
@@ -125,6 +143,7 @@ export function useYouTubeVideo({ analyzeWith }: UseYouTubeVideoOptions) {
     notice,
     lastPickedIndex,
     partFailureCount,
+    scannedIndexes,
     setUrl,
     load,
     /** Re-sends the link in the field after a failure that may pass on its own. */

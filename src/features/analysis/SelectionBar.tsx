@@ -47,6 +47,8 @@ export function SelectionBar({
     switch (code) {
       case "ANALYSIS_NOT_FOUND":
         return t("errors.expired");
+      case "ANALYSIS_CHANGED":
+        return t("errors.changed");
       case "COLLECTION_NOT_FOUND":
         return t("errors.collectionGone");
       case "COLLECTION_RATE_LIMITED":

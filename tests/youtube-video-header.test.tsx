@@ -29,6 +29,8 @@ const postSegmentMock = postSegmentAnalysis as unknown as ReturnType<typeof vi.f
 
 afterEach(() => {
   cleanup();
+  // Scanned-part marks persist per video; each test starts with none.
+  window.localStorage.clear();
   fetchTranscriptMock.mockReset();
   postSegmentMock.mockReset();
 });

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -16,8 +17,9 @@ import { countWords } from "./entryKinds";
 import { PassageInput } from "./PassageInput";
 import { ResultView } from "./ResultView";
 import { SelectionBar } from "./SelectionBar";
+import { entryIdMap } from "./remapSelection";
 import { initialSelection, selectionReducer } from "./selectionReducer";
-import type { SupportedLanguage } from "./types";
+import type { AnalysisResult, SupportedLanguage } from "./types";
 import { useAnalysis } from "./useAnalysis";
 import { usePresentIds } from "./usePresentIds";
 import { useSaveWords } from "./useSaveWords";
@@ -50,7 +52,7 @@ type AnalysisWorkspaceProps = {
  */
 export function AnalysisWorkspace({ targetLanguage, targetName }: AnalysisWorkspaceProps) {
   const t = useTranslations("analysis");
-  const analysis = useAnalysis();
+  const analysis = useAnalysis(targetLanguage);
   // Called here, not in the panel: the result view replaces the idle view, and the
   // loaded parts must survive it so "Choose another part" needs no second request.
   const video = useYouTubeVideo({ analyzeWith: analysis.analyzeWith });
@@ -70,6 +72,7 @@ export function AnalysisWorkspace({ targetLanguage, targetName }: AnalysisWorksp
     errorCode: saveErrorCode,
     save,
     dismiss,
+    remap: remapSaved,
     reset: resetSave,
   } = useSaveWords();
   // Selection changes dismiss the last save message; a save in flight freezes the selection.
@@ -89,10 +92,28 @@ export function AnalysisWorkspace({ targetLanguage, targetName }: AnalysisWorksp
   const { result: currentResult, scanNew } = analysis;
 
   // A new result (or leaving the result) always starts from an empty selection.
+  const currentAnalysisId = currentResult?.analysisId ?? null;
   useEffect(() => {
     dispatch({ type: "reset" });
     resetSave();
-  }, [currentResult, resetSave]);
+  }, [currentAnalysisId, resetSave]);
+
+  // A continued scan of the same passage keeps its analysisId but renumbers the
+  // entries when it adds words: the selection and saved marks follow each entry
+  // to its new id.
+  const previousResult = useRef<AnalysisResult | null>(null);
+  useEffect(() => {
+    const previous = previousResult.current;
+
+    previousResult.current = currentResult;
+    if (!previous || !currentResult || previous === currentResult) return;
+    if (previous.analysisId !== currentResult.analysisId) return;
+
+    const map = entryIdMap(previous, currentResult);
+
+    dispatch({ type: "remap", map });
+    remapSaved(map);
+  }, [currentResult, remapSaved]);
 
   // Counts returns to the picker so it can move keyboard focus to its heading.
   const [pickerFocus, setPickerFocus] = useState(0);
@@ -128,7 +149,12 @@ export function AnalysisWorkspace({ targetLanguage, targetName }: AnalysisWorksp
 
   // Per chosen collection (D-10): ids saved this visit, plus the server's already-present ids.
   const savedIds = savedByCollection.get(selectedCollectionId ?? "") ?? NO_IDS;
-  const presentIds = usePresentIds(selectedCollectionId, currentResult?.analysisId ?? null);
+  // Re-asked when a continuation adds entries, so new words already in the collection are marked.
+  const presentIds = usePresentIds(
+    selectedCollectionId,
+    currentResult?.analysisId ?? null,
+    currentResult?.entries.length ?? 0,
+  );
   const alreadyIds = useMemo(
     () => new Set([...presentIds].filter((id) => !savedIds.has(id))),
     [presentIds, savedIds],
@@ -158,7 +184,13 @@ export function AnalysisWorkspace({ targetLanguage, targetName }: AnalysisWorksp
 
       // A collection created a moment ago has nothing in it, whatever the chosen one holds.
       const known = collectionId === selectedCollectionId ? knownIds : NO_IDS;
-      const outcome = await save(collectionId, currentResult.analysisId, selected, known);
+      const outcome = await save(
+        collectionId,
+        currentResult.analysisId,
+        selected,
+        known,
+        currentResult.entries.length,
+      );
 
       if (outcome.ok) {
         dispatch({ type: "clear" });
@@ -199,6 +231,11 @@ export function AnalysisWorkspace({ targetLanguage, targetName }: AnalysisWorksp
   if (showingResult && analysis.result) {
     const { result } = analysis;
     const wordCount = countWords(result.entries);
+    // The video part this result came from, named under the video header.
+    const scannedPart =
+      mode === "youtube" && video.lastPickedIndex !== null
+        ? (video.transcript?.segments.find((segment) => segment.index === video.lastPickedIndex) ?? null)
+        : null;
 
     return (
       <div className="flex min-h-full flex-col">
@@ -218,6 +255,24 @@ export function AnalysisWorkspace({ targetLanguage, targetName }: AnalysisWorksp
           <p role="status" className="sr-only">
             {t("statusDone", { count: wordCount })}
           </p>
+          {analysis.incomplete || analysis.continuing ? (
+            <div
+              data-continue-status=""
+              className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm"
+            >
+              <p role="status" className="flex items-center gap-2">
+                {analysis.continuing ? (
+                  <Loader2 aria-hidden className="size-4 animate-spin text-primary" />
+                ) : null}
+                {analysis.continuing ? t("continuing") : t("incomplete")}
+              </p>
+              {analysis.continuing ? null : (
+                <Button type="button" size="sm" variant="outline" onClick={analysis.continueScan}>
+                  {t("continueScan")}
+                </Button>
+              )}
+            </div>
+          ) : null}
           {mode === "youtube" && video.transcript ? (
             <div className="mt-6">
               <VideoHeader
@@ -226,6 +281,11 @@ export function AnalysisWorkspace({ targetLanguage, targetName }: AnalysisWorksp
                 channel={video.transcript.channel}
                 autoGenerated={video.transcript.autoGenerated}
               />
+              {scannedPart ? (
+                <p data-scanned-part className="mt-3 text-sm font-medium text-primary">
+                  {t("youtube.scannedPart", { number: scannedPart.index + 1 })}
+                </p>
+              ) : null}
             </div>
           ) : null}
           <div data-motion="result" className="mt-8">
@@ -354,6 +414,7 @@ export function AnalysisWorkspace({ targetLanguage, targetName }: AnalysisWorksp
                 partFailureCount={video.partFailureCount}
                 lastPickedIndex={video.lastPickedIndex}
                 pickedIndex={video.pickedIndex}
+                scannedIndexes={video.scannedIndexes}
                 analyzing={analysis.status === "scanning"}
                 slow={analysis.slow}
                 focusSignal={pickerFocus}

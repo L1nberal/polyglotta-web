@@ -12,7 +12,8 @@ const SAVE_TIMEOUT_MS = 15_000;
 const PRESENT_TIMEOUT_MS = 15_000;
 
 export type PostAnalysisOutcome =
-  | { ok: true; result: AnalysisResult }
+  /** `complete` is false when the server stopped part-way; the same request continues the scan. */
+  | { ok: true; result: AnalysisResult; complete: boolean }
   | { ok: false; code: string; detected?: DetectedLanguage };
 
 /**
@@ -32,12 +33,13 @@ export async function postAnalysis(text: string): Promise<PostAnalysisOutcome> {
 
     const body = (await response.json().catch(() => null)) as {
       result?: AnalysisResult;
+      complete?: boolean;
       error?: string;
       detected?: DetectedLanguage;
     } | null;
 
     if (response.ok && body?.result) {
-      return { ok: true, result: body.result };
+      return { ok: true, result: body.result, complete: body.complete !== false };
     }
 
     return {
@@ -108,6 +110,8 @@ export async function saveWords(
   collectionId: string,
   analysisId: string,
   entryIds: number[],
+  /** Entries in the result the ids were picked from; the server refuses a save against a changed result. */
+  entryCount: number,
 ): Promise<SaveWordsOutcome> {
   try {
     const response = await fetch(
@@ -116,7 +120,7 @@ export async function saveWords(
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ analysisId, entryIds }),
+        body: JSON.stringify({ analysisId, entryIds, entryCount }),
         signal: AbortSignal.timeout(SAVE_TIMEOUT_MS),
       },
     );

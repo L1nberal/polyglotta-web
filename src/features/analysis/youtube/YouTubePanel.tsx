@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { DetectedLanguage, SupportedLanguage } from "../types";
+import { maxPassageCodePoints } from "../useAnalysis";
 import { SegmentPicker } from "./SegmentPicker";
 import { VideoHeader } from "./VideoHeader";
 import type { YouTubeNotice, YouTubePhase } from "./useYouTubeVideo";
@@ -41,6 +42,8 @@ type YouTubePanelProps = {
   /** The part the learner last tapped. */
   lastPickedIndex: number | null;
   pickedIndex: number | null;
+  /** Parts already analyzed for the loaded video. */
+  scannedIndexes?: ReadonlySet<number>;
   /** True while a part is being analyzed (drives every part button and the load button). */
   analyzing: boolean;
   slow: boolean;
@@ -72,6 +75,7 @@ export function YouTubePanel({
   partFailureCount,
   lastPickedIndex,
   pickedIndex,
+  scannedIndexes,
   analyzing,
   slow,
   focusSignal,
@@ -101,6 +105,7 @@ export function YouTubePanel({
     const values = {
       target: targetName,
       detected: message.detected ? languages(message.detected) : "",
+      max: maxPassageCodePoints(targetLanguage),
     };
 
     return message.namespace === "analysis"
@@ -176,6 +181,7 @@ export function YouTubePanel({
               segments={transcript.segments}
               targetLanguage={targetLanguage}
               pickedIndex={pickedIndex}
+              scannedIndexes={scannedIndexes}
               busy={busy}
               slow={slow}
               focusSignal={focusSignal}
