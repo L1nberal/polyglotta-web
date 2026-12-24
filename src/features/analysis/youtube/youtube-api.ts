@@ -2,8 +2,8 @@ import { API_URL } from "../analysis-api";
 import type { PostAnalysisOutcome } from "../analysis-api";
 import type { AnalysisResult, DetectedLanguage } from "../types";
 
-/** Fetching captions can take a while on the server (its own budget is 30s). */
-export const TRANSCRIPT_TIMEOUT_MS = 45_000;
+/** Transcribing a video can take a while on the server (its own budget is 88s). */
+export const TRANSCRIPT_TIMEOUT_MS = 95_000;
 
 /** Same ceiling as a pasted-text scan: just above the server's model limit. */
 export const SEGMENT_TIMEOUT_MS = 100_000;

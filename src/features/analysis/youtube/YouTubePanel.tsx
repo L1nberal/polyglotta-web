@@ -149,7 +149,7 @@ export function YouTubePanel({
         </div>
         {loading ? (
           <p role="status" className="text-sm text-muted-foreground">
-            {t("loading")}
+            {t("loadingHint")}
           </p>
         ) : null}
         {loadError ? (

@@ -198,6 +198,7 @@
       "urlPlaceholder": "https://www.youtube.com/watch?v=…",
       "load": "获取字幕",
       "loading": "正在加载字幕...",
+      "loadingHint": "正在获取字幕，最多可能需要一分钟...",
       "pickerTitle": "选择要分析的片段",
       "pickerHint": "每个片段按一段文字分析。选择一个片段查看其中的词汇。",
       "segmentLabel": "第 {number} 段：{range}",
@@ -213,7 +214,7 @@
       "retry": "重试",
       "errors": {
         "notVideo": "这不是 YouTube 视频链接。请粘贴单个视频的链接，而不是播放列表或频道。",
-        "noCaptions": "此视频没有{target}字幕。请换一个视频。",
+        "noCaptions": "未找到此视频的{target}字幕。请换一个视频。",
         "unavailable": "无法打开此视频。它可能是私享视频、已被删除、有年龄限制或在你所在的地区被屏蔽。",
         "fetchFailed": "暂时无法加载字幕。请稍后重试。",
         "tooLong": "此视频太长，无法加载。请换一个较短的视频。",
@@ -624,7 +625,7 @@
             "2": "如果你使用 Google 登录：你的姓名、邮箱地址、头像链接，以及 Google 为你的账号签发的登录令牌。",
             "3": "你选择的母语和目标语言。",
             "4": "登录的技术信息：你登录所用设备的 IP 地址和浏览器信息，与你的登录会话一起保存。",
-            "5": "你粘贴的文字，以及你分析视频时我们的服务器获取的 YouTube 字幕。",
+            "5": "你粘贴的文字，以及你分析的 YouTube 视频的文字稿。",
             "6": "你保存的单词、单词本和学习记录。"
           }
         },
@@ -643,13 +644,13 @@
           "items": {
             "1": "我们用于分析的 AI 服务商。我们会把你的文字或视频字幕以及你选择的语言发送给它，不会发送你的姓名或邮箱地址。",
             "2": "负责发送验证邮件的邮件服务商。它会收到你的邮箱地址和验证链接。",
-            "3": "Google（仅当你选择使用 Google 登录时）。",
+            "3": "Google：当你选择使用 Google 登录时，以及当你分析 YouTube 视频时。分析视频时，我们会把视频链接和你正在学习的语言发送给 Google 的 Gemini 服务，由它生成文字稿，不会附上你的姓名或邮箱地址。",
             "4": "运行 Polyglot 服务器和数据库的托管服务商，因此它也存放本页所述的信息。"
           }
         },
         "youtube": {
           "title": "YouTube",
-          "body": "你分析 YouTube 视频时，我们的服务器会从 YouTube 获取该视频的字幕，你的浏览器不会为此访问 YouTube。视频标题区显示的缩略图由我们的服务器代你加载，因此你的浏览器是向 Polyglot 而不是向 YouTube 请求图片。只有当你选择“在 YouTube 上打开”时，你的浏览器才会访问 YouTube。"
+          "body": "你分析 YouTube 视频时，我们的服务器会从 Google 的 Gemini 服务获取文字稿，或从 YouTube 获取字幕，你的浏览器不会为此访问 YouTube。视频标题区显示的缩略图由我们的服务器代你加载，因此你的浏览器是向 Polyglot 而不是向 YouTube 请求图片。只有当你选择“在 YouTube 上打开”时，你的浏览器才会访问 YouTube。"
         },
         "cookies": {
           "title": "Cookie",
@@ -717,7 +718,7 @@
         },
         "youtube": {
           "title": "YouTube",
-          "body": "YouTube 视频及其字幕归其所有者所有。Polyglot 不托管视频，只是获取字幕以便你学习其中的词汇，并提供指向 YouTube 上该视频的链接。请按照 YouTube 自己的条款使用视频。"
+          "body": "YouTube 视频及其字幕归其所有者所有。Polyglot 不托管视频，只是获取文字稿（可能由 AI 生成）以便你学习其中的词汇，并提供指向 YouTube 上该视频的链接。请按照 YouTube 自己的条款使用视频。"
         },
         "availability": {
           "title": "可用性与变更",

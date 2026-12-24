@@ -198,6 +198,7 @@
       "urlPlaceholder": "https://www.youtube.com/watch?v=…",
       "load": "Lấy phụ đề",
       "loading": "Đang tải phụ đề...",
+      "loadingHint": "Đang lấy phụ đề. Có thể mất đến một phút...",
       "pickerTitle": "Chọn một đoạn để phân tích",
       "pickerHint": "Mỗi đoạn được phân tích như một đoạn văn. Chọn một đoạn để xem từ vựng.",
       "segmentLabel": "Đoạn {number}: {range}",
@@ -213,7 +214,7 @@
       "retry": "Thử lại",
       "errors": {
         "notVideo": "Đây không phải liên kết đến một video YouTube. Hãy dán liên kết của một video, không phải danh sách phát hay kênh.",
-        "noCaptions": "Video này không có phụ đề {target}. Hãy thử video khác.",
+        "noCaptions": "Không tìm thấy phụ đề {target} cho video này. Hãy thử video khác.",
         "unavailable": "Không thể mở video này. Video có thể ở chế độ riêng tư, đã bị xóa, giới hạn độ tuổi hoặc bị chặn ở khu vực của bạn.",
         "fetchFailed": "Hiện không tải được phụ đề. Hãy thử lại sau giây lát.",
         "tooLong": "Video này quá dài để tải. Hãy thử video ngắn hơn.",
@@ -624,7 +625,7 @@
             "2": "Nếu bạn đăng nhập bằng Google: tên, địa chỉ email, liên kết ảnh hồ sơ và các mã đăng nhập mà Google cấp cho tài khoản của bạn.",
             "3": "Ngôn ngữ mẹ đẻ và ngôn ngữ đang học mà bạn chọn.",
             "4": "Thông tin kỹ thuật khi đăng nhập: địa chỉ IP và thông tin trình duyệt của các thiết bị bạn đăng nhập, được lưu cùng phiên đăng nhập.",
-            "5": "Các đoạn văn bạn dán vào và phụ đề YouTube mà máy chủ của chúng tôi lấy về khi bạn phân tích một video.",
+            "5": "Các đoạn văn bạn dán vào và bản chép lời của các video YouTube mà bạn phân tích.",
             "6": "Các từ bạn đã lưu, các bộ thẻ và lịch sử học của bạn."
           }
         },
@@ -643,13 +644,13 @@
           "items": {
             "1": "Nhà cung cấp AI mà chúng tôi dùng để phân tích. Chúng tôi gửi cho họ nội dung đoạn văn hoặc phụ đề video và các ngôn ngữ bạn đã chọn. Chúng tôi không gửi tên hay địa chỉ email của bạn.",
             "2": "Nhà cung cấp email gửi email xác minh cho bạn. Họ nhận địa chỉ email của bạn và liên kết xác minh.",
-            "3": "Google, nếu bạn chọn đăng nhập bằng Google.",
+            "3": "Google, nếu bạn chọn đăng nhập bằng Google, và khi bạn phân tích một video YouTube: chúng tôi gửi liên kết video và ngôn ngữ bạn đang học đến dịch vụ Gemini của Google để tạo bản chép lời. Chúng tôi không gửi kèm tên hay địa chỉ email của bạn.",
             "4": "Nhà cung cấp dịch vụ lưu trữ vận hành máy chủ và cơ sở dữ liệu của Polyglot, nên cũng lưu những thông tin được nêu trong trang này."
           }
         },
         "youtube": {
           "title": "YouTube",
-          "body": "Khi bạn phân tích một video YouTube, máy chủ của chúng tôi lấy phụ đề của video từ YouTube. Trình duyệt của bạn không liên hệ với YouTube cho việc này. Phần đầu video hiển thị một ảnh thu nhỏ do máy chủ của chúng tôi tải giúp bạn, nên trình duyệt của bạn yêu cầu ảnh từ Polyglot chứ không phải từ YouTube. Trình duyệt của bạn chỉ liên hệ với YouTube khi bạn chọn Mở trên YouTube."
+          "body": "Khi bạn phân tích một video YouTube, máy chủ của chúng tôi lấy bản chép lời từ dịch vụ Gemini của Google, hoặc lấy phụ đề từ YouTube. Trình duyệt của bạn không liên hệ với YouTube cho việc này. Phần đầu video hiển thị một ảnh thu nhỏ do máy chủ của chúng tôi tải giúp bạn, nên trình duyệt của bạn yêu cầu ảnh từ Polyglot chứ không phải từ YouTube. Trình duyệt của bạn chỉ liên hệ với YouTube khi bạn chọn Mở trên YouTube."
         },
         "cookies": {
           "title": "Cookie",
@@ -717,7 +718,7 @@
         },
         "youtube": {
           "title": "YouTube",
-          "body": "Video YouTube và phụ đề của chúng thuộc về chủ sở hữu. Polyglot không lưu trữ video. Polyglot lấy phụ đề để bạn học các từ và có liên kết tới video trên YouTube. Vui lòng dùng video theo điều khoản riêng của YouTube."
+          "body": "Video YouTube và phụ đề của chúng thuộc về chủ sở hữu. Polyglot không lưu trữ video. Polyglot lấy bản chép lời, có thể do AI tạo ra, để bạn học các từ và có liên kết tới video trên YouTube. Vui lòng dùng video theo điều khoản riêng của YouTube."
         },
         "availability": {
           "title": "Tính khả dụng và thay đổi",

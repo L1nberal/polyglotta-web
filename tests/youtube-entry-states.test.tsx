@@ -96,7 +96,7 @@ const loadFailures: Array<{ code: string; message: string; retry: boolean }> = [
   },
   {
     code: "YOUTUBE_NO_CAPTIONS",
-    message: "This video has no English captions. Try another video.",
+    message: "We found no English transcript for this video. Try another video.",
     retry: false,
   },
   {

@@ -263,7 +263,7 @@ describe("requests in flight", () => {
     typeLink();
     fireEvent.click(screen.getByRole("button", { name: "Get transcript" }));
 
-    await screen.findByText("Loading captions...", { selector: "p" });
+    await screen.findByText("Getting the transcript. This can take up to a minute...", { selector: "p" });
     expect((screen.getByRole("tab", { name: "Paste text" }) as HTMLButtonElement).disabled).toBe(
       true,
     );
@@ -373,7 +373,7 @@ describe("loading a video and picking a part (D-02, D-10, D-11)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Get transcript" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert.textContent).toBe("This video has no English captions. Try another video.");
+    expect(alert.textContent).toBe("We found no English transcript for this video. Try another video.");
     const field = screen.getByLabelText("YouTube link") as HTMLInputElement;
     expect(field.value).toBe(LINK);
     expect(field.getAttribute("aria-invalid")).toBe("true");

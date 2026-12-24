@@ -198,6 +198,7 @@
       "urlPlaceholder": "https://www.youtube.com/watch?v=…",
       "load": "Get transcript",
       "loading": "Loading captions...",
+      "loadingHint": "Getting the transcript. This can take up to a minute...",
       "pickerTitle": "Choose a part to analyze",
       "pickerHint": "Each part is analyzed like one passage. Pick one to see its words.",
       "segmentLabel": "Part {number}: {range}",
@@ -213,7 +214,7 @@
       "retry": "Try again",
       "errors": {
         "notVideo": "This isn't a link to a YouTube video. Paste a link to one video, not a playlist or channel.",
-        "noCaptions": "This video has no {target} captions. Try another video.",
+        "noCaptions": "We found no {target} transcript for this video. Try another video.",
         "unavailable": "This video can't be opened. It may be private, removed, age-restricted or blocked in your region.",
         "fetchFailed": "We couldn't load the captions right now. Try again in a moment.",
         "tooLong": "This video is too long to load. Try a shorter video.",
@@ -624,7 +625,7 @@
             "2": "If you sign in with Google: your name, your email address, your profile picture link and the sign-in tokens Google issues for your account.",
             "3": "The native and target languages you choose.",
             "4": "Technical sign-in details: the IP address and browser details of the devices you sign in from, kept with your sign-in session.",
-            "5": "The passages you paste, and the YouTube captions our server fetches when you analyze a video.",
+            "5": "The passages you paste, and the transcripts of the YouTube videos you analyze.",
             "6": "Your saved words, your collections and your study history."
           }
         },
@@ -643,13 +644,13 @@
           "items": {
             "1": "The AI provider we use for analysis. We send it the text of your passage or video captions and your chosen languages. We do not send your name or your email address.",
             "2": "The email provider that delivers your verification email. It receives your email address and the verification link.",
-            "3": "Google, if you choose to sign in with Google.",
+            "3": "Google, if you choose to sign in with Google, and when you analyze a YouTube video: we send the video link and the language you are learning to Google's Gemini service, which writes the transcript. We do not send your name or your email address with it.",
             "4": "The hosting provider that runs Polyglot's servers and database, and so stores the information described on this page."
           }
         },
         "youtube": {
           "title": "YouTube",
-          "body": "When you analyze a YouTube video, our server fetches its captions from YouTube. Your browser does not contact YouTube for this. The video header shows a thumbnail that our server loads for you, so your browser asks Polyglot for it, not YouTube. Your browser contacts YouTube only when you choose Open on YouTube."
+          "body": "When you analyze a YouTube video, our server gets a transcript from Google's Gemini service, or fetches the captions from YouTube. Your browser does not contact YouTube for this. The video header shows a thumbnail that our server loads for you, so your browser asks Polyglot for it, not YouTube. Your browser contacts YouTube only when you choose Open on YouTube."
         },
         "cookies": {
           "title": "Cookies",
@@ -717,7 +718,7 @@
         },
         "youtube": {
           "title": "YouTube",
-          "body": "YouTube videos and their captions belong to their owners. Polyglot does not host videos. It fetches captions so you can study the words, and it links to the video on YouTube. Please use videos in line with YouTube's own terms."
+          "body": "YouTube videos and their captions belong to their owners. Polyglot does not host videos. It gets a transcript, which may be written by AI, so you can study the words, and it links to the video on YouTube. Please use videos in line with YouTube's own terms."
         },
         "availability": {
           "title": "Availability and changes",
