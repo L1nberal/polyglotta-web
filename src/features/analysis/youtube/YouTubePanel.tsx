@@ -11,7 +11,7 @@ import { maxPassageCodePoints } from "../useAnalysis";
 import { SegmentPicker } from "./SegmentPicker";
 import { VideoHeader } from "./VideoHeader";
 import type { YouTubeNotice, YouTubePhase } from "./useYouTubeVideo";
-import type { Transcript } from "./youtube-api";
+import type { Transcript, TranscriptProgress } from "./youtube-api";
 import { youtubeErrorMessage } from "./youtube-errors";
 import type { YouTubeErrorMessage } from "./youtube-errors";
 
@@ -22,6 +22,8 @@ type YouTubePanelProps = {
   /** Re-sends the link after a failure that may pass on its own (Try again). */
   onRetry: () => void;
   phase: YouTubePhase;
+  /** Finished parts of a long video while it loads, or null. */
+  progress?: TranscriptProgress | null;
   transcript: Transcript | null;
   /** Name of the learner's target language, for the messages that name it. */
   targetName: string;
@@ -64,6 +66,7 @@ export function YouTubePanel({
   onLoad,
   onRetry,
   phase,
+  progress = null,
   transcript,
   targetName,
   targetLanguage,
@@ -149,7 +152,10 @@ export function YouTubePanel({
         </div>
         {loading ? (
           <p role="status" className="text-sm text-muted-foreground">
-            {t("loadingHint")}
+            {/* A short video is one part: "0 of 1" would say nothing. */}
+            {progress && progress.total > 1
+              ? t("loadingProgress", { done: progress.done, total: progress.total })
+              : t("loadingHint")}
           </p>
         ) : null}
         {loadError ? (

@@ -107,7 +107,7 @@ const loadFailures: Array<{ code: string; message: string; retry: boolean }> = [
   },
   {
     code: "YOUTUBE_TOO_LONG",
-    message: "This video is too long to load. Try a shorter video.",
+    message: "This video is too long to load. Try one of up to 2 hours.",
     retry: false,
   },
   {
@@ -174,8 +174,8 @@ describe("transcript load failures (D-15)", () => {
 
     await screen.findByRole("button", { name: PART_1 });
     expect(fetchTranscriptMock).toHaveBeenCalledTimes(2);
-    expect(fetchTranscriptMock).toHaveBeenNthCalledWith(1, LINK);
-    expect(fetchTranscriptMock).toHaveBeenNthCalledWith(2, LINK);
+    expect(fetchTranscriptMock).toHaveBeenNthCalledWith(1, LINK, expect.any(Function));
+    expect(fetchTranscriptMock).toHaveBeenNthCalledWith(2, LINK, expect.any(Function));
     expect(screen.queryByRole("alert")).toBeNull();
     expect((screen.getByLabelText("YouTube link") as HTMLInputElement).value).toBe(LINK);
   });
@@ -293,7 +293,7 @@ describe("expired captions reload once per tap (T-05-24)", () => {
     expect(notice.getAttribute("role")).toBe("status");
     expect(screen.queryByRole("alert")).toBeNull();
     expect(fetchTranscriptMock).toHaveBeenCalledTimes(2);
-    expect(fetchTranscriptMock).toHaveBeenLastCalledWith(LINK);
+    expect(fetchTranscriptMock).toHaveBeenLastCalledWith(LINK, expect.any(Function));
     expect(postSegmentMock).toHaveBeenCalledTimes(1);
     expect(screen.getByText("Reloaded first part…")).toBeTruthy();
     expect(screen.getByRole("button", { name: RELOADED_PART_1 })).toBeTruthy();

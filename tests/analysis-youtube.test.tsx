@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextIntlClientProvider } from "next-intl";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { LOCALES, flatten, loadCatalog } from "./helpers";
 import type { AnalysisResult } from "@/features/analysis/types";
 
@@ -271,6 +271,13 @@ describe("requests in flight", () => {
       true,
     );
 
+    // A one-part video keeps the plain line; a long one counts its parts.
+    const report = fetchTranscriptMock.mock.calls[0]?.[1] as (progress: { done: number; total: number }) => void;
+    act(() => report({ done: 0, total: 1 }));
+    expect(screen.getByRole("status").textContent).toBe("Getting the transcript. This can take up to a minute...");
+    act(() => report({ done: 4, total: 12 }));
+    expect(screen.getByRole("status").textContent).toContain("4 of 12 parts ready");
+
     pending.resolve({ ok: true, transcript });
     await screen.findByRole("button", { name: "Part 1: 0:00–1:45" });
     expect((screen.getByRole("tab", { name: "Paste text" }) as HTMLButtonElement).disabled).toBe(
@@ -322,7 +329,7 @@ describe("loading a video and picking a part (D-02, D-10, D-11)", () => {
     await loadParts();
 
     expect(fetchTranscriptMock).toHaveBeenCalledTimes(1);
-    expect(fetchTranscriptMock).toHaveBeenCalledWith(LINK);
+    expect(fetchTranscriptMock).toHaveBeenCalledWith(LINK, expect.any(Function));
     expect(screen.getByRole("button", { name: "Part 2: 1:45–3:30" })).toBeTruthy();
     expect(screen.getByText(transcript.segments[0]!.preview)).toBeTruthy();
     expect(screen.getByText(transcript.segments[1]!.preview)).toBeTruthy();

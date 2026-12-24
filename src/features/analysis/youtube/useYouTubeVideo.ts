@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import type { PostAnalysisOutcome } from "../analysis-api";
 import { fetchTranscript, postSegmentAnalysis } from "./youtube-api";
-import type { Transcript } from "./youtube-api";
+import type { Transcript, TranscriptProgress } from "./youtube-api";
 import { readScanned, writeScanned } from "./scannedSegments";
 
 export type YouTubePhase = "idle" | "loading" | "ready" | "error";
@@ -28,6 +28,8 @@ export function useYouTubeVideo({ analyzeWith }: UseYouTubeVideoOptions) {
   const [url, setUrl] = useState("");
   const [phase, setPhase] = useState<YouTubePhase>("idle");
   const [transcript, setTranscript] = useState<Transcript | null>(null);
+  // Finished parts of a long video while it loads; null until the server reports any.
+  const [progress, setProgress] = useState<TranscriptProgress | null>(null);
   const [errorCode, setErrorCode] = useState<string | null>(null);
   const [failureCount, setFailureCount] = useState(0);
   const [pickedIndex, setPickedIndex] = useState<number | null>(null);
@@ -65,11 +67,12 @@ export function useYouTubeVideo({ analyzeWith }: UseYouTubeVideoOptions) {
 
     loadingRef.current = true;
     setPhase("loading");
+    setProgress(null);
     setTranscript(null);
     setErrorCode(null);
     setNotice(null);
 
-    const outcome = await fetchTranscript(trimmed);
+    const outcome = await fetchTranscript(trimmed, setProgress);
 
     loadingRef.current = false;
 
@@ -110,7 +113,8 @@ export function useYouTubeVideo({ analyzeWith }: UseYouTubeVideoOptions) {
           // tap, then let the learner tap again: no automatic re-analysis, so no loop
           // and no scan is spent without a tap (T-05-24).
           setPhase("loading");
-          const reload = await fetchTranscript(loadedUrlRef.current ?? url.trim());
+          setProgress(null);
+          const reload = await fetchTranscript(loadedUrlRef.current ?? url.trim(), setProgress);
 
           if (reload.ok) {
             showTranscript(reload.transcript);
@@ -136,6 +140,7 @@ export function useYouTubeVideo({ analyzeWith }: UseYouTubeVideoOptions) {
   return {
     url,
     phase,
+    progress,
     transcript,
     errorCode,
     failureCount,

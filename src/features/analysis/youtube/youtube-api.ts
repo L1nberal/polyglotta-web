@@ -2,8 +2,18 @@ import { API_URL } from "../analysis-api";
 import type { PostAnalysisOutcome } from "../analysis-api";
 import type { AnalysisResult, DetectedLanguage } from "../types";
 
-/** Transcribing a video can take a while on the server (its own budget is 88s). */
-export const TRANSCRIPT_TIMEOUT_MS = 95_000;
+/** One transcript request. The server answers or reports progress well before this. */
+export const TRANSCRIPT_TIMEOUT_MS = 45_000;
+
+/** A whole load, just above the server's own 10-minute budget. */
+export const TRANSCRIPT_LOAD_LIMIT_MS = 11 * 60_000;
+
+/** Requests in a row that may fail to reach the server before a running load is given up. */
+export const MAX_LOST_REQUESTS = 3;
+const LOST_REQUEST_DELAY_MS = 2_000;
+
+/** Times a load the server no longer knows (it restarted) is started again. */
+const MAX_RESTARTS = 2;
 
 /** Same ceiling as a pasted-text scan: just above the server's model limit. */
 export const SEGMENT_TIMEOUT_MS = 100_000;
@@ -39,28 +49,38 @@ function isTimeout(error: unknown): boolean {
   return error instanceof DOMException && error.name === "TimeoutError";
 }
 
-/**
- * POSTs the pasted link to the transcript route. The body carries only `url`:
- * the languages come from the server profile. Never throws; every failure is a
- * stable code for the caller to localize.
- */
-export async function fetchTranscript(url: string): Promise<FetchTranscriptOutcome> {
+/** Finished parts of a long video that is still being transcribed; `total` is 0 until known. */
+export type TranscriptProgress = { done: number; total: number };
+
+type Answer =
+  | FetchTranscriptOutcome
+  | { ok: null; videoId: string; progress: TranscriptProgress };
+
+/** One request to a transcript route. Never throws. */
+async function requestTranscript(path: string, payload: unknown): Promise<Answer> {
   try {
-    const response = await fetch(`${API_URL}/api/youtube/transcript`, {
+    const response = await fetch(`${API_URL}${path}`, {
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url }),
+      body: JSON.stringify(payload),
       signal: AbortSignal.timeout(TRANSCRIPT_TIMEOUT_MS),
     });
 
     const body = (await response.json().catch(() => null)) as {
       transcript?: Transcript;
+      pending?: { videoId: string } & TranscriptProgress;
       error?: string;
     } | null;
 
     if (response.ok && body?.transcript) {
       return { ok: true, transcript: body.transcript };
+    }
+
+    if (response.ok && body?.pending) {
+      const { videoId, done, total } = body.pending;
+
+      return { ok: null, videoId, progress: { done, total } };
     }
 
     return { ok: false, code: body?.error ?? "INTERNAL_ERROR" };
@@ -69,6 +89,50 @@ export async function fetchTranscript(url: string): Promise<FetchTranscriptOutco
 
     return { ok: false, code: "NETWORK_ERROR" };
   }
+}
+
+/**
+ * Loads the transcript of the pasted link. A long video is transcribed in the
+ * background: the server answers "pending" and this asks for progress until the
+ * transcript is there, reporting each finished part. The body carries only `url`:
+ * the languages come from the server profile. Never throws; every failure is a
+ * stable code for the caller to localize.
+ */
+export async function fetchTranscript(
+  url: string,
+  onProgress?: (progress: TranscriptProgress) => void,
+): Promise<FetchTranscriptOutcome> {
+  const deadline = Date.now() + TRANSCRIPT_LOAD_LIMIT_MS;
+  const start = () => requestTranscript("/api/youtube/transcript", { url });
+  let answer = await start();
+  let restarts = 0;
+
+  while (answer.ok === null) {
+    if (Date.now() > deadline) return { ok: false, code: "YOUTUBE_FETCH_FAILED" };
+
+    const { videoId, progress } = answer;
+    onProgress?.(progress);
+
+    let next: Answer = { ok: false, code: "NETWORK_ERROR" };
+    for (let lost = 0; lost < MAX_LOST_REQUESTS; lost += 1) {
+      if (lost > 0) await new Promise((resolve) => setTimeout(resolve, LOST_REQUEST_DELAY_MS));
+      next = await requestTranscript("/api/youtube/transcript/progress", {
+        videoId,
+        done: progress.done,
+      });
+      // The load keeps running on the server, so a dropped connection is worth another try.
+      if (next.ok !== false || next.code !== "NETWORK_ERROR") break;
+    }
+
+    if (next.ok === false && next.code === "YOUTUBE_TRANSCRIPT_EXPIRED" && restarts < MAX_RESTARTS) {
+      // Finished parts are stored, so starting again picks up where the load stopped.
+      restarts += 1;
+      next = await start();
+    }
+    answer = next;
+  }
+
+  return answer;
 }
 
 /**

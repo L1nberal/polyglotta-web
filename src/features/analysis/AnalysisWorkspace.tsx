@@ -403,6 +403,7 @@ export function AnalysisWorkspace({ targetLanguage, targetName }: AnalysisWorksp
                 onLoad={handleLoadVideo}
                 onRetry={handleLoadVideo}
                 phase={video.phase}
+                progress={video.progress}
                 transcript={video.transcript}
                 targetName={targetName}
                 targetLanguage={targetLanguage}
