@@ -15,11 +15,11 @@ export type LegalSectionDef = {
 };
 
 export const PRIVACY_SECTIONS: readonly LegalSectionDef[] = [
-  { id: "collect", items: 6 },
-  { id: "use", items: 3 },
-  { id: "providers", items: 4 },
+  { id: "collect", items: 7 },
+  { id: "use", items: 4 },
+  { id: "providers", items: 5 },
   { id: "youtube", items: 0 },
-  { id: "cookies", items: 2 },
+  { id: "cookies", items: 3 },
   { id: "noAds", items: 0 },
   { id: "retention", items: 3 },
   { id: "choices", items: 0, contact: true },

@@ -95,9 +95,9 @@ describe("privacy and performance guards", () => {
     expect(filesContaining("next/font")).toEqual(["app/[locale]/fonts.ts"]);
   });
 
-  it("loads no trackers, analytics or externally hosted fonts or scripts", () => {
+  it("loads no externally hosted fonts or scripts except the one Google Analytics tag", () => {
+    expect(filesContaining("googletagmanager")).toEqual(["features/public/GoogleAnalytics.tsx"]);
     for (const needle of [
-      "googletagmanager",
       "google-analytics",
       "fonts.googleapis",
       "fonts.gstatic",

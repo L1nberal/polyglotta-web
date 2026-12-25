@@ -5,6 +5,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { SITE_NAME, siteUrl } from "@/lib/seo";
+import { GoogleAnalytics } from "@/features/public/GoogleAnalytics";
 import { displayFont } from "./fonts";
 import "../globals.css";
 
@@ -50,7 +51,10 @@ export default async function LocaleLayout({
   // namespaces its client components read, see i18n/client-messages.ts.
   return (
     <html lang={locale} className={displayFont.variable} suppressHydrationWarning>
-      <body className="min-h-screen bg-background text-foreground antialiased">{children}</body>
+      <body className="min-h-screen bg-background text-foreground antialiased">
+        {children}
+        <GoogleAnalytics />
+      </body>
     </html>
   );
 }

@@ -627,7 +627,8 @@
             "3": "Ngôn ngữ mẹ đẻ và ngôn ngữ đang học mà bạn chọn.",
             "4": "Thông tin kỹ thuật khi đăng nhập: địa chỉ IP và thông tin trình duyệt của các thiết bị bạn đăng nhập, được lưu cùng phiên đăng nhập.",
             "5": "Các đoạn văn bạn dán vào và bản chép lời của các video YouTube mà bạn phân tích.",
-            "6": "Các từ bạn đã lưu, các bộ thẻ và lịch sử học của bạn."
+            "6": "Các từ bạn đã lưu, các bộ thẻ và lịch sử học của bạn.",
+            "7": "Số liệu sử dụng qua Google Analytics: các trang bạn mở, bạn đến từ đâu, loại thiết bị và trình duyệt, và vị trí gần đúng của bạn."
           }
         },
         "use": {
@@ -636,7 +637,8 @@
           "items": {
             "1": "Để phân tích văn bản bạn cung cấp, tạo thẻ ghi nhớ và lên lịch ôn tập cho bạn.",
             "2": "Để xác minh địa chỉ email. Chúng tôi gửi cho bạn một email xác minh, và liên kết trong email hết hạn sau một giờ.",
-            "3": "Để giữ bạn ở trạng thái đăng nhập và giữ dịch vụ an toàn, ví dụ bằng cách giới hạn số lần gửi yêu cầu."
+            "3": "Để giữ bạn ở trạng thái đăng nhập và giữ dịch vụ an toàn, ví dụ bằng cách giới hạn số lần gửi yêu cầu.",
+            "4": "Để biết có bao nhiêu người dùng Polyglot và họ mở những trang nào, từ đó cải thiện dịch vụ."
           }
         },
         "providers": {
@@ -646,7 +648,8 @@
             "1": "Nhà cung cấp AI mà chúng tôi dùng để phân tích. Chúng tôi gửi cho họ nội dung đoạn văn hoặc phụ đề video và các ngôn ngữ bạn đã chọn. Chúng tôi không gửi tên hay địa chỉ email của bạn.",
             "2": "Nhà cung cấp email gửi email xác minh cho bạn. Họ nhận địa chỉ email của bạn và liên kết xác minh.",
             "3": "Google, nếu bạn chọn đăng nhập bằng Google, và khi bạn phân tích một video YouTube: chúng tôi gửi liên kết video và ngôn ngữ bạn đang học đến dịch vụ Gemini của Google để tạo bản chép lời. Chúng tôi không gửi kèm tên hay địa chỉ email của bạn.",
-            "4": "Nhà cung cấp dịch vụ lưu trữ vận hành máy chủ và cơ sở dữ liệu của Polyglot, nên cũng lưu những thông tin được nêu trong trang này."
+            "4": "Nhà cung cấp dịch vụ lưu trữ vận hành máy chủ và cơ sở dữ liệu của Polyglot, nên cũng lưu những thông tin được nêu trong trang này.",
+            "5": "Google Analytics, dịch vụ đếm lượt truy cập giúp chúng tôi. Dịch vụ này nhận địa chỉ và tiêu đề các trang bạn mở cùng số liệu sử dụng nêu trên. Chúng tôi không gửi tên, địa chỉ email hay đoạn văn của bạn."
           }
         },
         "youtube": {
@@ -655,10 +658,11 @@
         },
         "cookies": {
           "title": "Cookie",
-          "body": "Polyglot chỉ dùng những cookie cần thiết để hoạt động. Phiên bản này không có cookie quảng cáo và không có công cụ phân tích.",
+          "body": "Polyglot dùng những cookie cần thiết để hoạt động và cookie Google Analytics để đếm lượt truy cập. Polyglot không dùng cookie quảng cáo.",
           "items": {
             "1": "Cookie đăng nhập, giúp bạn giữ trạng thái đăng nhập. Một phiên đăng nhập kéo dài 7 ngày và được gia hạn khi bạn tiếp tục dùng Polyglot.",
-            "2": "Một cookie ngôn ngữ, ghi nhớ lựa chọn ngôn ngữ của bạn tối đa một năm."
+            "2": "Một cookie ngôn ngữ, ghi nhớ lựa chọn ngôn ngữ của bạn tối đa một năm.",
+            "3": "Cookie Google Analytics (tên bắt đầu bằng _ga), giúp phân biệt các lượt truy cập trong tối đa hai năm. Bạn có thể chặn chúng trong trình duyệt mà Polyglot vẫn hoạt động."
           }
         },
         "noAds": {

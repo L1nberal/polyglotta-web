@@ -94,7 +94,7 @@ describe.each(PAGES)("/$slug page (D-11)", (page) => {
     it("shows the locale-formatted last-updated date and the contact placeholder", async () => {
       const html = await render(page, locale);
       const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
-        new Date("2026-11-30"),
+        new Date("2026-12-25"),
       );
 
       expect(html).toContain(escapeHtml(messages["legal.updated"]!.replace("{date}", date)));

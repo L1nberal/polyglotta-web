@@ -627,7 +627,8 @@
             "3": "The native and target languages you choose.",
             "4": "Technical sign-in details: the IP address and browser details of the devices you sign in from, kept with your sign-in session.",
             "5": "The passages you paste, and the transcripts of the YouTube videos you analyze.",
-            "6": "Your saved words, your collections and your study history."
+            "6": "Your saved words, your collections and your study history.",
+            "7": "Usage statistics through Google Analytics: the pages you open, how you got here, your device and browser type and your approximate location."
           }
         },
         "use": {
@@ -636,7 +637,8 @@
           "items": {
             "1": "To analyze the text you give us, build your flashcards and schedule your reviews.",
             "2": "To verify your email address. We send you a verification email, and its link expires after one hour.",
-            "3": "To keep you signed in and to keep the service safe, for example by limiting how often requests can be made."
+            "3": "To keep you signed in and to keep the service safe, for example by limiting how often requests can be made.",
+            "4": "To see how many people use Polyglot and which pages they open, so we can improve it."
           }
         },
         "providers": {
@@ -646,7 +648,8 @@
             "1": "The AI provider we use for analysis. We send it the text of your passage or video captions and your chosen languages. We do not send your name or your email address.",
             "2": "The email provider that delivers your verification email. It receives your email address and the verification link.",
             "3": "Google, if you choose to sign in with Google, and when you analyze a YouTube video: we send the video link and the language you are learning to Google's Gemini service, which writes the transcript. We do not send your name or your email address with it.",
-            "4": "The hosting provider that runs Polyglot's servers and database, and so stores the information described on this page."
+            "4": "The hosting provider that runs Polyglot's servers and database, and so stores the information described on this page.",
+            "5": "Google Analytics, which counts visits for us. It receives the address and title of the pages you open and the usage statistics listed above. We do not send it your name, your email address or your passages."
           }
         },
         "youtube": {
@@ -655,10 +658,11 @@
         },
         "cookies": {
           "title": "Cookies",
-          "body": "Polyglot uses only the cookies it needs to work. It uses no advertising cookies and no analytics in this version.",
+          "body": "Polyglot uses the cookies it needs to work, and Google Analytics cookies that count visits. It uses no advertising cookies.",
           "items": {
             "1": "Sign-in cookies, which keep you signed in. A sign-in session lasts 7 days and is extended while you keep using Polyglot.",
-            "2": "A language cookie, which remembers your language choice for up to one year."
+            "2": "A language cookie, which remembers your language choice for up to one year.",
+            "3": "Google Analytics cookies (their names start with _ga), which tell visits apart for up to two years. You can block them in your browser and Polyglot still works."
           }
         },
         "noAds": {
