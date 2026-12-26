@@ -643,18 +643,22 @@
         },
         "providers": {
           "title": "Ai khác xử lý thông tin của bạn",
-          "body": "Polyglot dựa vào một vài dịch vụ khác. Họ xử lý thông tin của bạn theo điều khoản và chính sách quyền riêng tư của riêng họ, và chúng tôi không kiểm soát cách họ làm việc đó.",
+          "body": "Polyglot dựa vào một vài dịch vụ khác. Họ xử lý thông tin của bạn theo điều khoản và chính sách quyền riêng tư của riêng họ.",
           "items": {
-            "1": "Nhà cung cấp AI mà chúng tôi dùng để phân tích. Chúng tôi gửi cho họ nội dung đoạn văn hoặc phụ đề video và các ngôn ngữ bạn đã chọn. Chúng tôi không gửi tên hay địa chỉ email của bạn.",
+            "1": "Các nhà cung cấp AI mà chúng tôi dùng để phân tích. Chúng tôi gửi cho họ nội dung đoạn văn hoặc phụ đề video và các ngôn ngữ bạn đã chọn. Chúng tôi không gửi tên hay địa chỉ email của bạn.",
             "2": "Nhà cung cấp email gửi email xác minh cho bạn. Họ nhận địa chỉ email của bạn và liên kết xác minh.",
             "3": "Google, nếu bạn chọn đăng nhập bằng Google, và khi bạn phân tích một video YouTube: chúng tôi gửi liên kết video và ngôn ngữ bạn đang học đến dịch vụ Gemini của Google để tạo bản chép lời. Chúng tôi không gửi kèm tên hay địa chỉ email của bạn.",
-            "4": "Nhà cung cấp dịch vụ lưu trữ vận hành máy chủ và cơ sở dữ liệu của Polyglot, nên cũng lưu những thông tin được nêu trong trang này.",
+            "4": "Các nhà cung cấp dịch vụ lưu trữ vận hành máy chủ và cơ sở dữ liệu của Polyglot, nên cũng lưu những thông tin được nêu trong trang này.",
             "5": "Google Analytics, dịch vụ đếm lượt truy cập giúp chúng tôi. Dịch vụ này nhận địa chỉ và tiêu đề các trang bạn mở cùng số liệu sử dụng nêu trên. Chúng tôi không gửi tên, địa chỉ email hay đoạn văn của bạn."
           }
         },
+        "abroad": {
+          "title": "Chuyển dữ liệu ra nước ngoài",
+          "body": "Các dịch vụ nêu trên có thể lưu và xử lý thông tin của bạn trên máy chủ ở ngoài Việt Nam. Đừng dán những đoạn văn có thông tin riêng tư của bạn hay của người khác."
+        },
         "youtube": {
           "title": "YouTube",
-          "body": "Khi bạn phân tích một video YouTube, máy chủ của chúng tôi lấy bản chép lời từ dịch vụ Gemini của Google, hoặc lấy phụ đề từ YouTube. Trình duyệt của bạn không liên hệ với YouTube cho việc này. Phần đầu video hiển thị một ảnh thu nhỏ do máy chủ của chúng tôi tải giúp bạn, nên trình duyệt của bạn yêu cầu ảnh từ Polyglot chứ không phải từ YouTube. Trình duyệt của bạn chỉ liên hệ với YouTube khi bạn chọn Mở trên YouTube."
+          "body": "Khi bạn phân tích một video YouTube, máy chủ của chúng tôi lấy bản chép lời từ dịch vụ Gemini của Google, hoặc lấy phụ đề từ YouTube. Trình duyệt của bạn chỉ liên hệ với YouTube khi bạn chọn Mở trên YouTube."
         },
         "cookies": {
           "title": "Cookie",
@@ -680,7 +684,15 @@
         },
         "choices": {
           "title": "Lựa chọn của bạn và liên hệ",
-          "body": "Hiện chưa có nút xóa tài khoản. Để yêu cầu một bản sao thông tin của bạn, yêu cầu chỉnh sửa, hoặc yêu cầu xóa tài khoản và dữ liệu của bạn, hãy viết thư tới {contact}. Vì bộ nhớ đệm dùng chung không gắn với tài khoản của bạn, chúng tôi không thể tìm hay xóa các đoạn văn của bạn khỏi đó."
+          "body": "Để yêu cầu một bản sao thông tin của bạn, yêu cầu chỉnh sửa, hoặc yêu cầu xóa tài khoản và dữ liệu của bạn, hãy viết thư tới {contact}. Bộ nhớ đệm dùng chung không gắn với tài khoản của bạn, nên nếu muốn xóa một đoạn văn khỏi đó, hãy gửi kèm chính đoạn văn ấy để chúng tôi tìm."
+        },
+        "rights": {
+          "title": "Quyền của bạn",
+          "body": "Bạn có quyền xem, chỉnh sửa, nhận bản sao, xóa, hạn chế hoặc phản đối việc xử lý dữ liệu của mình, rút lại sự đồng ý và khiếu nại theo quy định pháp luật."
+        },
+        "children": {
+          "title": "Trẻ em",
+          "body": "Người chưa đủ tuổi tự mình đồng ý theo pháp luật cần có sự đồng ý của cha mẹ hoặc người giám hộ trước khi tạo tài khoản."
         },
         "changes": {
           "title": "Thay đổi chính sách này",
@@ -710,7 +722,8 @@
           "items": {
             "1": "Không lạm dụng dịch vụ hoặc làm quá tải dịch vụ bằng các yêu cầu tự động.",
             "2": "Tôn trọng các giới hạn sử dụng. Polyglot giới hạn số lần bạn có thể phân tích văn bản và gửi các yêu cầu khác.",
-            "3": "Chỉ dán những văn bản mà bạn có quyền sử dụng."
+            "3": "Chỉ dán những văn bản mà bạn có quyền sử dụng.",
+            "4": "Không dùng Polyglot cho mục đích vi phạm pháp luật hoặc xâm phạm quyền của người khác."
           }
         },
         "content": {
@@ -739,7 +752,11 @@
         },
         "changes": {
           "title": "Thay đổi các điều khoản này",
-          "body": "Chúng tôi có thể cập nhật các điều khoản này. Ngày ở đầu trang cho biết lần thay đổi gần nhất. Nếu bạn tiếp tục dùng Polyglot sau một thay đổi, bạn chấp nhận các điều khoản mới."
+          "body": "Chúng tôi có thể cập nhật các điều khoản này. Ngày ở đầu trang cho biết lần thay đổi gần nhất. Nếu không đồng ý với thay đổi, bạn có thể ngừng dùng Polyglot và yêu cầu xóa tài khoản."
+        },
+        "law": {
+          "title": "Luật áp dụng",
+          "body": "Các điều khoản này áp dụng pháp luật Việt Nam."
         },
         "contact": {
           "title": "Liên hệ",

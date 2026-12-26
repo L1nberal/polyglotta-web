@@ -643,18 +643,22 @@
         },
         "providers": {
           "title": "Who else handles your information",
-          "body": "Polyglot relies on a few other services. They handle your information under their own terms and privacy policies, and we do not control how they do so.",
+          "body": "Polyglot relies on a few other services. They handle your information under their own terms and privacy policies.",
           "items": {
-            "1": "The AI provider we use for analysis. We send it the text of your passage or video captions and your chosen languages. We do not send your name or your email address.",
+            "1": "The AI providers we use for analysis. We send them the text of your passage or video captions and your chosen languages. We do not send your name or your email address.",
             "2": "The email provider that delivers your verification email. It receives your email address and the verification link.",
             "3": "Google, if you choose to sign in with Google, and when you analyze a YouTube video: we send the video link and the language you are learning to Google's Gemini service, which writes the transcript. We do not send your name or your email address with it.",
-            "4": "The hosting provider that runs Polyglot's servers and database, and so stores the information described on this page.",
+            "4": "The hosting providers that run Polyglot's servers and database, and so store the information described on this page.",
             "5": "Google Analytics, which counts visits for us. It receives the address and title of the pages you open and the usage statistics listed above. We do not send it your name, your email address or your passages."
           }
         },
+        "abroad": {
+          "title": "Transfers outside Vietnam",
+          "body": "The services above may store and process your information on servers outside Vietnam. Do not paste passages that contain private information about you or anyone else."
+        },
         "youtube": {
           "title": "YouTube",
-          "body": "When you analyze a YouTube video, our server gets a transcript from Google's Gemini service, or fetches the captions from YouTube. Your browser does not contact YouTube for this. The video header shows a thumbnail that our server loads for you, so your browser asks Polyglot for it, not YouTube. Your browser contacts YouTube only when you choose Open on YouTube."
+          "body": "When you analyze a YouTube video, our server gets a transcript from Google's Gemini service, or fetches the captions from YouTube. Your browser contacts YouTube only when you choose Open on YouTube."
         },
         "cookies": {
           "title": "Cookies",
@@ -680,7 +684,15 @@
         },
         "choices": {
           "title": "Your choices and contact",
-          "body": "There is no button to delete your account yet. To ask for a copy of your information, to have it corrected or to have your account and its data deleted, write to {contact}. Because the shared cache is not linked to your account, we cannot find or remove your passages from it."
+          "body": "To ask for a copy of your information, to have it corrected or to have your account and its data deleted, write to {contact}. The shared cache is not linked to your account, so to have a passage removed from it, include the passage itself so that we can find it."
+        },
+        "rights": {
+          "title": "Your rights",
+          "body": "You have the right to view, correct, receive a copy of, delete, restrict or object to the processing of your data, to withdraw consent, and to complain as the law provides."
+        },
+        "children": {
+          "title": "Children",
+          "body": "Anyone too young to consent on their own under the law needs the consent of a parent or guardian before creating an account."
         },
         "changes": {
           "title": "Changes to this policy",
@@ -710,7 +722,8 @@
           "items": {
             "1": "Do not abuse the service or flood it with automated requests.",
             "2": "Respect the usage limits. Polyglot limits how often you can analyze text and make other requests.",
-            "3": "Paste only text that you have the right to use."
+            "3": "Paste only text that you have the right to use.",
+            "4": "Do not use Polyglot to break the law or to violate other people's rights."
           }
         },
         "content": {
@@ -739,7 +752,11 @@
         },
         "changes": {
           "title": "Changes to these terms",
-          "body": "We may update these terms. The date at the top of the page shows when they last changed. If you keep using Polyglot after a change, you accept the new terms."
+          "body": "We may update these terms. The date at the top of the page shows when they last changed. If you do not agree with a change, you can stop using Polyglot and ask us to delete your account."
+        },
+        "law": {
+          "title": "Governing law",
+          "body": "These terms are governed by the laws of Vietnam."
         },
         "contact": {
           "title": "Contact",

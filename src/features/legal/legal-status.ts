@@ -6,4 +6,4 @@
 export const LEGAL_REVIEWED = false;
 
 /** ISO date of the last legal copy change: the "Last updated" line and the sitemap. */
-export const LEGAL_UPDATED = "2026-12-25";
+export const LEGAL_UPDATED = "2026-12-26";

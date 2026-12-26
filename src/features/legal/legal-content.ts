@@ -18,18 +18,21 @@ export const PRIVACY_SECTIONS: readonly LegalSectionDef[] = [
   { id: "collect", items: 7 },
   { id: "use", items: 4 },
   { id: "providers", items: 5 },
+  { id: "abroad", items: 0 },
   { id: "youtube", items: 0 },
   { id: "cookies", items: 3 },
   { id: "noAds", items: 0 },
   { id: "retention", items: 3 },
   { id: "choices", items: 0, contact: true },
+  { id: "rights", items: 0 },
+  { id: "children", items: 0 },
   { id: "changes", items: 0 },
 ];
 
 export const TERMS_SECTIONS: readonly LegalSectionDef[] = [
   { id: "accept", items: 0 },
   { id: "account", items: 2 },
-  { id: "fairUse", items: 3 },
+  { id: "fairUse", items: 4 },
   { id: "content", items: 0 },
   { id: "ai", items: 0 },
   { id: "youtube", items: 0 },
@@ -37,6 +40,7 @@ export const TERMS_SECTIONS: readonly LegalSectionDef[] = [
   { id: "ending", items: 0 },
   { id: "liability", items: 0 },
   { id: "changes", items: 0 },
+  { id: "law", items: 0 },
   { id: "contact", items: 0, contact: true },
 ];
 
